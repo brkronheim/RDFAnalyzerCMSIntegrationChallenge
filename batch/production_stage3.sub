@@ -1,0 +1,17 @@
+universe = vanilla
+executable = batch/production_stage3.sh
+arguments = $(project) $(runtime) $(root_home) $(extra_libraries) $(inventory) $(source) $(plan) $(run_dir) $(index) $(job_sha) $(ClusterId).$(ProcId) $(options)
+requirements = (OpSysMajorVer == 9) && $(host_requirement:True)
+request_cpus = 1
+request_memory = $(memory:3584)
+request_disk = 1GB
+max_materialize = $(cap)
+periodic_remove = (JobStatus == 2) && (time() - EnteredCurrentStatus > $(wall_limit:3600))
+use_x509userproxy = true
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+output = $(run_dir)/$(ClusterId).$(ProcId).out
+error = $(run_dir)/$(ClusterId).$(ProcId).err
+log = $(run_dir)/$(ClusterId).events
+notification = Never
+queue index, job_sha from $(queue_file)

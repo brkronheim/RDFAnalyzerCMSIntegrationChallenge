@@ -265,6 +265,8 @@ class SelectiveAnalysis(ProfiledAnalysis):
                 self.copy_nominal(histogram, process, variation)
             return
         if self.level < 4 or is_data:
+            if getattr(self, 'production_counts', None) is not None and is_data and variation == 'nominal':
+                self.production_counts[variation] += int(ak.sum(self.channel_selection.execute(objects)))
             return super().histogramming(objects, events, process, variation, cross_weight, analysis,
                                          is_data, corrections, sys_values, year)
         with self.profile.phase('histogram_path'):
@@ -289,6 +291,8 @@ class SelectiveAnalysis(ProfiledAnalysis):
                                 for name in COLLECTIONS}
                     if self.pack_mass_inputs:
                         narrowed = {name: ak.to_packed(array) for name, array in narrowed.items()}
+                    if self.profile.enabled:
+                        self.profile.counts['mass.packed_input_bytes'] += sum(array.nbytes for array in narrowed.values())
                     self.mass_groups.append(narrowed)
                 else:
                     mass = self.mass.execute(selected)
@@ -298,6 +302,8 @@ class SelectiveAnalysis(ProfiledAnalysis):
                 factors = {}
                 if variation == 'nominal':
                     self.nominal_geometry = objects, selected, mass, generator, factors
+            if getattr(self, 'production_counts', None) is not None:
+                self.production_counts[variation] += len(generator)
             weights = generator
             for correction in corrections or ():
                 if correction.type != 'event':

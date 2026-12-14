@@ -2,13 +2,17 @@
 
 #ifdef IC_CORE
 #include "CoreGraph.h"
+#include <DataManager.h>
+#include <DefaultLogger.h>
 #include <GitVersion.h>
+#include <ManagerFactory.h>
+#include <NullOutputSink.h>
 #include <analyzer.h>
-#else
-#include <ROOT/RNTupleDS.hxx>
 #endif
 #include <TFile.h>
 #include <ROOT/RDFHelpers.hxx>
+#include <ROOT/RDF/RSampleInfo.hxx>
+#include <ROOT/RNTupleDS.hxx>
 #include <boost/property_tree/json_parser.hpp>
 
 #include <chrono>
@@ -22,6 +26,48 @@
 
 namespace {
 using Clock = std::chrono::steady_clock;
+
+struct SourceCoverage {
+  std::string path;
+  ULong64_t offset, expected, processed = 0, skimmed = 0;
+  double signedSum = 0;
+};
+
+std::vector<SourceCoverage> plannedCoverage(const ic::Tree &tree) {
+  std::vector<SourceCoverage> files;
+  ULong64_t offset = 0;
+  if (const auto ranges = tree.get_child_optional("coverage")) {
+    for (const auto &[unused, row] : *ranges) {
+      const auto entries = row.get<ULong64_t>("entries");
+      files.push_back({row.get<std::string>("path"), offset, entries});
+      offset += entries;
+    }
+  }
+  return files;
+}
+
+std::vector<std::string> inputFiles(const ic::Tree &tree, const std::string &first) {
+  std::vector<std::string> sources;
+  if (const auto paths = tree.get_child_optional("input_sources"))
+    for (const auto &[unused, path] : *paths) sources.push_back(path.get_value<std::string>());
+  if (sources.empty()) sources.push_back(first);
+  return sources;
+}
+
+#ifdef IC_CORE
+std::unique_ptr<Analyzer> coreAnalyzer(const ic::Tree &tree, const ic::Settings &settings,
+                                      bool rntuple) {
+  const auto config = tree.get<std::string>("core_config");
+  if (!rntuple) return std::make_unique<Analyzer>(config);
+  auto frame = ROOT::RDF::FromRNTuple("Events", inputFiles(tree, settings.source));
+  auto manager = std::make_unique<DataManager>(std::size_t{1});
+  manager->setDataFrame(frame);
+  return std::make_unique<Analyzer>(ManagerFactory::createConfigurationManager(config),
+      std::move(manager), std::unordered_map<std::string, std::shared_ptr<IPluggableManager>>{},
+      ManagerFactory::createSystematicManager(), std::make_unique<DefaultLogger>(),
+      std::make_unique<NullOutputSink>(), std::make_unique<NullOutputSink>());
+}
+#endif
 
 double elapsed(Clock::time_point start) {
   return std::chrono::duration<double>(Clock::now() - start).count();
@@ -57,6 +103,8 @@ int main(int argc, char **argv) try {
   ic::Tree tree;
   boost::property_tree::read_json(argv[1], tree);
   const ic::Settings settings(tree);
+  auto coverage = plannedCoverage(tree);
+  const auto rntuple = tree.get<std::string>("input_product", "TTree") == "ROOT::RNTuple";
   const std::filesystem::path output(argv[2]);
   if (!std::filesystem::create_directory(output)) throw std::runtime_error("Fresh output directory required");
   TH1::SetDefaultSumw2();
@@ -72,20 +120,19 @@ int main(int argc, char **argv) try {
 #ifdef IC_CORE
   const bool bankBooking = tree.get<bool>("histogram_bank", true);
   const std::string backend = bankBooking ? "core-histogram-bank" : "core-interleaved";
-  Analyzer analyzer(tree.get<std::string>("core_config"));
-  auto &provider = analyzer.getDataFrameProvider();
+  auto analyzer = coreAnalyzer(tree, settings, rntuple);
+  auto &provider = analyzer->getDataFrameProvider();
   ic::Node source = provider.getDataFrame();
   auto graph = ic::prepareInputs(source, settings);
   provider.setDataFrame(ic::nominalFactors(graph.fixed, calibrations));
-  auto results = ic::coreGraph(analyzer, settings, calibrations, bankBooking);
+  auto results = ic::coreGraph(*analyzer, settings, calibrations, bankBooking);
   const char *revision = RDFANALYZER_GIT_HASH;
   if (tree.get<std::string>("expected_core_revision") != revision || RDFANALYZER_GIT_DIRTY)
     throw std::runtime_error("Core SDK revision mismatch");
 #else
   const std::string backend = "direct-rdataframe";
-  auto frame = tree.get<std::string>("input_product", "TTree") == "ROOT::RNTuple"
-      ? ROOT::RDF::FromRNTuple("Events", settings.source)
-      : ROOT::RDataFrame("Events", settings.source);
+  const auto files = inputFiles(tree, settings.source);
+  auto frame = rntuple ? ROOT::RDF::FromRNTuple("Events", files) : ROOT::RDataFrame("Events", files);
   ic::Node source = frame;
   auto graph = ic::prepareInputs(source, settings);
   auto results = ic::bareGraph(ic::nominalFactors(graph.fixed, calibrations), settings, calibrations);
@@ -100,12 +147,43 @@ int main(int argc, char **argv) try {
   if (settings.profileGraph)
     ROOT::RDF::SaveGraph(ProfileGraphHead(source).loop(), (output / "graph.dot").string());
   const auto ready = Clock::now();
+  const auto cpuReady = std::clock();
+  if (!coverage.empty()) {
+    if (!settings.wholeFile || slots != 1 ||
+        coverage.back().offset + coverage.back().expected != settings.stop)
+      throw std::invalid_argument("Coverage audit requires the planned sequential whole-file traversal");
+    auto witnessed = graph.range.DefinePerSample("ic_source_position",
+        [&coverage](unsigned, const ROOT::RDF::RSampleInfo &sample) {
+          for (unsigned index = 0; index < coverage.size(); ++index) {
+            const auto &path = coverage[index].path;
+            const auto &id = sample.AsString();
+            auto endsWith = [&id](const std::string &suffix) {
+              return id.size() >= suffix.size() &&
+                  id.compare(id.size() - suffix.size(), suffix.size(), suffix) == 0;
+            };
+            if (endsWith(path + "/Events") || endsWith(path)) return index;
+          }
+          throw std::runtime_error("ROOT opened an unplanned logical input: " + sample.AsString());
+        });
+    witnessed.Foreach([&coverage, &settings](unsigned index, ULong64_t entry, double gen,
+                                              bool trigger, float met) {
+      auto &file = coverage.at(index);
+      if (file.processed >= file.expected || entry != file.offset + file.processed)
+        throw std::runtime_error("Source file order or entry count differs from the sealed plan");
+      ++file.processed;
+      file.skimmed += settings.selection.skim(trigger, met);
+      file.signedSum += gen;
+    }, {"ic_source_position", "rdfentry_", "ic_generator", "HLT_Mu50", "PuppiMET_pt"});
+    for (const auto &file : coverage)
+      if (file.processed != file.expected) throw std::runtime_error("Incomplete source: " + file.path);
+  }
   const auto processed = graph.entries.GetValue();
   const auto skimmed = graph.skimmed.GetValue();
   const auto signedSum = graph.generatorSum.GetValue();
   if (processed != settings.stop - settings.start || graph.range.GetNRuns() != 1)
     throw std::runtime_error("Source coverage mismatch or more than one event loop");
   const auto finished = Clock::now();
+  const auto cpuFinished = std::clock();
   const auto rootBytes = TFile::GetFileBytesRead() - bytesAtStart;
   const auto rootCalls = TFile::GetFileReadCalls() - readsAtStart;
   save(results, settings, (output / "histograms.root").string());
@@ -134,6 +212,8 @@ int main(int argc, char **argv) try {
       << ",\n  \"largest_node_defined_columns\": " << results.columns
       << ",\n  \"peak_rss_kib\": " << usage.ru_maxrss
       << ",\n  \"worker_cpu_seconds\": " << double(std::clock() - cpuStart) / CLOCKS_PER_SEC
+      << ",\n  \"booking_cpu_seconds\": " << double(cpuReady - cpuStart) / CLOCKS_PER_SEC
+      << ",\n  \"loop_cpu_seconds\": " << double(cpuFinished - cpuReady) / CLOCKS_PER_SEC
       << ",\n  \"booking_wall_seconds\": " << std::chrono::duration<double>(ready - start).count()
       << ",\n  \"loop_wall_seconds\": " << std::chrono::duration<double>(finished - ready).count()
       << ",\n  \"histogram_output_wall_seconds\": " << std::chrono::duration<double>(exported - finished).count()
@@ -142,6 +222,16 @@ int main(int argc, char **argv) try {
     receipt << (i ? ",\n" : "\n") << "    \"" << results.labels[i] << "\": "
             << results.histograms[i]->GetEntries();
   receipt << "\n  }";
+  if (!coverage.empty()) {
+    receipt << ",\n  \"observed_sources\": [";
+    bool first = true;
+    for (const auto &file : coverage) {
+      receipt << (first ? "\n" : ",\n") << "    {\"entries\": " << file.processed
+              << ", \"skimmed\": " << file.skimmed << ", \"gen_sumw\": " << file.signedSum << "}";
+      first = false;
+    }
+    receipt << "\n  ]";
+  }
   if (settings.profileGraph && calibrations) {
     receipt << ",\n  \"correction_evaluations\": {";
     bool first = true;

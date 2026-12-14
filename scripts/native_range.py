@@ -35,6 +35,8 @@ def main():
     parser.add_argument("--profile-graph", action="store_true")
     parser.add_argument("--local-input", type=Path, help="Verified scratch input receipt")
     parser.add_argument("--rntuple-pair", type=Path, help="Read the qualified converted product through direct RDF")
+    parser.add_argument("--converted-ledger", type=Path, help="Exactly verified logical source to RNTuple map")
+    parser.add_argument("--verify-chain", action="store_true", help="Check file identity and entries in the RDF traversal")
     parser.add_argument("--redirector", default="root://cmsxrootd.fnal.gov")
     parser.add_argument("--core-pin", choices=("stage-two", "frozen", "v1.2-candidate"), default="stage-two")
     args = parser.parse_args()
@@ -53,8 +55,11 @@ def main():
     reference = json.loads(args.range_receipt.read_text())
     ranges = [reference, *(json.loads(path.read_text()) for path in args.additional_range_receipt)]
     grouped = len(ranges) > 1
-    if args.rntuple_pair and (args.executable.name != "ic-bare" or grouped or args.local_input):
-        raise ValueError("The RNTuple witness uses single-file direct RDF")
+    if args.rntuple_pair and (grouped or args.local_input or args.converted_ledger):
+        raise ValueError("The individual format witness uses one remote converted input")
+    converted_format = bool(args.rntuple_pair or args.converted_ledger)
+    if converted_format and (args.transport != "root" or args.local_input):
+        raise ValueError("The RNTuple ROOT data source uses its own remote transport")
     manifest = json.loads((args.inventory / "manifest.json").read_text())
     systematics = json.loads((args.inventory / "systematics.json").read_text())
     if reference["upstream_revision"] != manifest["upstream_revision"]:
@@ -65,8 +70,8 @@ def main():
     if lfn not in sample["lfns"]:
         raise ValueError(f"{lfn} is absent from the pinned sample")
     if grouped:
-        if args.executable.name != "ic-core" or args.audit_events or args.local_input:
-            raise ValueError("Grouped sources require a full-file Core histogram worker")
+        if args.audit_events or args.local_input:
+            raise ValueError("Grouped sources require a full-file histogram worker")
         if len({row["lfn"] for row in ranges}) != len(ranges):
             raise ValueError("Grouped transport range repeats an input file")
         for row in ranges:
@@ -95,6 +100,18 @@ def main():
 
         source = local_path(args.local_input, lfn)
     sources = [source, *(args.redirector.rstrip("/") + "/" + row["lfn"] for row in ranges[1:])]
+    opened_paths = [converted["lfn"]] if args.rntuple_pair else [row["lfn"] for row in ranges]
+    if args.converted_ledger:
+        pairs = json.loads(args.converted_ledger.read_text())["pairs"]
+        opened_paths = []
+        for row in ranges:
+            pair = pairs[row["lfn"]]
+            if (not pair["matched"] or pair["checked_entries"] != row["file_entries"]
+                    or pair["sample"] != row["sample"]):
+                raise ValueError("Converted source lacks full-range equivalence evidence")
+            opened_paths.append(pair["rntuple"])
+        sources = [args.redirector.rstrip("/") + "/" + path for path in opened_paths]
+        source = sources[0]
     stop = sum(row["entry_stop"] for row in ranges) if grouped else reference["entry_stop"]
     normalization_entries = reference["normalization"]["entries"]
     normalization = 1.0 if data else metadata["xsec"] * PHYSICS["lumi_pb_inverse"] / normalization_entries
@@ -130,7 +147,8 @@ def main():
                        "xrdReadDiagnostics: 1\n")
     config = {
         "source": source, "sample": reference["sample"], "process": metadata["process"],
-        "input_product": "ROOT::RNTuple" if args.rntuple_pair else "TTree",
+        "input_product": "ROOT::RNTuple" if converted_format else "TTree",
+        "input_sources": sources,
         "lfn": lfn, "era": year, "campaign": PHYSICS["jec_campaign"][year],
         "workload": args.workload, "mass_contract": args.mass_contract, "data": data, "corrections": corrected,
         "entry_start": reference["entry_start"], "entry_stop": stop,
@@ -147,6 +165,11 @@ def main():
         "core_config": str(core_config), "histogram_bank": args.booking == "bank",
         "expected_core_revision": PINS["core"][args.core_pin],
     }
+    if args.verify_chain:
+        if args.local_input:
+            raise ValueError("Source identity audit requires official logical remote filenames")
+        config["coverage"] = [{"path": path, "entries": row["file_entries"]}
+                              for path, row in zip(opened_paths, ranges, strict=True)]
     config_file = args.output / "config.json"
     write_json(config_file, config)
     binary = args.executable.resolve(strict=True)
