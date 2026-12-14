@@ -1,0 +1,17 @@
+universe = vanilla
+executable = batch/localize_historical.sh
+arguments = $(project) $(source_manifest) $(plan) $(source_run) $(legacy_accepted) $(contrast) $(run_dir)/$(process).json $(process)
+requirements = (TARGET.OpSysMajorVer == 9) && (TARGET.Machine =!= "hepcms-franklin.privnet")
+request_cpus = 1
+request_memory = 1536
+request_disk = 512MB
+max_materialize = 3
+priority = -2
+periodic_remove = (JobStatus == 2) && (time() - EnteredCurrentStatus > 900)
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+output = $(run_dir)/$(ClusterId).$(ProcId).out
+error = $(run_dir)/$(ClusterId).$(ProcId).err
+log = $(run_dir)/$(ClusterId).events
+notification = Never
+queue process from $(run_dir)/processes.txt
