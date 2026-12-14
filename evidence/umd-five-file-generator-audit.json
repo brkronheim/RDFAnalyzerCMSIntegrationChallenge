@@ -1,0 +1,53 @@
+{
+  "plan_sha256": "03c713468ba79e5fe478534cd64391bd354e8af1c989bbdd02176b7b13c5c49a",
+  "rows": [
+    {
+      "absolute_events_vs_runs": 2.0905388593673706,
+      "entry_start": 0,
+      "entry_stop": 1233000,
+      "events_negative": 4868,
+      "events_positive": 1228132,
+      "events_sumw": 371086922.60253906,
+      "finite": true,
+      "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/08FCB2ED-176B-064B-85AB-37B898773B98.root",
+      "runs_sumw": 371086920.5120002,
+      "sample": "ttbar_semilep_0__nominal"
+    },
+    {
+      "absolute_events_vs_runs": 0.27132517099380493,
+      "entry_start": 0,
+      "entry_stop": 160000,
+      "events_negative": 618,
+      "events_positive": 159382,
+      "events_sumw": 48162329.783325195,
+      "finite": true,
+      "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/130000/04729E95-78DB-434C-8F46-13A94379B243.root",
+      "runs_sumw": 48162329.512000024,
+      "sample": "ttbar_semilep_1__nominal"
+    },
+    {
+      "absolute_events_vs_runs": 2.193833351135254,
+      "entry_start": 0,
+      "entry_stop": 1294000,
+      "events_negative": 5147,
+      "events_positive": 1288853,
+      "events_sumw": 389422486.9418335,
+      "finite": true,
+      "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/120000/0520A050-AF68-EF43-AA5B-5AA77C74ED73.root",
+      "runs_sumw": 389422484.74800014,
+      "sample": "ttbar_semilep_2__nominal"
+    },
+    {
+      "absolute_events_vs_runs": 0.0,
+      "entry_start": 0,
+      "entry_stop": 11760,
+      "events_negative": 0,
+      "events_positive": 11760,
+      "events_sumw": 11760.0,
+      "finite": true,
+      "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/WJetsToLNu_HT-800To1200_TuneCP5_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/0CF611EE-BE79-5B4D-99D3-F0B399103C62.root",
+      "runs_sumw": 11760.0,
+      "sample": "wjets_5__nominal"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "bytes_for_matched_lfns": 10721822913805,
+  "catalog_invalid_lfns": [],
+  "datasets_queried": 159,
+  "events_for_matched_lfns": 6830355418,
+  "manifest_sha256": "47d889c270b53dd214191233d3dbd99835be183a753d7e0e4a004bc8fe413b8c",
+  "matched_lfns": 13521,
+  "metadata_failures": {},
+  "missing_lfns": {},
+  "pinned_lfns": 13521,
+  "revision": "1c2ac57d5395034e1a708ad16ef19327c3750289"
+}

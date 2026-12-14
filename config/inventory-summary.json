@@ -1,0 +1,38 @@
+{
+  "chep-era": {
+    "files_by_process": {
+      "data": 1057,
+      "diboson": 165,
+      "dyjets": 529,
+      "qcd": 1150,
+      "signal": 26,
+      "single_top": 792,
+      "ttbar_had": 684,
+      "ttbar_lep": 303,
+      "ttbar_semilep": 826,
+      "wjets": 7989
+    },
+    "logical_files": 13521,
+    "manifest_sha256": "47d889c270b53dd214191233d3dbd99835be183a753d7e0e4a004bc8fe413b8c",
+    "revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+    "sample_keys": 125
+  },
+  "public-current": {
+    "files_by_process": {
+      "data": 1057,
+      "diboson": 165,
+      "dyjets": 529,
+      "qcd": 1150,
+      "signal": 26,
+      "single_top": 792,
+      "ttbar_had": 684,
+      "ttbar_lep": 303,
+      "ttbar_semilep": 826,
+      "wjets": 7989
+    },
+    "logical_files": 13521,
+    "manifest_sha256": "d410355e84acfbd55898d5723257ea62ad94809a01b88567023481ad9c5fb401",
+    "revision": "f6cd7e1cf6801cad1a743b332c9deed073b70a00",
+    "sample_keys": 125
+  }
+}

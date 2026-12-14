@@ -1,0 +1,38 @@
+{
+  "backend": "upstream-coffea-runner-iterative",
+  "coffea_metrics": {
+    "bytesread": 7224856,
+    "chunks": 1,
+    "entries": 40000,
+    "processtime": 89.14569187164307
+  },
+  "entry_start": 0,
+  "entry_stop": 40000,
+  "environment": {
+    "awkward": "2.15.1",
+    "boost-histogram": "1.8.1",
+    "coffea": "2026.4.0",
+    "correctionlib": "2.9.0",
+    "dask-awkward": "2026.2.1",
+    "hist": "2.12.1",
+    "uproot": "5.7.9"
+  },
+  "file_entries": 1294000,
+  "histogram_json_sha256": "97fb3be1f80cc2ec38bc058a283d9c09dc661f29e10bdb9827676e8d5fbad8f8",
+  "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/120000/0520A050-AF68-EF43-AA5B-5AA77C74ED73.root",
+  "metadata_wall_seconds": 7.417178433388472,
+  "normalization": {
+    "entries": 1294000,
+    "scope": "single-file smoke normalization"
+  },
+  "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+  "process_peak_rss_kib": 1112036,
+  "processed_events": 40000,
+  "runner_cpu_seconds": 99.04129806400002,
+  "runner_wall_seconds": 109.44409434683621,
+  "sample": "ttbar_semilep_2__nominal",
+  "skimmed_events": 2941,
+  "status": "success",
+  "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+  "workload": "configured-systematics"
+}

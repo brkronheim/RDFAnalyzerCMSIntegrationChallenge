@@ -1,0 +1,3031 @@
+{
+  "data_filled_slices": [
+    "nominal"
+  ],
+  "eras": {
+    "2016preVFP": {
+      "active_object_labels": 54,
+      "active_weight_labels": 24,
+      "dispatch_order": [
+        "jesAbsoluteMPFBias",
+        "jesAbsoluteScale",
+        "jesFlavorQCD",
+        "jesFragmentation",
+        "jesPileUpDataMC",
+        "jesPileUpPtBB",
+        "jesPileUpPtEC1",
+        "jesPileUpPtEC2",
+        "jesPileUpPtHF",
+        "jesPileUpPtRef",
+        "jesRelativeBal",
+        "jesRelativeFSR",
+        "jesRelativeJERHF",
+        "jesRelativePtBB",
+        "jesRelativePtHF",
+        "jesSinglePionECAL",
+        "jesSinglePionHCAL",
+        "jesAbsoluteStat_2016",
+        "jesRelativeJEREC1_2016",
+        "jesRelativeJEREC2_2016",
+        "jesRelativePtEC1_2016",
+        "jesRelativePtEC2_2016",
+        "jesRelativeSample_2016",
+        "jesRelativeStatEC_2016",
+        "jesRelativeStatFSR_2016",
+        "jesRelativeStatHF_2016",
+        "jesTimePtEta_2016",
+        "pileup_2016preVFP",
+        "muon_id_sf",
+        "muon_iso_sf",
+        "muon_trigger_sf",
+        "btag_hf",
+        "btag_lf",
+        "btag_cferr1",
+        "btag_cferr2",
+        "btag_hfstats1_2016preVFP",
+        "btag_hfstats2_2016preVFP",
+        "btag_lfstats1_2016preVFP",
+        "btag_lfstats2_2016preVFP"
+      ],
+      "foreign_nominal_fills": 60,
+      "links_matched_in_dispatch": 27,
+      "sources": {
+        "btag_cferr1": {
+          "correction": "btag",
+          "evaluators": [
+            "up_cferr1",
+            "down_cferr1"
+          ],
+          "labels": [
+            "btag_cferr1_up",
+            "btag_cferr1_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_cferr2": {
+          "correction": "btag",
+          "evaluators": [
+            "up_cferr2",
+            "down_cferr2"
+          ],
+          "labels": [
+            "btag_cferr2_up",
+            "btag_cferr2_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hf": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hf",
+            "down_hf"
+          ],
+          "labels": [
+            "btag_hf_up",
+            "btag_hf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hfstats1_2016preVFP": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hfstats1",
+            "down_hfstats1"
+          ],
+          "labels": [
+            "btag_hfstats1_2016preVFP_up",
+            "btag_hfstats1_2016preVFP_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hfstats2_2016preVFP": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hfstats2",
+            "down_hfstats2"
+          ],
+          "labels": [
+            "btag_hfstats2_2016preVFP_up",
+            "btag_hfstats2_2016preVFP_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_jesAbsoluteMPFBias": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteMPFBias",
+            "down_jesAbsoluteMPFBias"
+          ],
+          "labels": [
+            "btag_jesAbsoluteMPFBias_up",
+            "btag_jesAbsoluteMPFBias_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteMPFBias"
+          ],
+          "type": "event"
+        },
+        "btag_jesAbsoluteScale": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteScale",
+            "down_jesAbsoluteScale"
+          ],
+          "labels": [
+            "btag_jesAbsoluteScale_up",
+            "btag_jesAbsoluteScale_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteScale"
+          ],
+          "type": "event"
+        },
+        "btag_jesAbsoluteStat_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteStat",
+            "down_jesAbsoluteStat"
+          ],
+          "labels": [
+            "btag_jesAbsoluteStat_2016_up",
+            "btag_jesAbsoluteStat_2016_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteStat_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesFlavorQCD": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesFlavorQCD",
+            "down_jesFlavorQCD"
+          ],
+          "labels": [
+            "btag_jesFlavorQCD_up",
+            "btag_jesFlavorQCD_down"
+          ],
+          "linked_to": [
+            "jesFlavorQCD"
+          ],
+          "type": "event"
+        },
+        "btag_jesFragmentation": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesFragmentation",
+            "down_jesFragmentation"
+          ],
+          "labels": [
+            "btag_jesFragmentation_up",
+            "btag_jesFragmentation_down"
+          ],
+          "linked_to": [
+            "jesFragmentation"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpDataMC": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpDataMC",
+            "down_jesPileUpDataMC"
+          ],
+          "labels": [
+            "btag_jesPileUpDataMC_up",
+            "btag_jesPileUpDataMC_down"
+          ],
+          "linked_to": [
+            "jesPileUpDataMC"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtBB": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtBB",
+            "down_jesPileUpPtBB"
+          ],
+          "labels": [
+            "btag_jesPileUpPtBB_up",
+            "btag_jesPileUpPtBB_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtBB"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtEC1": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtEC1",
+            "down_jesPileUpPtEC1"
+          ],
+          "labels": [
+            "btag_jesPileUpPtEC1_up",
+            "btag_jesPileUpPtEC1_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtEC1"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtEC2": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtEC2",
+            "down_jesPileUpPtEC2"
+          ],
+          "labels": [
+            "btag_jesPileUpPtEC2_up",
+            "btag_jesPileUpPtEC2_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtEC2"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtHF",
+            "down_jesPileUpPtHF"
+          ],
+          "labels": [
+            "btag_jesPileUpPtHF_up",
+            "btag_jesPileUpPtHF_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtRef": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtRef",
+            "down_jesPileUpPtRef"
+          ],
+          "labels": [
+            "btag_jesPileUpPtRef_up",
+            "btag_jesPileUpPtRef_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtRef"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeBal": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeBal",
+            "down_jesRelativeBal"
+          ],
+          "labels": [
+            "btag_jesRelativeBal_up",
+            "btag_jesRelativeBal_down"
+          ],
+          "linked_to": [
+            "jesRelativeBal"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeFSR": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeFSR",
+            "down_jesRelativeFSR"
+          ],
+          "labels": [
+            "btag_jesRelativeFSR_up",
+            "btag_jesRelativeFSR_down"
+          ],
+          "linked_to": [
+            "jesRelativeFSR"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJEREC1_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJEREC1",
+            "down_jesRelativeJEREC1"
+          ],
+          "labels": [
+            "btag_jesRelativeJEREC1_2016_up",
+            "btag_jesRelativeJEREC1_2016_down"
+          ],
+          "linked_to": [
+            "jesRelativeJEREC1_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJEREC2_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJEREC2",
+            "down_jesRelativeJEREC2"
+          ],
+          "labels": [
+            "btag_jesRelativeJEREC2_2016_up",
+            "btag_jesRelativeJEREC2_2016_down"
+          ],
+          "linked_to": [
+            "jesRelativeJEREC2_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJERHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJERHF",
+            "down_jesRelativeJERHF"
+          ],
+          "labels": [
+            "btag_jesRelativeJERHF_up",
+            "btag_jesRelativeJERHF_down"
+          ],
+          "linked_to": [
+            "jesRelativeJERHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtBB": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtBB",
+            "down_jesRelativePtBB"
+          ],
+          "labels": [
+            "btag_jesRelativePtBB_up",
+            "btag_jesRelativePtBB_down"
+          ],
+          "linked_to": [
+            "jesRelativePtBB"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtEC1_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtEC1",
+            "down_jesRelativePtEC1"
+          ],
+          "labels": [
+            "btag_jesRelativePtEC1_2016_up",
+            "btag_jesRelativePtEC1_2016_down"
+          ],
+          "linked_to": [
+            "jesRelativePtEC1_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtEC2_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtEC2",
+            "down_jesRelativePtEC2"
+          ],
+          "labels": [
+            "btag_jesRelativePtEC2_2016_up",
+            "btag_jesRelativePtEC2_2016_down"
+          ],
+          "linked_to": [
+            "jesRelativePtEC2_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtHF",
+            "down_jesRelativePtHF"
+          ],
+          "labels": [
+            "btag_jesRelativePtHF_up",
+            "btag_jesRelativePtHF_down"
+          ],
+          "linked_to": [
+            "jesRelativePtHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeSample_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeSample",
+            "down_jesRelativeSample"
+          ],
+          "labels": [
+            "btag_jesRelativeSample_2016_up",
+            "btag_jesRelativeSample_2016_down"
+          ],
+          "linked_to": [
+            "jesRelativeSample_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatEC_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatEC",
+            "down_jesRelativeStatEC"
+          ],
+          "labels": [
+            "btag_jesRelativeStatEC_2016_up",
+            "btag_jesRelativeStatEC_2016_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatEC_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatFSR_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatFSR",
+            "down_jesRelativeStatFSR"
+          ],
+          "labels": [
+            "btag_jesRelativeStatFSR_2016_up",
+            "btag_jesRelativeStatFSR_2016_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatFSR_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatHF_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatHF",
+            "down_jesRelativeStatHF"
+          ],
+          "labels": [
+            "btag_jesRelativeStatHF_2016_up",
+            "btag_jesRelativeStatHF_2016_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatHF_2016"
+          ],
+          "type": "event"
+        },
+        "btag_jesSinglePionECAL": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesSinglePionECAL",
+            "down_jesSinglePionECAL"
+          ],
+          "labels": [
+            "btag_jesSinglePionECAL_up",
+            "btag_jesSinglePionECAL_down"
+          ],
+          "linked_to": [
+            "jesSinglePionECAL"
+          ],
+          "type": "event"
+        },
+        "btag_jesSinglePionHCAL": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesSinglePionHCAL",
+            "down_jesSinglePionHCAL"
+          ],
+          "labels": [
+            "btag_jesSinglePionHCAL_up",
+            "btag_jesSinglePionHCAL_down"
+          ],
+          "linked_to": [
+            "jesSinglePionHCAL"
+          ],
+          "type": "event"
+        },
+        "btag_jesTimePtEta_2016": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesTimePtEta",
+            "down_jesTimePtEta"
+          ],
+          "labels": [
+            "btag_jesTimePtEta_2016_up",
+            "btag_jesTimePtEta_2016_down"
+          ],
+          "linked_to": [
+            "jesTimePtEta_2016"
+          ],
+          "type": "event"
+        },
+        "btag_lf": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lf",
+            "down_lf"
+          ],
+          "labels": [
+            "btag_lf_up",
+            "btag_lf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_lfstats1_2016preVFP": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lfstats1",
+            "down_lfstats1"
+          ],
+          "labels": [
+            "btag_lfstats1_2016preVFP_up",
+            "btag_lfstats1_2016preVFP_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_lfstats2_2016preVFP": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lfstats2",
+            "down_lfstats2"
+          ],
+          "labels": [
+            "btag_lfstats2_2016preVFP_up",
+            "btag_lfstats2_2016preVFP_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "jesAbsoluteMPFBias": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteMPFBias_up",
+            "jesAbsoluteMPFBias_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesAbsoluteScale": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteScale_up",
+            "jesAbsoluteScale_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesAbsoluteStat_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteStat_2016_up",
+            "jesAbsoluteStat_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesFlavorQCD": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesFlavorQCD_up",
+            "jesFlavorQCD_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesFragmentation": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesFragmentation_up",
+            "jesFragmentation_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpDataMC": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpDataMC_up",
+            "jesPileUpDataMC_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtBB": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtBB_up",
+            "jesPileUpPtBB_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtEC1": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtEC1_up",
+            "jesPileUpPtEC1_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtEC2": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtEC2_up",
+            "jesPileUpPtEC2_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtHF_up",
+            "jesPileUpPtHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtRef": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtRef_up",
+            "jesPileUpPtRef_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeBal": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeBal_up",
+            "jesRelativeBal_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeFSR": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeFSR_up",
+            "jesRelativeFSR_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJEREC1_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJEREC1_2016_up",
+            "jesRelativeJEREC1_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJEREC2_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJEREC2_2016_up",
+            "jesRelativeJEREC2_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJERHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJERHF_up",
+            "jesRelativeJERHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtBB": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtBB_up",
+            "jesRelativePtBB_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtEC1_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtEC1_2016_up",
+            "jesRelativePtEC1_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtEC2_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtEC2_2016_up",
+            "jesRelativePtEC2_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtHF_up",
+            "jesRelativePtHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeSample_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeSample_2016_up",
+            "jesRelativeSample_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatEC_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatEC_2016_up",
+            "jesRelativeStatEC_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatFSR_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatFSR_2016_up",
+            "jesRelativeStatFSR_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatHF_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatHF_2016_up",
+            "jesRelativeStatHF_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesSinglePionECAL": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesSinglePionECAL_up",
+            "jesSinglePionECAL_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesSinglePionHCAL": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesSinglePionHCAL_up",
+            "jesSinglePionHCAL_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesTimePtEta_2016": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesTimePtEta_2016_up",
+            "jesTimePtEta_2016_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "muon_id_sf": {
+          "correction": "muon_id_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_id_sf_up",
+            "muon_id_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "muon_iso_sf": {
+          "correction": "muon_iso_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_iso_sf_up",
+            "muon_iso_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "muon_trigger_sf": {
+          "correction": "muon_trigger_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_trigger_sf_up",
+            "muon_trigger_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "pileup_2016preVFP": {
+          "correction": "pileup_2016preVFP",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "pileup_2016preVFP_up",
+            "pileup_2016preVFP_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        }
+      }
+    },
+    "2017": {
+      "active_object_labels": 54,
+      "active_weight_labels": 24,
+      "dispatch_order": [
+        "jesAbsoluteMPFBias",
+        "jesAbsoluteScale",
+        "jesFlavorQCD",
+        "jesFragmentation",
+        "jesPileUpDataMC",
+        "jesPileUpPtBB",
+        "jesPileUpPtEC1",
+        "jesPileUpPtEC2",
+        "jesPileUpPtHF",
+        "jesPileUpPtRef",
+        "jesRelativeBal",
+        "jesRelativeFSR",
+        "jesRelativeJERHF",
+        "jesRelativePtBB",
+        "jesRelativePtHF",
+        "jesSinglePionECAL",
+        "jesSinglePionHCAL",
+        "jesAbsoluteStat_2017",
+        "jesRelativeJEREC1_2017",
+        "jesRelativeJEREC2_2017",
+        "jesRelativePtEC1_2017",
+        "jesRelativePtEC2_2017",
+        "jesRelativeSample_2017",
+        "jesRelativeStatEC_2017",
+        "jesRelativeStatFSR_2017",
+        "jesRelativeStatHF_2017",
+        "jesTimePtEta_2017",
+        "pileup_2017",
+        "muon_id_sf",
+        "muon_iso_sf",
+        "muon_trigger_sf",
+        "btag_hf",
+        "btag_lf",
+        "btag_cferr1",
+        "btag_cferr2",
+        "btag_hfstats1_2017",
+        "btag_hfstats2_2017",
+        "btag_lfstats1_2017",
+        "btag_lfstats2_2017"
+      ],
+      "foreign_nominal_fills": 60,
+      "links_matched_in_dispatch": 27,
+      "sources": {
+        "btag_cferr1": {
+          "correction": "btag",
+          "evaluators": [
+            "up_cferr1",
+            "down_cferr1"
+          ],
+          "labels": [
+            "btag_cferr1_up",
+            "btag_cferr1_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_cferr2": {
+          "correction": "btag",
+          "evaluators": [
+            "up_cferr2",
+            "down_cferr2"
+          ],
+          "labels": [
+            "btag_cferr2_up",
+            "btag_cferr2_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hf": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hf",
+            "down_hf"
+          ],
+          "labels": [
+            "btag_hf_up",
+            "btag_hf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hfstats1_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hfstats1",
+            "down_hfstats1"
+          ],
+          "labels": [
+            "btag_hfstats1_2017_up",
+            "btag_hfstats1_2017_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hfstats2_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hfstats2",
+            "down_hfstats2"
+          ],
+          "labels": [
+            "btag_hfstats2_2017_up",
+            "btag_hfstats2_2017_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_jesAbsoluteMPFBias": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteMPFBias",
+            "down_jesAbsoluteMPFBias"
+          ],
+          "labels": [
+            "btag_jesAbsoluteMPFBias_up",
+            "btag_jesAbsoluteMPFBias_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteMPFBias"
+          ],
+          "type": "event"
+        },
+        "btag_jesAbsoluteScale": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteScale",
+            "down_jesAbsoluteScale"
+          ],
+          "labels": [
+            "btag_jesAbsoluteScale_up",
+            "btag_jesAbsoluteScale_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteScale"
+          ],
+          "type": "event"
+        },
+        "btag_jesAbsoluteStat_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteStat",
+            "down_jesAbsoluteStat"
+          ],
+          "labels": [
+            "btag_jesAbsoluteStat_2017_up",
+            "btag_jesAbsoluteStat_2017_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteStat_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesFlavorQCD": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesFlavorQCD",
+            "down_jesFlavorQCD"
+          ],
+          "labels": [
+            "btag_jesFlavorQCD_up",
+            "btag_jesFlavorQCD_down"
+          ],
+          "linked_to": [
+            "jesFlavorQCD"
+          ],
+          "type": "event"
+        },
+        "btag_jesFragmentation": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesFragmentation",
+            "down_jesFragmentation"
+          ],
+          "labels": [
+            "btag_jesFragmentation_up",
+            "btag_jesFragmentation_down"
+          ],
+          "linked_to": [
+            "jesFragmentation"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpDataMC": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpDataMC",
+            "down_jesPileUpDataMC"
+          ],
+          "labels": [
+            "btag_jesPileUpDataMC_up",
+            "btag_jesPileUpDataMC_down"
+          ],
+          "linked_to": [
+            "jesPileUpDataMC"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtBB": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtBB",
+            "down_jesPileUpPtBB"
+          ],
+          "labels": [
+            "btag_jesPileUpPtBB_up",
+            "btag_jesPileUpPtBB_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtBB"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtEC1": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtEC1",
+            "down_jesPileUpPtEC1"
+          ],
+          "labels": [
+            "btag_jesPileUpPtEC1_up",
+            "btag_jesPileUpPtEC1_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtEC1"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtEC2": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtEC2",
+            "down_jesPileUpPtEC2"
+          ],
+          "labels": [
+            "btag_jesPileUpPtEC2_up",
+            "btag_jesPileUpPtEC2_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtEC2"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtHF",
+            "down_jesPileUpPtHF"
+          ],
+          "labels": [
+            "btag_jesPileUpPtHF_up",
+            "btag_jesPileUpPtHF_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtRef": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtRef",
+            "down_jesPileUpPtRef"
+          ],
+          "labels": [
+            "btag_jesPileUpPtRef_up",
+            "btag_jesPileUpPtRef_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtRef"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeBal": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeBal",
+            "down_jesRelativeBal"
+          ],
+          "labels": [
+            "btag_jesRelativeBal_up",
+            "btag_jesRelativeBal_down"
+          ],
+          "linked_to": [
+            "jesRelativeBal"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeFSR": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeFSR",
+            "down_jesRelativeFSR"
+          ],
+          "labels": [
+            "btag_jesRelativeFSR_up",
+            "btag_jesRelativeFSR_down"
+          ],
+          "linked_to": [
+            "jesRelativeFSR"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJEREC1_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJEREC1",
+            "down_jesRelativeJEREC1"
+          ],
+          "labels": [
+            "btag_jesRelativeJEREC1_2017_up",
+            "btag_jesRelativeJEREC1_2017_down"
+          ],
+          "linked_to": [
+            "jesRelativeJEREC1_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJEREC2_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJEREC2",
+            "down_jesRelativeJEREC2"
+          ],
+          "labels": [
+            "btag_jesRelativeJEREC2_2017_up",
+            "btag_jesRelativeJEREC2_2017_down"
+          ],
+          "linked_to": [
+            "jesRelativeJEREC2_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJERHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJERHF",
+            "down_jesRelativeJERHF"
+          ],
+          "labels": [
+            "btag_jesRelativeJERHF_up",
+            "btag_jesRelativeJERHF_down"
+          ],
+          "linked_to": [
+            "jesRelativeJERHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtBB": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtBB",
+            "down_jesRelativePtBB"
+          ],
+          "labels": [
+            "btag_jesRelativePtBB_up",
+            "btag_jesRelativePtBB_down"
+          ],
+          "linked_to": [
+            "jesRelativePtBB"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtEC1_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtEC1",
+            "down_jesRelativePtEC1"
+          ],
+          "labels": [
+            "btag_jesRelativePtEC1_2017_up",
+            "btag_jesRelativePtEC1_2017_down"
+          ],
+          "linked_to": [
+            "jesRelativePtEC1_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtEC2_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtEC2",
+            "down_jesRelativePtEC2"
+          ],
+          "labels": [
+            "btag_jesRelativePtEC2_2017_up",
+            "btag_jesRelativePtEC2_2017_down"
+          ],
+          "linked_to": [
+            "jesRelativePtEC2_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtHF",
+            "down_jesRelativePtHF"
+          ],
+          "labels": [
+            "btag_jesRelativePtHF_up",
+            "btag_jesRelativePtHF_down"
+          ],
+          "linked_to": [
+            "jesRelativePtHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeSample_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeSample",
+            "down_jesRelativeSample"
+          ],
+          "labels": [
+            "btag_jesRelativeSample_2017_up",
+            "btag_jesRelativeSample_2017_down"
+          ],
+          "linked_to": [
+            "jesRelativeSample_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatEC_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatEC",
+            "down_jesRelativeStatEC"
+          ],
+          "labels": [
+            "btag_jesRelativeStatEC_2017_up",
+            "btag_jesRelativeStatEC_2017_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatEC_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatFSR_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatFSR",
+            "down_jesRelativeStatFSR"
+          ],
+          "labels": [
+            "btag_jesRelativeStatFSR_2017_up",
+            "btag_jesRelativeStatFSR_2017_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatFSR_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatHF_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatHF",
+            "down_jesRelativeStatHF"
+          ],
+          "labels": [
+            "btag_jesRelativeStatHF_2017_up",
+            "btag_jesRelativeStatHF_2017_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatHF_2017"
+          ],
+          "type": "event"
+        },
+        "btag_jesSinglePionECAL": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesSinglePionECAL",
+            "down_jesSinglePionECAL"
+          ],
+          "labels": [
+            "btag_jesSinglePionECAL_up",
+            "btag_jesSinglePionECAL_down"
+          ],
+          "linked_to": [
+            "jesSinglePionECAL"
+          ],
+          "type": "event"
+        },
+        "btag_jesSinglePionHCAL": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesSinglePionHCAL",
+            "down_jesSinglePionHCAL"
+          ],
+          "labels": [
+            "btag_jesSinglePionHCAL_up",
+            "btag_jesSinglePionHCAL_down"
+          ],
+          "linked_to": [
+            "jesSinglePionHCAL"
+          ],
+          "type": "event"
+        },
+        "btag_jesTimePtEta_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesTimePtEta",
+            "down_jesTimePtEta"
+          ],
+          "labels": [
+            "btag_jesTimePtEta_2017_up",
+            "btag_jesTimePtEta_2017_down"
+          ],
+          "linked_to": [
+            "jesTimePtEta_2017"
+          ],
+          "type": "event"
+        },
+        "btag_lf": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lf",
+            "down_lf"
+          ],
+          "labels": [
+            "btag_lf_up",
+            "btag_lf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_lfstats1_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lfstats1",
+            "down_lfstats1"
+          ],
+          "labels": [
+            "btag_lfstats1_2017_up",
+            "btag_lfstats1_2017_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_lfstats2_2017": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lfstats2",
+            "down_lfstats2"
+          ],
+          "labels": [
+            "btag_lfstats2_2017_up",
+            "btag_lfstats2_2017_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "jesAbsoluteMPFBias": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteMPFBias_up",
+            "jesAbsoluteMPFBias_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesAbsoluteScale": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteScale_up",
+            "jesAbsoluteScale_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesAbsoluteStat_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteStat_2017_up",
+            "jesAbsoluteStat_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesFlavorQCD": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesFlavorQCD_up",
+            "jesFlavorQCD_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesFragmentation": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesFragmentation_up",
+            "jesFragmentation_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpDataMC": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpDataMC_up",
+            "jesPileUpDataMC_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtBB": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtBB_up",
+            "jesPileUpPtBB_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtEC1": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtEC1_up",
+            "jesPileUpPtEC1_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtEC2": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtEC2_up",
+            "jesPileUpPtEC2_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtHF_up",
+            "jesPileUpPtHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtRef": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtRef_up",
+            "jesPileUpPtRef_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeBal": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeBal_up",
+            "jesRelativeBal_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeFSR": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeFSR_up",
+            "jesRelativeFSR_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJEREC1_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJEREC1_2017_up",
+            "jesRelativeJEREC1_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJEREC2_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJEREC2_2017_up",
+            "jesRelativeJEREC2_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJERHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJERHF_up",
+            "jesRelativeJERHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtBB": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtBB_up",
+            "jesRelativePtBB_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtEC1_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtEC1_2017_up",
+            "jesRelativePtEC1_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtEC2_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtEC2_2017_up",
+            "jesRelativePtEC2_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtHF_up",
+            "jesRelativePtHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeSample_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeSample_2017_up",
+            "jesRelativeSample_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatEC_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatEC_2017_up",
+            "jesRelativeStatEC_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatFSR_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatFSR_2017_up",
+            "jesRelativeStatFSR_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatHF_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatHF_2017_up",
+            "jesRelativeStatHF_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesSinglePionECAL": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesSinglePionECAL_up",
+            "jesSinglePionECAL_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesSinglePionHCAL": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesSinglePionHCAL_up",
+            "jesSinglePionHCAL_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesTimePtEta_2017": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesTimePtEta_2017_up",
+            "jesTimePtEta_2017_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "muon_id_sf": {
+          "correction": "muon_id_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_id_sf_up",
+            "muon_id_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "muon_iso_sf": {
+          "correction": "muon_iso_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_iso_sf_up",
+            "muon_iso_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "muon_trigger_sf": {
+          "correction": "muon_trigger_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_trigger_sf_up",
+            "muon_trigger_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "pileup_2017": {
+          "correction": "pileup_2017",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "pileup_2017_up",
+            "pileup_2017_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        }
+      }
+    },
+    "2018": {
+      "active_object_labels": 54,
+      "active_weight_labels": 24,
+      "dispatch_order": [
+        "jesAbsoluteMPFBias",
+        "jesAbsoluteScale",
+        "jesFlavorQCD",
+        "jesFragmentation",
+        "jesPileUpDataMC",
+        "jesPileUpPtBB",
+        "jesPileUpPtEC1",
+        "jesPileUpPtEC2",
+        "jesPileUpPtHF",
+        "jesPileUpPtRef",
+        "jesRelativeBal",
+        "jesRelativeFSR",
+        "jesRelativeJERHF",
+        "jesRelativePtBB",
+        "jesRelativePtHF",
+        "jesSinglePionECAL",
+        "jesSinglePionHCAL",
+        "jesAbsoluteStat_2018",
+        "jesRelativeJEREC1_2018",
+        "jesRelativeJEREC2_2018",
+        "jesRelativePtEC1_2018",
+        "jesRelativePtEC2_2018",
+        "jesRelativeSample_2018",
+        "jesRelativeStatEC_2018",
+        "jesRelativeStatFSR_2018",
+        "jesRelativeStatHF_2018",
+        "jesTimePtEta_2018",
+        "pileup_2018",
+        "muon_id_sf",
+        "muon_iso_sf",
+        "muon_trigger_sf",
+        "btag_hf",
+        "btag_lf",
+        "btag_cferr1",
+        "btag_cferr2",
+        "btag_hfstats1_2018",
+        "btag_hfstats2_2018",
+        "btag_lfstats1_2018",
+        "btag_lfstats2_2018"
+      ],
+      "foreign_nominal_fills": 60,
+      "links_matched_in_dispatch": 27,
+      "sources": {
+        "btag_cferr1": {
+          "correction": "btag",
+          "evaluators": [
+            "up_cferr1",
+            "down_cferr1"
+          ],
+          "labels": [
+            "btag_cferr1_up",
+            "btag_cferr1_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_cferr2": {
+          "correction": "btag",
+          "evaluators": [
+            "up_cferr2",
+            "down_cferr2"
+          ],
+          "labels": [
+            "btag_cferr2_up",
+            "btag_cferr2_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hf": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hf",
+            "down_hf"
+          ],
+          "labels": [
+            "btag_hf_up",
+            "btag_hf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hfstats1_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hfstats1",
+            "down_hfstats1"
+          ],
+          "labels": [
+            "btag_hfstats1_2018_up",
+            "btag_hfstats1_2018_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_hfstats2_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_hfstats2",
+            "down_hfstats2"
+          ],
+          "labels": [
+            "btag_hfstats2_2018_up",
+            "btag_hfstats2_2018_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_jesAbsoluteMPFBias": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteMPFBias",
+            "down_jesAbsoluteMPFBias"
+          ],
+          "labels": [
+            "btag_jesAbsoluteMPFBias_up",
+            "btag_jesAbsoluteMPFBias_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteMPFBias"
+          ],
+          "type": "event"
+        },
+        "btag_jesAbsoluteScale": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteScale",
+            "down_jesAbsoluteScale"
+          ],
+          "labels": [
+            "btag_jesAbsoluteScale_up",
+            "btag_jesAbsoluteScale_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteScale"
+          ],
+          "type": "event"
+        },
+        "btag_jesAbsoluteStat_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesAbsoluteStat",
+            "down_jesAbsoluteStat"
+          ],
+          "labels": [
+            "btag_jesAbsoluteStat_2018_up",
+            "btag_jesAbsoluteStat_2018_down"
+          ],
+          "linked_to": [
+            "jesAbsoluteStat_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesFlavorQCD": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesFlavorQCD",
+            "down_jesFlavorQCD"
+          ],
+          "labels": [
+            "btag_jesFlavorQCD_up",
+            "btag_jesFlavorQCD_down"
+          ],
+          "linked_to": [
+            "jesFlavorQCD"
+          ],
+          "type": "event"
+        },
+        "btag_jesFragmentation": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesFragmentation",
+            "down_jesFragmentation"
+          ],
+          "labels": [
+            "btag_jesFragmentation_up",
+            "btag_jesFragmentation_down"
+          ],
+          "linked_to": [
+            "jesFragmentation"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpDataMC": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpDataMC",
+            "down_jesPileUpDataMC"
+          ],
+          "labels": [
+            "btag_jesPileUpDataMC_up",
+            "btag_jesPileUpDataMC_down"
+          ],
+          "linked_to": [
+            "jesPileUpDataMC"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtBB": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtBB",
+            "down_jesPileUpPtBB"
+          ],
+          "labels": [
+            "btag_jesPileUpPtBB_up",
+            "btag_jesPileUpPtBB_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtBB"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtEC1": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtEC1",
+            "down_jesPileUpPtEC1"
+          ],
+          "labels": [
+            "btag_jesPileUpPtEC1_up",
+            "btag_jesPileUpPtEC1_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtEC1"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtEC2": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtEC2",
+            "down_jesPileUpPtEC2"
+          ],
+          "labels": [
+            "btag_jesPileUpPtEC2_up",
+            "btag_jesPileUpPtEC2_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtEC2"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtHF",
+            "down_jesPileUpPtHF"
+          ],
+          "labels": [
+            "btag_jesPileUpPtHF_up",
+            "btag_jesPileUpPtHF_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesPileUpPtRef": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesPileUpPtRef",
+            "down_jesPileUpPtRef"
+          ],
+          "labels": [
+            "btag_jesPileUpPtRef_up",
+            "btag_jesPileUpPtRef_down"
+          ],
+          "linked_to": [
+            "jesPileUpPtRef"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeBal": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeBal",
+            "down_jesRelativeBal"
+          ],
+          "labels": [
+            "btag_jesRelativeBal_up",
+            "btag_jesRelativeBal_down"
+          ],
+          "linked_to": [
+            "jesRelativeBal"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeFSR": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeFSR",
+            "down_jesRelativeFSR"
+          ],
+          "labels": [
+            "btag_jesRelativeFSR_up",
+            "btag_jesRelativeFSR_down"
+          ],
+          "linked_to": [
+            "jesRelativeFSR"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJEREC1_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJEREC1",
+            "down_jesRelativeJEREC1"
+          ],
+          "labels": [
+            "btag_jesRelativeJEREC1_2018_up",
+            "btag_jesRelativeJEREC1_2018_down"
+          ],
+          "linked_to": [
+            "jesRelativeJEREC1_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJEREC2_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJEREC2",
+            "down_jesRelativeJEREC2"
+          ],
+          "labels": [
+            "btag_jesRelativeJEREC2_2018_up",
+            "btag_jesRelativeJEREC2_2018_down"
+          ],
+          "linked_to": [
+            "jesRelativeJEREC2_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeJERHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeJERHF",
+            "down_jesRelativeJERHF"
+          ],
+          "labels": [
+            "btag_jesRelativeJERHF_up",
+            "btag_jesRelativeJERHF_down"
+          ],
+          "linked_to": [
+            "jesRelativeJERHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtBB": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtBB",
+            "down_jesRelativePtBB"
+          ],
+          "labels": [
+            "btag_jesRelativePtBB_up",
+            "btag_jesRelativePtBB_down"
+          ],
+          "linked_to": [
+            "jesRelativePtBB"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtEC1_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtEC1",
+            "down_jesRelativePtEC1"
+          ],
+          "labels": [
+            "btag_jesRelativePtEC1_2018_up",
+            "btag_jesRelativePtEC1_2018_down"
+          ],
+          "linked_to": [
+            "jesRelativePtEC1_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtEC2_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtEC2",
+            "down_jesRelativePtEC2"
+          ],
+          "labels": [
+            "btag_jesRelativePtEC2_2018_up",
+            "btag_jesRelativePtEC2_2018_down"
+          ],
+          "linked_to": [
+            "jesRelativePtEC2_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativePtHF": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativePtHF",
+            "down_jesRelativePtHF"
+          ],
+          "labels": [
+            "btag_jesRelativePtHF_up",
+            "btag_jesRelativePtHF_down"
+          ],
+          "linked_to": [
+            "jesRelativePtHF"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeSample_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeSample",
+            "down_jesRelativeSample"
+          ],
+          "labels": [
+            "btag_jesRelativeSample_2018_up",
+            "btag_jesRelativeSample_2018_down"
+          ],
+          "linked_to": [
+            "jesRelativeSample_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatEC_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatEC",
+            "down_jesRelativeStatEC"
+          ],
+          "labels": [
+            "btag_jesRelativeStatEC_2018_up",
+            "btag_jesRelativeStatEC_2018_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatEC_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatFSR_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatFSR",
+            "down_jesRelativeStatFSR"
+          ],
+          "labels": [
+            "btag_jesRelativeStatFSR_2018_up",
+            "btag_jesRelativeStatFSR_2018_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatFSR_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesRelativeStatHF_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesRelativeStatHF",
+            "down_jesRelativeStatHF"
+          ],
+          "labels": [
+            "btag_jesRelativeStatHF_2018_up",
+            "btag_jesRelativeStatHF_2018_down"
+          ],
+          "linked_to": [
+            "jesRelativeStatHF_2018"
+          ],
+          "type": "event"
+        },
+        "btag_jesSinglePionECAL": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesSinglePionECAL",
+            "down_jesSinglePionECAL"
+          ],
+          "labels": [
+            "btag_jesSinglePionECAL_up",
+            "btag_jesSinglePionECAL_down"
+          ],
+          "linked_to": [
+            "jesSinglePionECAL"
+          ],
+          "type": "event"
+        },
+        "btag_jesSinglePionHCAL": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesSinglePionHCAL",
+            "down_jesSinglePionHCAL"
+          ],
+          "labels": [
+            "btag_jesSinglePionHCAL_up",
+            "btag_jesSinglePionHCAL_down"
+          ],
+          "linked_to": [
+            "jesSinglePionHCAL"
+          ],
+          "type": "event"
+        },
+        "btag_jesTimePtEta_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_jesTimePtEta",
+            "down_jesTimePtEta"
+          ],
+          "labels": [
+            "btag_jesTimePtEta_2018_up",
+            "btag_jesTimePtEta_2018_down"
+          ],
+          "linked_to": [
+            "jesTimePtEta_2018"
+          ],
+          "type": "event"
+        },
+        "btag_lf": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lf",
+            "down_lf"
+          ],
+          "labels": [
+            "btag_lf_up",
+            "btag_lf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_lfstats1_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lfstats1",
+            "down_lfstats1"
+          ],
+          "labels": [
+            "btag_lfstats1_2018_up",
+            "btag_lfstats1_2018_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "btag_lfstats2_2018": {
+          "correction": "btag",
+          "evaluators": [
+            "up_lfstats2",
+            "down_lfstats2"
+          ],
+          "labels": [
+            "btag_lfstats2_2018_up",
+            "btag_lfstats2_2018_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "jesAbsoluteMPFBias": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteMPFBias_up",
+            "jesAbsoluteMPFBias_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesAbsoluteScale": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteScale_up",
+            "jesAbsoluteScale_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesAbsoluteStat_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesAbsoluteStat_2018_up",
+            "jesAbsoluteStat_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesFlavorQCD": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesFlavorQCD_up",
+            "jesFlavorQCD_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesFragmentation": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesFragmentation_up",
+            "jesFragmentation_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpDataMC": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpDataMC_up",
+            "jesPileUpDataMC_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtBB": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtBB_up",
+            "jesPileUpPtBB_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtEC1": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtEC1_up",
+            "jesPileUpPtEC1_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtEC2": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtEC2_up",
+            "jesPileUpPtEC2_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtHF_up",
+            "jesPileUpPtHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesPileUpPtRef": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesPileUpPtRef_up",
+            "jesPileUpPtRef_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeBal": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeBal_up",
+            "jesRelativeBal_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeFSR": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeFSR_up",
+            "jesRelativeFSR_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJEREC1_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJEREC1_2018_up",
+            "jesRelativeJEREC1_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJEREC2_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJEREC2_2018_up",
+            "jesRelativeJEREC2_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeJERHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeJERHF_up",
+            "jesRelativeJERHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtBB": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtBB_up",
+            "jesRelativePtBB_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtEC1_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtEC1_2018_up",
+            "jesRelativePtEC1_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtEC2_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtEC2_2018_up",
+            "jesRelativePtEC2_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativePtHF": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativePtHF_up",
+            "jesRelativePtHF_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeSample_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeSample_2018_up",
+            "jesRelativeSample_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatEC_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatEC_2018_up",
+            "jesRelativeStatEC_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatFSR_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatFSR_2018_up",
+            "jesRelativeStatFSR_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesRelativeStatHF_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesRelativeStatHF_2018_up",
+            "jesRelativeStatHF_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesSinglePionECAL": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesSinglePionECAL_up",
+            "jesSinglePionECAL_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesSinglePionHCAL": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesSinglePionHCAL_up",
+            "jesSinglePionHCAL_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "jesTimePtEta_2018": {
+          "correction": "jec",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "jesTimePtEta_2018_up",
+            "jesTimePtEta_2018_down"
+          ],
+          "linked_to": [],
+          "type": "object"
+        },
+        "muon_id_sf": {
+          "correction": "muon_id_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_id_sf_up",
+            "muon_id_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "muon_iso_sf": {
+          "correction": "muon_iso_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_iso_sf_up",
+            "muon_iso_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "muon_trigger_sf": {
+          "correction": "muon_trigger_sf",
+          "evaluators": [
+            "systup",
+            "systdown"
+          ],
+          "labels": [
+            "muon_trigger_sf_up",
+            "muon_trigger_sf_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        },
+        "pileup_2018": {
+          "correction": "pileup_2018",
+          "evaluators": [
+            "up",
+            "down"
+          ],
+          "labels": [
+            "pileup_2018_up",
+            "pileup_2018_down"
+          ],
+          "linked_to": [],
+          "type": "event"
+        }
+      }
+    }
+  },
+  "mc_global_slices_including_nominal": 139,
+  "mc_global_variation_labels": [
+    "btag_cferr1_down",
+    "btag_cferr1_up",
+    "btag_cferr2_down",
+    "btag_cferr2_up",
+    "btag_hf_down",
+    "btag_hf_up",
+    "btag_hfstats1_2016preVFP_down",
+    "btag_hfstats1_2016preVFP_up",
+    "btag_hfstats1_2017_down",
+    "btag_hfstats1_2017_up",
+    "btag_hfstats1_2018_down",
+    "btag_hfstats1_2018_up",
+    "btag_hfstats2_2016preVFP_down",
+    "btag_hfstats2_2016preVFP_up",
+    "btag_hfstats2_2017_down",
+    "btag_hfstats2_2017_up",
+    "btag_hfstats2_2018_down",
+    "btag_hfstats2_2018_up",
+    "btag_lf_down",
+    "btag_lf_up",
+    "btag_lfstats1_2016preVFP_down",
+    "btag_lfstats1_2016preVFP_up",
+    "btag_lfstats1_2017_down",
+    "btag_lfstats1_2017_up",
+    "btag_lfstats1_2018_down",
+    "btag_lfstats1_2018_up",
+    "btag_lfstats2_2016preVFP_down",
+    "btag_lfstats2_2016preVFP_up",
+    "btag_lfstats2_2017_down",
+    "btag_lfstats2_2017_up",
+    "btag_lfstats2_2018_down",
+    "btag_lfstats2_2018_up",
+    "jesAbsoluteMPFBias_down",
+    "jesAbsoluteMPFBias_up",
+    "jesAbsoluteScale_down",
+    "jesAbsoluteScale_up",
+    "jesAbsoluteStat_2016_down",
+    "jesAbsoluteStat_2016_up",
+    "jesAbsoluteStat_2017_down",
+    "jesAbsoluteStat_2017_up",
+    "jesAbsoluteStat_2018_down",
+    "jesAbsoluteStat_2018_up",
+    "jesFlavorQCD_down",
+    "jesFlavorQCD_up",
+    "jesFragmentation_down",
+    "jesFragmentation_up",
+    "jesPileUpDataMC_down",
+    "jesPileUpDataMC_up",
+    "jesPileUpPtBB_down",
+    "jesPileUpPtBB_up",
+    "jesPileUpPtEC1_down",
+    "jesPileUpPtEC1_up",
+    "jesPileUpPtEC2_down",
+    "jesPileUpPtEC2_up",
+    "jesPileUpPtHF_down",
+    "jesPileUpPtHF_up",
+    "jesPileUpPtRef_down",
+    "jesPileUpPtRef_up",
+    "jesRelativeBal_down",
+    "jesRelativeBal_up",
+    "jesRelativeFSR_down",
+    "jesRelativeFSR_up",
+    "jesRelativeJEREC1_2016_down",
+    "jesRelativeJEREC1_2016_up",
+    "jesRelativeJEREC1_2017_down",
+    "jesRelativeJEREC1_2017_up",
+    "jesRelativeJEREC1_2018_down",
+    "jesRelativeJEREC1_2018_up",
+    "jesRelativeJEREC2_2016_down",
+    "jesRelativeJEREC2_2016_up",
+    "jesRelativeJEREC2_2017_down",
+    "jesRelativeJEREC2_2017_up",
+    "jesRelativeJEREC2_2018_down",
+    "jesRelativeJEREC2_2018_up",
+    "jesRelativeJERHF_down",
+    "jesRelativeJERHF_up",
+    "jesRelativePtBB_down",
+    "jesRelativePtBB_up",
+    "jesRelativePtEC1_2016_down",
+    "jesRelativePtEC1_2016_up",
+    "jesRelativePtEC1_2017_down",
+    "jesRelativePtEC1_2017_up",
+    "jesRelativePtEC1_2018_down",
+    "jesRelativePtEC1_2018_up",
+    "jesRelativePtEC2_2016_down",
+    "jesRelativePtEC2_2016_up",
+    "jesRelativePtEC2_2017_down",
+    "jesRelativePtEC2_2017_up",
+    "jesRelativePtEC2_2018_down",
+    "jesRelativePtEC2_2018_up",
+    "jesRelativePtHF_down",
+    "jesRelativePtHF_up",
+    "jesRelativeSample_2016_down",
+    "jesRelativeSample_2016_up",
+    "jesRelativeSample_2017_down",
+    "jesRelativeSample_2017_up",
+    "jesRelativeSample_2018_down",
+    "jesRelativeSample_2018_up",
+    "jesRelativeStatEC_2016_down",
+    "jesRelativeStatEC_2016_up",
+    "jesRelativeStatEC_2017_down",
+    "jesRelativeStatEC_2017_up",
+    "jesRelativeStatEC_2018_down",
+    "jesRelativeStatEC_2018_up",
+    "jesRelativeStatFSR_2016_down",
+    "jesRelativeStatFSR_2016_up",
+    "jesRelativeStatFSR_2017_down",
+    "jesRelativeStatFSR_2017_up",
+    "jesRelativeStatFSR_2018_down",
+    "jesRelativeStatFSR_2018_up",
+    "jesRelativeStatHF_2016_down",
+    "jesRelativeStatHF_2016_up",
+    "jesRelativeStatHF_2017_down",
+    "jesRelativeStatHF_2017_up",
+    "jesRelativeStatHF_2018_down",
+    "jesRelativeStatHF_2018_up",
+    "jesSinglePionECAL_down",
+    "jesSinglePionECAL_up",
+    "jesSinglePionHCAL_down",
+    "jesSinglePionHCAL_up",
+    "jesTimePtEta_2016_down",
+    "jesTimePtEta_2016_up",
+    "jesTimePtEta_2017_down",
+    "jesTimePtEta_2017_up",
+    "jesTimePtEta_2018_down",
+    "jesTimePtEta_2018_up",
+    "muon_id_sf_down",
+    "muon_id_sf_up",
+    "muon_iso_sf_down",
+    "muon_iso_sf_up",
+    "muon_trigger_sf_down",
+    "muon_trigger_sf_up",
+    "pileup_2016preVFP_down",
+    "pileup_2016preVFP_up",
+    "pileup_2017_down",
+    "pileup_2017_up",
+    "pileup_2018_down",
+    "pileup_2018_up"
+  ]
+}

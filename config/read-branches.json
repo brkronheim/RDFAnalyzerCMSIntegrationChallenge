@@ -1,0 +1,10 @@
+{
+  "all": [
+    "nMuon", "Muon_pt", "Muon_eta", "Muon_phi", "Muon_mass", "Muon_tightId", "Muon_miniIsoId",
+    "nJet", "Jet_pt", "Jet_eta", "Jet_phi", "Jet_mass", "Jet_jetId", "Jet_btagDeepB",
+    "nFatJet", "FatJet_pt", "FatJet_eta", "FatJet_phi", "FatJet_mass", "FatJet_particleNet_TvsQCD",
+    "PuppiMET_pt", "PuppiMET_phi", "HLT_Mu50"
+  ],
+  "corrected_mc": ["genWeight", "Jet_area", "Jet_hadronFlavour", "fixedGridRhoFastjetAll", "Pileup_nTrueInt"],
+  "data": ["run", "luminosityBlock"]
+}

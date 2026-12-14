@@ -1,0 +1,58 @@
+{
+  "luminosity_masks": {
+    "Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt": "e63961f7d175746c3d1ba985d293de0a822d041094c7991c41cffa661d982e28",
+    "Cert_294927-306462_13TeV_UL2017_Collisions17_GoldenJSON.txt": "729090482495266873b5de50cf82b70fce42a2514e17f13a749346c02ee443ac",
+    "Cert_314472-325175_13TeV_Legacy2018_Collisions18_JSON.txt": "63ea20afe6816937519c8e80951d779135d2bce228417d16eeb3e2a3b705a2b1"
+  },
+  "payloads": {
+    "DONT_EXPOSE_CMS_INTERNAL/2016/JEC_preVFP.json.gz": {
+      "pog_path": "JME/2016preVFP_UL/jet_jerc.json.gz",
+      "sha256": "49abbc90b92e425a89a17d97b4d7f8a63c8b4a7ebed5940fb505b8c100eac9c1"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2016/btagging_preVFP.json.gz": {
+      "pog_path": "BTV/2016preVFP_UL/btagging.json.gz",
+      "sha256": "256af4df5b5fbbab380727e55e9519b5c08cf82bd2e3e494db1acf896d14d201"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2016/muon_Z_preVFP.json.gz": {
+      "pog_path": "MUO/2016preVFP_UL/muon_Z.json.gz",
+      "sha256": "75b6239407625f058da605f8dd9269c59e723c61785fb7126e92581e9c5b1e25"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2016/pileup_preVFP.json.gz": {
+      "pog_path": "LUM/2016preVFP_UL/puWeights.json.gz",
+      "sha256": "6d86c92d71d0bbd3edc7788bd48fb1ef2cc88b3f1d180088d07063a64d580d15"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2017/JEC.json.gz": {
+      "pog_path": "JME/2017_UL/jet_jerc.json.gz",
+      "sha256": "1942b35cb661e8f5679a53145cf7b028736b0352a5218c5277c0f6381d1a3cd7"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2017/btagging.json.gz": {
+      "pog_path": "BTV/2017_UL/btagging.json.gz",
+      "sha256": "d689898ffe680a3351c7d6ccb47932e711c3ac48a08875124a4106e13a649e6a"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2017/muon_Z.json.gz": {
+      "pog_path": "MUO/2017_UL/muon_Z.json.gz",
+      "sha256": "572824ac90313b4bc97d9ea6ba99620580cea96d98d613b6687eab53d5837308"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2017/pileup.json.gz": {
+      "pog_path": "LUM/2017_UL/puWeights.json.gz",
+      "sha256": "5b0a345d39f027e6a777e8ca65ce694fb326aff0dd60ff1bd41965cad03150e4"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2018/JEC.json.gz": {
+      "pog_path": "JME/2018_UL/jet_jerc.json.gz",
+      "sha256": "ae208c8575e87c65e86888d95acea245e43362f95de8a4ed5d066a85349a810a"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2018/btagging.json.gz": {
+      "pog_path": "BTV/2018_UL/btagging.json.gz",
+      "sha256": "5b3a2dd83cbb9b502dcf2e7771d9f2d7ff61f3ff0005c4c1035a5a1fb02ec8ed"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2018/muon_Z.json.gz": {
+      "pog_path": "MUO/2018_UL/muon_Z.json.gz",
+      "sha256": "d90d058ce2d7890ae6f75241bf8b107c306d005fe819baaf0618b4eb460c6fe9"
+    },
+    "DONT_EXPOSE_CMS_INTERNAL/2018/pileup.json.gz": {
+      "pog_path": "LUM/2018_UL/puWeights.json.gz",
+      "sha256": "6ac304f725844d70511a52c15c4733db505862cd18aeb88c8e8cafa0f6f76e23"
+    }
+  },
+  "provenance": "CMS POG CVMFS snapshot, published payload hashes unavailable"
+}

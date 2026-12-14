@@ -1,0 +1,32 @@
+{
+  "upstream": {
+    "url": "https://github.com/iris-hep/integration-challenge.git",
+    "chep-era": {
+      "revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+      "coffea": "2026.4.0"
+    },
+    "public-current": {
+      "revision": "f6cd7e1cf6801cad1a743b332c9deed073b70a00"
+    }
+  },
+  "core": {
+    "frozen": "423daba36b6ac02c39800c140e787e36ffc2845a",
+    "stage-two": "2b07b1e942dead256ab1f746b3f4e66ab203cee1",
+    "development-observation": "f130af6c3c1ae50f94429c01611d00222ab4a6c5"
+  },
+  "published": {
+    "proceedings": "https://arxiv.org/html/2609.34698v1",
+    "analysis_talk": "https://indico.cern.ch/event/1471803/contributions/6968224/",
+    "facility_talk": "https://indico.cern.ch/event/1471803/contributions/6968297/",
+    "revision": null,
+    "files": 13520,
+    "events_approx": 6830000000,
+    "source_tb_approx": 10.8,
+    "source_product": "CMS Run 2 NanoAOD TTree, LZMA",
+    "analysis_chunk_events": 500000,
+    "allocated_single_core_workers": 800,
+    "variations_reported": 66,
+    "nominal": {"cpu_event_rate_hz": 85800, "allocated_event_rate_hz_per_core": 28900},
+    "systematics": {"cpu_event_rate_hz": 12600, "allocated_event_rate_hz_per_core": 9500}
+  }
+}

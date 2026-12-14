@@ -1,0 +1,44 @@
+{
+  "atol": 1e-08,
+  "backend": "core-histogram-bank",
+  "category_order_matches": true,
+  "failures": [],
+  "includes_flow_bins_and_sumw2": true,
+  "matched": true,
+  "max_absolute": {
+    "sumw": 0.0,
+    "sumw2": 0.0
+  },
+  "max_relative_for_nonzero": {
+    "sumw": 0.0,
+    "sumw2": 0.0
+  },
+  "nominal_flows": {
+    "coffea": [
+      0.0,
+      115.04808216545341
+    ],
+    "native": [
+      0.0,
+      115.04808216545341
+    ]
+  },
+  "physical_bins_per_slice": 20,
+  "rtol": 2e-06,
+  "slices": 139,
+  "source_range": {
+    "entry_start": 0,
+    "entry_stop": 1000000,
+    "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/120000/0520A050-AF68-EF43-AA5B-5AA77C74ED73.root",
+    "normalization": {
+      "entries": 1294000,
+      "scope": "single-file smoke normalization"
+    },
+    "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+    "processed_events": 1000000,
+    "sample": "ttbar_semilep_2__nominal",
+    "skimmed_events": 74552,
+    "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289"
+  },
+  "workload": "configured-systematics"
+}
