@@ -47,6 +47,10 @@ def configuration(args):
 
     settings = copy.deepcopy(config)
     general = settings["general"]
+    if args.omit_unused_ghosts:
+        if general.get("run_mva_training") or settings.get("mva"):
+            raise ValueError("Ghost observables can only be omitted from the histogram-only route")
+        settings["ghost_observables"] = []
     general.update(
         output_dir=str(args.output),
         cache_dir=str(args.output / "cache"),
@@ -175,7 +179,7 @@ def run_range(args, config, output_manager, datasets, manifest):
     if not 0 <= args.start < stop <= file_entries:
         raise ValueError("Invalid source range")
     denominator = args.normalization_events
-    normalization_scope = "supplied sample entry total"
+    normalization_scope = args.normalization_scope or "supplied sample entry total"
     if denominator is None:
         denominator = file_entries
         normalization_scope = "single-file smoke normalization"
@@ -251,6 +255,7 @@ def run_range(args, config, output_manager, datasets, manifest):
         "dask_worker_threads_requested": args.workers if args.executor != "iterative" else 0,
         "projected_branches": report.get("projected_branches", []),
         "workload": args.workload,
+        "ghost_observables_enabled": not args.omit_unused_ghosts,
         "upstream_revision": manifest["upstream_revision"],
         "payload_receipt_sha256": digest(PROJECT / "config/payloads-cvmfs.json"),
         "environment": {
@@ -296,11 +301,16 @@ def main():
     parser.add_argument("--mixed-states", type=int, choices=(8, 16, 32), default=8)
     parser.add_argument("--lfn")
     parser.add_argument("--audit-events", action="store_true")
+    parser.add_argument("--omit-unused-ghosts", action="store_true",
+                        help="Controlled histogram-only derivative without inactive MVA ghost outputs")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--stop", type=int)
     parser.add_argument("--normalization-events", type=int)
+    parser.add_argument("--normalization-scope", choices=("complete pinned sample", "explicit cohort normalization"))
     parser.add_argument("--redirector", default=REDIRECTOR)
     args = parser.parse_args()
+    if args.normalization_scope and args.normalization_events is None:
+        raise ValueError("Explicit normalization scope requires a denominator")
     if args.workers < 1 or args.chunk_size < 1:
         raise ValueError("Workers and chunk size must be positive")
     if args.audit_events and (not args.sample or args.executor != "iterative"):

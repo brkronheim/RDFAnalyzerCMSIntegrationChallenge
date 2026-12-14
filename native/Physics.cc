@@ -86,6 +86,7 @@ Settings::Settings(const Tree &tree)
       normalization(tree.get<double>("normalization")), data(tree.get<bool>("data")),
       corrections(tree.get<bool>("corrections")), auditEvents(tree.get<bool>("audit_events", false)),
       wholeFile(tree.get<bool>("whole_file", false)),
+      profileGraph(tree.get<bool>("profile_graph", false)),
       bins(tree.get<int>("mass_axis.bins")),
       lowEdge(tree.get<double>("mass_axis.lower")), highEdge(tree.get<double>("mass_axis.upper")),
       selection(tree.get_child("selection")) {
@@ -101,7 +102,7 @@ Settings::Settings(const Tree &tree)
 }
 
 Calibrations::Calibrations(const Settings &settings)
-    : campaign_(settings.campaign),
+    : profile_(settings.profileGraph), campaign_(settings.campaign),
       jec_(correction::CorrectionSet::from_file(settings.jec)),
       pileup_(correction::CorrectionSet::from_file(settings.pileup)),
       muon_(correction::CorrectionSet::from_file(settings.muon)),
@@ -131,6 +132,7 @@ DoubleArray Calibrations::jetPt(const FloatArray &area, const FloatArray &eta, c
     const double l2 = l2_->evaluate({double(eta[i]), pt[i] * l1});
     result.push_back(pt[i] * (l1 * l2));
   }
+  increment(NominalJEC, pt.size() * 2);
   return result;
 }
 
@@ -143,16 +145,30 @@ DoubleArray Calibrations::shiftedJetPt(const DoubleArray &pt, const FloatArray &
     const double delta = evaluator->evaluate({double(eta[i]), pt[i]});
     result.push_back(pt[i] * (1.0 + sign * delta));
   }
+  increment(ShiftedJEC, pt.size());
   return result;
 }
 
+void Calibrations::increment(Counter counter, unsigned long long value) const {
+  if (profile_) evaluations_[counter].fetch_add(value, std::memory_order_relaxed);
+}
+
+std::map<std::string, unsigned long long> Calibrations::evaluationCounts() const {
+  return {{"jec_nominal", evaluations_[NominalJEC].load()},
+          {"jec_shift", evaluations_[ShiftedJEC].load()},
+          {"pileup", evaluations_[Pileup].load()}, {"muon", evaluations_[Muon].load()},
+          {"btag", evaluations_[BTag].load()}};
+}
+
 double Calibrations::pileup(float interactions, const std::string &state) const {
+  increment(Pileup, 1);
   return pileupValue_->evaluate({double(interactions), state});
 }
 
 double Calibrations::muon(const std::string &factor, const IndexArray &indices,
                           const FloatArray &eta, const FloatArray &pt, const std::string &state) const {
   const auto index = indices.front();
+  increment(Muon, 1);
   return muonValues_.at(factor)->evaluate({double(std::abs(eta[index])), double(pt[index]), state});
 }
 
@@ -161,11 +177,14 @@ double Calibrations::btag(const IndexArray &indices, const DoubleArray &pt, cons
   const bool central = state == "central";
   const bool charm = state.find("cferr") != std::string::npos;
   double result = 1.0;
+  unsigned count = 0;
   for (unsigned i : indices) {
     if (!(pt[i] > 30.0 && std::abs(eta[i]) < 2.5 && disc[i] > 0.0)) continue;
     if (!central && charm != (flavor[i] == 4)) continue;
+    ++count;
     result *= btagValue_->evaluate({state, flavor[i], double(std::abs(eta[i])), pt[i], double(disc[i])});
   }
+  increment(BTag, count);
   return result;
 }
 

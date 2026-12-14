@@ -1,6 +1,6 @@
 universe = vanilla
 executable = batch/coffea_smoke.sh
-arguments = $(project) $(sample) $(workload) $(first_entry) $(last_entry) $(pin) $(version) $(source) $(executor) $(audit) $(chunksize)
+arguments = $(project) $(sample) $(workload) $(first_entry) $(last_entry) $(pin) $(version) $(source) $(executor) $(audit) $(chunksize) $(ghosts)
 requirements = (OpSysMajorVer == 9)
 request_cpus = 1
 request_memory = 2048

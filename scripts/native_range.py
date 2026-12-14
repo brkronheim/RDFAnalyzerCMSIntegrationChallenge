@@ -23,13 +23,20 @@ def main():
     parser.add_argument("--workload", choices=COHORT_WORKLOADS, default="configured-systematics")
     parser.add_argument("--mixed-states", type=int, choices=(8, 16, 32), default=8)
     parser.add_argument("--booking", choices=("bank", "interleaved"), default="bank")
+    parser.add_argument("--transport", choices=("root", "root-basket-cache", "root-async-basket-cache", "xrd-adaptor"),
+                        default="root")
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--audit-events", action="store_true")
+    parser.add_argument("--profile-graph", action="store_true")
     parser.add_argument("--redirector", default="root://cmsxrootd.fnal.gov")
     parser.add_argument("--core-pin", choices=("stage-two", "frozen"), default="stage-two")
     args = parser.parse_args()
 
     args.output = args.output.resolve()
+    if args.transport != "root" and args.executable.name != "ic-core":
+        raise ValueError("Special transport profiles apply to the Core control only")
+    if args.transport == "xrd-adaptor" and args.threads != 1:
+        raise ValueError("The adaptor comparison uses single-threaded workers")
     if args.threads < 1:
         raise ValueError("At least one CPU is required")
     verify_payloads(args.source.resolve())
@@ -56,15 +63,16 @@ def main():
     source = args.redirector.rstrip("/") + "/" + lfn
     normalization_entries = reference["normalization"]["entries"]
     normalization = 1.0 if data else metadata["xsec"] * PHYSICS["lumi_pb_inverse"] / normalization_entries
+    use_basket_cache = args.transport in ("root-basket-cache", "root-async-basket-cache")
 
     args.output.mkdir(parents=True)
     core_config = args.output / "core.yaml"
-    # Use ROOT's ordinary TTree input route for both executables.
+    # The standard ROOT TTree route is the matched baseline for both executables.
     core_config.write_text(
         f"fileList: [{json.dumps(source)}]\n"
         "treeList: Events\n"
-        "rootInputBackend: root\n"
-        "treeCacheEnabled: false\n"
+        f"rootInputBackend: {'xrd-adaptor' if args.transport == 'xrd-adaptor' else 'root'}\n"
+        f"treeCacheEnabled: {str(use_basket_cache).lower()}\n"
         "treeCacheStats: false\n"
         f"threads: {args.threads}\n"
         "enableSkim: false\n"
@@ -73,6 +81,13 @@ def main():
         "strictSystematics: true\n"
         "batch: true\n"
     )
+    if use_basket_cache:
+        with core_config.open("a") as file:
+            file.write("treeCacheSizeMB: 32\n"
+                       f"treeCacheAsyncPrefetch: {int(args.transport == 'root-async-basket-cache')}\n")
+    elif args.transport == "xrd-adaptor":
+        with core_config.open("a") as file:
+            file.write("xrdMaxReadSources: 1\nxrdReadSiteConcurrency: 2\n")
     config = {
         "source": source, "sample": reference["sample"], "process": metadata["process"],
         "lfn": lfn, "era": year, "campaign": PHYSICS["jec_campaign"][year],
@@ -80,6 +95,7 @@ def main():
         "entry_start": reference["entry_start"], "entry_stop": reference["entry_stop"],
         "whole_file": reference["entry_start"] == 0 and reference["entry_stop"] == reference.get("file_entries"),
         "normalization": normalization, "threads": args.threads, "audit_events": args.audit_events,
+        "profile_graph": args.profile_graph,
         "jec": str(assets / f"JEC{suffix}.json.gz"),
         "pileup": str(assets / f"pileup{suffix}.json.gz"),
         "muon": str(assets / f"muon_Z{suffix}.json.gz"),
@@ -109,6 +125,7 @@ def main():
         "catalog_adler32": reference.get("catalog_adler32"),
         "source_file_uuid": reference.get("file_uuid"),
         "workload": args.workload,
+        "transport": args.transport,
         "physics_contract_sha256": digest(PROJECT / "config/physics.json"),
         "config_sha256": digest(config_file),
         "binary_sha256": digest(binary),

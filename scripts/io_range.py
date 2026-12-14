@@ -44,32 +44,41 @@ def main():
     args.output.mkdir(parents=True)
     source = json.loads(args.range_receipt.read_text())
     branches = json.loads((PROJECT / "config/read-branches.json").read_text())
-    config = {
-        "source": args.redirector.rstrip("/") + "/" + source["lfn"],
-        "entry_start": source["entry_start"], "entry_stop": source["entry_stop"],
-        "branches": branches["all"] + branches["data" if args.data else "corrected_mc"],
-    }
+    sources = source.get("ranges", [source])
+    config = {"branches": branches["all"] + branches["data" if args.data else "corrected_mc"]}
+    ranges = [{"source": args.redirector.rstrip("/") + "/" + row["lfn"],
+               "entry_start": row["entry_start"], "entry_stop": row["entry_stop"]} for row in sources]
+    if len(ranges) > 1:
+        config["ranges"] = ranges
+        orders = (("root-basket-cache", "root-async-open"), ("root-async-open", "root-basket-cache"))
+        source_scope = {"ranges": sources}
+    elif len(ranges) == 1:
+        config.update(ranges[0])
+        orders = (("root-default", "uproot", "root-basket-cache"),
+                  ("root-basket-cache", "root-default", "uproot"))
+        source_scope = {field: sources[0][field] for field in ("lfn", "entry_start", "entry_stop")}
+    else:
+        raise ValueError("No I/O probe ranges")
+    expected = sum(row["entry_stop"] - row["entry_start"] for row in ranges)
     trials = []
-    for index in range(2):
-        engines = ("root-default", "uproot", "root-basket-cache") if index == 0 else (
-            "root-basket-cache", "root-default", "uproot")
+    for index, engines in enumerate(orders):
         for engine in engines:
             if engine == "uproot":
                 result = python_io(config, args.uproot_step)
             else:
-                config["basket_cache_mb"] = 32 if engine == "root-basket-cache" else -1
+                config["basket_cache_mb"] = -1 if engine == "root-default" else 32
+                config["async_open_next"] = engine == "root-async-open"
                 runtime_config = args.output / f"{index}-{engine}.json"
                 write_json(runtime_config, config)
                 completed = subprocess.run([args.root_binary, runtime_config], capture_output=True, text=True)
                 if completed.returncode:
                     raise RuntimeError(completed.stderr)
                 result = json.loads(completed.stdout)
-            if result["processed_events"] != source["entry_stop"] - source["entry_start"]:
+            if result["processed_events"] != expected:
                 raise RuntimeError(f"{engine} did not read the assigned source range")
             trials.append({"trial": index, "backend": engine, **result})
             write_json(args.output / "read-only.json", {
-                "lfn": source["lfn"], "entry_start": source["entry_start"],
-                "entry_stop": source["entry_stop"], "branches": config["branches"],
+                **source_scope, "branches": config["branches"],
                 "workload": "raw TTree reads and branch materialization", "trials": trials,
             })
 

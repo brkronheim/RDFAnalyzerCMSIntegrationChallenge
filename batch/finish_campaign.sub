@@ -1,0 +1,9 @@
+universe = local
+executable = batch/finish_campaign.sh
+arguments = $(project) $(plan) $(run_dir) $(original_cluster) $(schedd) $(runtime) $(inventory) $(root_home) $(extra_libraries)
+getenv = X509_USER_PROXY
+output = $(run_dir)/finalizer.out
+error = $(run_dir)/finalizer.err
+log = $(run_dir)/finalizer.events
+notification = Never
+queue 1

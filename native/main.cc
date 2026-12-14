@@ -6,6 +6,7 @@
 #include <analyzer.h>
 #endif
 #include <TFile.h>
+#include <ROOT/RDFHelpers.hxx>
 #include <boost/property_tree/json_parser.hpp>
 
 #include <chrono>
@@ -23,6 +24,13 @@ using Clock = std::chrono::steady_clock;
 double elapsed(Clock::time_point start) {
   return std::chrono::duration<double>(Clock::now() - start).count();
 }
+
+// The SDK exposes an RNode. ROOT 6.40's typed RDataFrame overload draws the
+// whole loop, while the RNode overload draws only its branch.
+struct ProfileGraphHead : ic::Node {
+  explicit ProfileGraphHead(const ic::Node &node) : ic::Node(node) {}
+  auto loop() const { return GetLoopManager(); }
+};
 
 void save(ic::Results &results, const ic::Settings &settings, const std::string &path) {
   TFile output(path.c_str(), "CREATE");
@@ -64,7 +72,8 @@ int main(int argc, char **argv) try {
   const std::string backend = bankBooking ? "core-histogram-bank" : "core-interleaved";
   Analyzer analyzer(tree.get<std::string>("core_config"));
   auto &provider = analyzer.getDataFrameProvider();
-  auto graph = ic::prepareInputs(provider.getDataFrame(), settings);
+  ic::Node source = provider.getDataFrame();
+  auto graph = ic::prepareInputs(source, settings);
   provider.setDataFrame(ic::nominalFactors(graph.fixed, calibrations));
   auto results = ic::coreGraph(analyzer, settings, calibrations, bankBooking);
   const char *revision = RDFANALYZER_GIT_HASH;
@@ -73,7 +82,8 @@ int main(int argc, char **argv) try {
 #else
   const std::string backend = "direct-rdataframe";
   ROOT::RDataFrame frame("Events", settings.source);
-  auto graph = ic::prepareInputs(frame, settings);
+  ic::Node source = frame;
+  auto graph = ic::prepareInputs(source, settings);
   auto results = ic::bareGraph(ic::nominalFactors(graph.fixed, calibrations), settings, calibrations);
   const char *revision = "";
 #endif
@@ -83,6 +93,8 @@ int main(int argc, char **argv) try {
   const auto actualSlots = ROOT::IsImplicitMTEnabled() ? ROOT::GetThreadPoolSize() : 1;
   if (slots != actualSlots || (slots == 1 && ROOT::IsImplicitMTEnabled()))
     throw std::runtime_error("Actual ROOT threading does not match the requested mode");
+  if (settings.profileGraph)
+    ROOT::RDF::SaveGraph(ProfileGraphHead(source).loop(), (output / "graph.dot").string());
   const auto ready = Clock::now();
   const auto processed = graph.entries.GetValue();
   const auto skimmed = graph.skimmed.GetValue();
@@ -119,7 +131,17 @@ int main(int argc, char **argv) try {
   for (std::size_t i = 0; i < results.labels.size(); ++i)
     receipt << (i ? ",\n" : "\n") << "    \"" << results.labels[i] << "\": "
             << results.histograms[i]->GetEntries();
-  receipt << "\n  }\n}\n";
+  receipt << "\n  }";
+  if (settings.profileGraph && calibrations) {
+    receipt << ",\n  \"correction_evaluations\": {";
+    bool first = true;
+    for (const auto &[name, count] : calibrations->evaluationCounts()) {
+      receipt << (first ? "\n" : ",\n") << "    \"" << name << "\": " << count;
+      first = false;
+    }
+    receipt << "\n  }";
+  }
+  receipt << "\n}\n";
   if (!receipt) throw std::runtime_error("Failed writing native metrics");
   return 0;
 } catch (const std::exception &error) {

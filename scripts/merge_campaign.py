@@ -5,6 +5,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+from time import perf_counter, process_time
 
 import numpy as np
 import uproot
@@ -49,6 +50,15 @@ def read_receipts(paths, plan, generator_audit):
         root_file = path.parent / "native/histograms.root"
         if digest(root_file) != row["histogram_root_sha256"]:
             raise ValueError(f"Corrupted histogram payload: {key}")
+        config_path = path.parent / "config.json"
+        if digest(config_path) != row["config_sha256"]:
+            raise ValueError(f"Corrupted worker configuration: {key}")
+        config = json.loads(config_path.read_text())
+        expected_active = [state["label"] for state in config["active"]]
+        if row["active_variations"] != expected_active:
+            raise ValueError(f"Configuration and receipt systematic inventory differ: {key}")
+        if row["histogram_actions"] != len(expected_active) + 1 or row["foreign_nominal_copies"] != len(config["foreign"]):
+            raise ValueError(f"Incorrect booked or copied histogram count: {key}")
         reference_sum = planned["expected_generator_sum"]
         if key in generator_audit:
             audit = generator_audit[key]
@@ -61,7 +71,7 @@ def read_receipts(paths, plan, generator_audit):
         elif reference_sum is not None and not math.isclose(row["raw_generator_sum"], reference_sum,
                                                             rel_tol=2e-10, abs_tol=1e-4):
             raise ValueError(f"Runs and Events differ. Supply an independent Events sum audit for {key}")
-        accepted[key] = (root_file, row)
+        accepted[key] = (root_file, row, ["nominal", *expected_active, *config["foreign"]])
     if missing := expected.keys() - accepted.keys():
         raise ValueError(f"Missing {len(missing)} accepted source files, first: {min(missing)}")
     return accepted, fingerprint
@@ -70,10 +80,12 @@ def read_receipts(paths, plan, generator_audit):
 def reduce_histograms(accepted, manifest):
     outputs = {}
     process_axes = {}
-    for key, (path, receipt) in sorted(accepted.items()):
+    for key, (path, receipt, expected_labels) in sorted(accepted.items()):
         process = manifest["samples"][key[0]]["metadata"]["process"]
         with uproot.open(path) as root:
             labels = root.keys(cycle=False)
+            if labels != expected_labels:
+                raise ValueError(f"Histogram labels or ordering disagree with the sealed configuration for {key}")
             if process not in process_axes:
                 process_axes[process] = set(labels)
             elif set(labels) != process_axes[process]:
@@ -104,6 +116,7 @@ def reduce_histograms(accepted, manifest):
 
 
 def main():
+    start, cpu_start = perf_counter(), process_time()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("plan", type=Path)
@@ -127,12 +140,16 @@ def main():
                 raise ValueError(f"Duplicate generator audit entry: {key}")
             audit[key] = row
     accepted, fingerprint = read_receipts(paths, plan, audit)
+    verified = perf_counter()
     histograms = reduce_histograms(accepted, manifest)
     write_json(args.output, {
         "scope": plan["scope"], "plan_sha256": digest(args.plan), "files": len(accepted),
         "events": plan["events"], "runtime": dict(zip(FINGERPRINT, fingerprint, strict=True)),
         "independent_event_weight_audits": len(audit),
-        "accepted_worker_cpu_seconds": math.fsum(row["worker_cpu_seconds"] for _, row in accepted.values()),
+        "accepted_worker_cpu_seconds": math.fsum(row["worker_cpu_seconds"] for _, row, _ in accepted.values()),
+        "reduction": {"verification_wall_seconds": verified - start,
+                      "histogram_reduction_wall_seconds": perf_counter() - verified,
+                      "coordinator_cpu_seconds_before_json_write": process_time() - cpu_start},
         "histograms": histograms,
     })
 

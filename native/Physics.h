@@ -5,6 +5,8 @@
 #include <correction.h>
 
 #include <algorithm>
+#include <array>
+#include <atomic>
 #include <cmath>
 #include <map>
 #include <memory>
@@ -65,7 +67,7 @@ struct Settings {
   std::string jec, pileup, muon, btag, lumiMask;
   unsigned long long start, stop;
   double normalization;
-  bool data, corrections, auditEvents, wholeFile;
+  bool data, corrections, auditEvents, wholeFile, profileGraph;
   int bins;
   double lowEdge, highEdge;
   Selection selection;
@@ -86,9 +88,14 @@ public:
   double pileup(float interactions, const std::string &state) const;
   double muon(const std::string &factor, const IndexArray &indices, const FloatArray &eta,
               const FloatArray &pt, const std::string &state) const;
+  std::map<std::string, unsigned long long> evaluationCounts() const;
   double btag(const IndexArray &indices, const DoubleArray &pt, const FloatArray &eta,
               const FloatArray &disc, const IntArray &flavor, const std::string &state) const;
 private:
+  enum Counter { NominalJEC, ShiftedJEC, Pileup, Muon, BTag, CounterCount };
+  void increment(Counter counter, unsigned long long value) const;
+  bool profile_;
+  mutable std::array<std::atomic<unsigned long long>, CounterCount> evaluations_{};
   std::string campaign_;
   std::unique_ptr<correction::CorrectionSet> jec_, pileup_, muon_, btag_;
   correction::Correction::Ref l1_, l2_, pileupValue_, btagValue_;

@@ -16,8 +16,8 @@ def variation_plan(contract, year, workload, limit):
     elif workload == "mixed":
         objects = [name for name in order if sources[name]["type"] == "object"]
         weights = [name for name in order if sources[name]["type"] == "event"]
-        order = [name for pair in zip(objects, weights) for name in pair]
-        order = order[:limit // 2]
+        mixed = {name for name in [name for pair in zip(objects, weights) for name in pair][:limit // 2]}
+        order = [name for name in order if name in mixed]
     linked = {parent: source for source in sources.values() for parent in source["linked_to"]}
     result = []
     for name in order:

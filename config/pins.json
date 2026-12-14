@@ -6,7 +6,8 @@
       "coffea": "2026.4.0"
     },
     "public-current": {
-      "revision": "f6cd7e1cf6801cad1a743b332c9deed073b70a00"
+      "revision": "f6cd7e1cf6801cad1a743b332c9deed073b70a00",
+      "coffea": "2026.11.0"
     }
   },
   "core": {
@@ -26,7 +27,13 @@
     "analysis_chunk_events": 500000,
     "allocated_single_core_workers": 800,
     "variations_reported": 66,
-    "nominal": {"cpu_event_rate_hz": 85800, "allocated_event_rate_hz_per_core": 28900},
-    "systematics": {"cpu_event_rate_hz": 12600, "allocated_event_rate_hz_per_core": 9500}
+    "nominal": {
+      "cpu_event_rate_hz": 85800,
+      "allocated_event_rate_hz_per_core": 28900
+    },
+    "systematics": {
+      "cpu_event_rate_hz": 12600,
+      "allocated_event_rate_hz_per_core": 9500
+    }
   }
 }

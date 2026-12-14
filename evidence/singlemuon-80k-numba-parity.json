@@ -1,0 +1,418 @@
+{
+  "entry_start": 0,
+  "entry_stop": 80000,
+  "lfn": "/store/data/Run2018D/SingleMuon/NANOAOD/UL2018_MiniAODv2_NanoAODv9-v1/130000/02945FF5-75FA-D14B-ADDC-68A0F71E6F5E.root",
+  "routes": {
+    "1": {
+      "jobs": [
+        {
+          "counts": {
+            "input": 80000,
+            "selected": 1,
+            "skimmed": 3382,
+            "workshop_mtt": 1
+          },
+          "entry_start": 0,
+          "entry_stop": 80000,
+          "event_loops": 1,
+          "histograms": {
+            "workshop_mtt": {
+              "edges": [
+                200.0,
+                340.0,
+                480.0,
+                620.0,
+                760.0,
+                900.0,
+                1040.0,
+                1180.0,
+                1320.0,
+                1460.0,
+                1600.0,
+                1740.0,
+                1880.0,
+                2020.0,
+                2160.0,
+                2300.0,
+                2440.0,
+                2580.0,
+                2720.0,
+                2860.0,
+                3000.0
+              ],
+              "sumw": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sumw2": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "numba_bridges": [
+            {
+              "bridge_class": "numba.core.ccallback.CFunc",
+              "column": "ic_skim",
+              "definition_registered": true,
+              "input_types": [
+                "bool",
+                "float"
+              ],
+              "kind": "native-cfunc",
+              "require_native": true,
+              "return_type": "bool"
+            },
+            {
+              "bridge_class": "numba.core.ccallback.CFunc",
+              "column": "ic_good_lumi",
+              "definition_registered": true,
+              "input_types": [
+                "unsigned int",
+                "unsigned int"
+              ],
+              "kind": "native-cfunc",
+              "require_native": true,
+              "return_type": "bool"
+            },
+            {
+              "bridge_class": "numba.core.ccallback.CFunc",
+              "column": "ic_mu",
+              "definition_registered": true,
+              "input_types": [
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<int>",
+                "ROOT::VecOps::RVec<int>"
+              ],
+              "kind": "native-cfunc",
+              "require_native": true,
+              "return_type": "int"
+            },
+            {
+              "bridge_class": "numba.core.ccallback.CFunc",
+              "column": "ic_jet",
+              "definition_registered": true,
+              "input_types": [
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<int>",
+                "ROOT::VecOps::RVec<float>"
+              ],
+              "kind": "native-cfunc",
+              "require_native": true,
+              "return_type": "int"
+            },
+            {
+              "bridge_class": "numba.core.ccallback.CFunc",
+              "column": "ic_fat",
+              "definition_registered": true,
+              "input_types": [
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>"
+              ],
+              "kind": "native-cfunc",
+              "require_native": true,
+              "return_type": "int"
+            },
+            {
+              "bridge_class": "numba.core.ccallback.CFunc",
+              "column": "ic_pass",
+              "definition_registered": true,
+              "input_types": [
+                "int",
+                "int",
+                "int",
+                "ROOT::VecOps::RVec<float>",
+                "float"
+              ],
+              "kind": "native-cfunc",
+              "require_native": true,
+              "return_type": "bool"
+            },
+            {
+              "bridge_class": "numba.core.ccallback.CFunc",
+              "column": "ic_mtt",
+              "definition_registered": true,
+              "input_types": [
+                "int",
+                "int",
+                "int",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "ROOT::VecOps::RVec<float>",
+                "float",
+                "float"
+              ],
+              "kind": "native-cfunc",
+              "require_native": true,
+              "return_type": "double"
+            }
+          ],
+          "session": {},
+          "timings": {
+            "execute_s": 5.342282488942146,
+            "process_cpu_s": 13.182509416999999,
+            "setup_s": 23.295431850478053
+          }
+        }
+      ],
+      "matching_bins_and_variances": true
+    },
+    "2": {
+      "jobs": [
+        {
+          "counts": {
+            "input": 40000,
+            "selected": 1,
+            "skimmed": 1722,
+            "workshop_mtt": 1
+          },
+          "entry_start": 0,
+          "entry_stop": 40000,
+          "event_loops": 1,
+          "histograms": {
+            "workshop_mtt": {
+              "edges": [
+                200.0,
+                340.0,
+                480.0,
+                620.0,
+                760.0,
+                900.0,
+                1040.0,
+                1180.0,
+                1320.0,
+                1460.0,
+                1600.0,
+                1740.0,
+                1880.0,
+                2020.0,
+                2160.0,
+                2300.0,
+                2440.0,
+                2580.0,
+                2720.0,
+                2860.0,
+                3000.0
+              ],
+              "sumw": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sumw2": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "numba_bridges": [],
+          "session": {
+            "compilation_attempts": 7,
+            "jobs_started": 1,
+            "max_jobs": 2,
+            "max_numba_signatures": 16,
+            "registered_signatures": 7
+          },
+          "timings": {
+            "execute_s": 3.947293184697628,
+            "process_cpu_s": 12.502585167,
+            "setup_s": 11.449926517903805,
+            "total_s": 15.397219702601433
+          }
+        },
+        {
+          "counts": {
+            "input": 40000,
+            "selected": 0,
+            "skimmed": 1660,
+            "workshop_mtt": 0
+          },
+          "entry_start": 40000,
+          "entry_stop": 80000,
+          "event_loops": 1,
+          "histograms": {
+            "workshop_mtt": {
+              "edges": [
+                200.0,
+                340.0,
+                480.0,
+                620.0,
+                760.0,
+                900.0,
+                1040.0,
+                1180.0,
+                1320.0,
+                1460.0,
+                1600.0,
+                1740.0,
+                1880.0,
+                2020.0,
+                2160.0,
+                2300.0,
+                2440.0,
+                2580.0,
+                2720.0,
+                2860.0,
+                3000.0
+              ],
+              "sumw": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sumw2": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "numba_bridges": [],
+          "session": {
+            "compilation_attempts": 7,
+            "jobs_started": 2,
+            "max_jobs": 2,
+            "max_numba_signatures": 16,
+            "registered_signatures": 7
+          },
+          "timings": {
+            "execute_s": 2.3268721364438534,
+            "process_cpu_s": 1.4952361189999994,
+            "setup_s": 4.827851507812738,
+            "total_s": 7.154723644256592
+          }
+        }
+      ],
+      "matching_bins_and_variances": true
+    }
+  },
+  "sample": "data_13"
+}

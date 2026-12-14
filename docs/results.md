@@ -31,7 +31,15 @@ The full workload on this file used 10.9× less measured CPU time with Core than
 
 Three interleaved full-workload native trials on one separate slot gave medians of 15.50 CPU s for the bank, 15.47 s for interleaved Core, and 16.88 s for direct RDF. The bank and interleaved booking differences were smaller than the spread of their worker runs. The workload contains one official observable. Nominal, weight-only, kinematic-only, and mixed 8/16/32 label runs remain in the raw records.
 
+The 40,000-entry graph witness counted 527 RDF nodes with Core and 472 with direct RDF for all states. Each booked 82 actions including the three counters, had 57 filter nodes and traversed the input once. Both performed the same correction evaluations in every tested state subset. In the full graph, the counters recorded 554 nominal JEC evaluations, 14,958 shifted JEC evaluations, 7,588 b-tag, 234 muon and 78 pileup evaluations. The JES and weight-only graphs have 57 and 3 filter nodes respectively. The nominal channel audit selected exactly one muon and one AK8 jet per event, with three to eight selected AK4 jets on this range. [Graph and correction counts](../evidence/graph-and-correction-counts.json) · [Object multiplicities](../evidence/ttbar-40k-object-multiplicities.json)
+
 The standalone I/O floor materialized all declared narrow MC branches on the same range. On the separate Rubin execute node, the ROOT exact basket-cache control reduced observed ROOT read calls from 26 to 19 and bytes from 123.45 MB to 122.52 MB. Uproot requested 122.51 MB. The ROOT read-floor route reads the declared branches for every input entry. The native analysis demand-loads branches through its selections, so its CPU can be lower than the separate read-floor route.
+
+The public weight-only Coffea control used 31.10 Runner CPU-seconds for 24 active directions. The JES-only control used 132.97 seconds for 54 active directions. Both native routes matched all bins in each control exactly. The tests ran in separate single-slot jobs. The modern 2026.11 virtual-array Runner used 168.14 CPU-seconds for the same full systematic range in a separate job and wrote a byte-identical histogram to the 2026.4 Runner. [Coffea subset records](../evidence/coffea-systematic-subset-trials.json) · [Modern and derivative records](../evidence/coffea-derivative-and-modern-parity.json)
+
+The frozen and stage-two SDKs both reproduced all 139 slices exactly. Two interleaved comparisons on an Intel Xeon Gold 5420+ with each SDK's interleaved booking gave median executable CPU of 12.01 seconds for v1.1.1 and 11.71 for stage two. The comparison qualifies the pinned SDKs and has two observations per configuration. [Pinned SDK trials](../evidence/frozen-stage2-sdk-trials.json)
+
+The single-slot XrdAdaptor witness also matched every histogram. Standard ROOT analysis runs took 31.49–38.54 executable wall seconds and adaptor runs took 33.83–39.75 on the same slot. The adaptor's own transport counter reported 122.98 MB per trial, close to the 123.03 MB ROOT observed with its ordinary route. ROOT's TFile counter under the adaptor covered only 42.9 kB, so it cannot stand in for adaptor traffic. The separate 32 MiB analysis basket-cache points read 135.52 MB with either prefetch setting and took 25.77 and 31.18 wall seconds. In the two-file raw-read witness, the next remote file was already open when needed in both asynchronous trials. Both schemes read 125.04 MB, and median elapsed time was 56.61 seconds with asynchronous opening and 58.25 with synchronous opening. These tests qualify the one-thread transport and illustrate timing dispersion. [Native transport trials](../evidence/native-transport-trials.json) · [Two-file asynchronous opening](../evidence/multi-file-async-open-trials.json)
 
 ## UMD batch and accounting
 
@@ -42,6 +50,28 @@ The standalone I/O floor materialized all declared narrow MC branches on the sam
 
 The catalog cohort accumulated 91,286 events per worker CPU-second and 39,935 per allocated slot-second, with a peak reported process RSS of 703,868 KiB. ROOT file counters reported 2.28 GB. Condor supplied the allocation timeline; task queueing contributes to submit-to-terminal elapsed time. Allocation seconds come from integrating actual execution intervals and their allocated CPUs. Failed deployment attempts are retained and excluded from accepted file counts.
 
+The identical 28-file cohort reduced to identical bins at each concurrency tested. Execute hosts were scheduled by the pool, and the one-slot trial includes idle intervals between jobs. Active processing is the union of allocation intervals. [Scaling receipts](../evidence/catalog-cohort-scaling.json)
+
+| Maximum workers | Submit to terminal s | Active s | Allocated slot s | Accepted executable CPU s | Active speedup |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 592 | 519 | 519 | 251.83 | 1.00× |
+| 4 | 185 | 179 | 563 | 251.68 | 2.90× |
+| 8 | 90 | 88 | 555 | 242.79 | 5.90× |
+
 Scaling these observed rates to the public catalog gives about 20.8 successful worker CPU-hours, 47.5 allocated slot-hours, and 0.70 TB of bytes requested through ROOT. The histogram size forecast from the 28-file sample is about 1.1 GB before reduction, excluding receipts and logs. These are sample-based forecasts. The published file-size mix includes many small W+jets files, so open times and batch tails can materially change the full campaign.
 
 The exact historical 66-state run remains an external reference. Qualification measurements on UMD use the explicit public configuration and its 78 active directions per MC era.
+
+## Additional matched controls
+
+The complete 11-file Coffea cohort covered 5,297,638 events in all three years, with the catalog-normalized source denominators. Every materialized weighted bin and variance matched Core exactly. The DY, diboson and QCD representatives in this cohort had no channel fills, and their native slices were zero. On the 22,163,797-event cohort, the complete Core and bare RDF reductions agree exactly for all 1,252 slices across ten processes. Core used 242.79 worker CPU-seconds and direct RDF used 328.01. The cohorts occupied different slot counts and host mixes.
+
+The no-ghost Coffea derivative preserved byte-identical histograms in the million-entry comparison. It used 152.67 Runner CPU-seconds versus 165.30 in the stock historical-derived route. The projected modern Dask-Awkward reference preserved the same shape across two 500,000-entry partitions. Its observed Runner CPU was 243.31 seconds in a separate one-slot run. This was a one-worker qualification with persistent calibration state per Dask worker. A run with remote scheduler workers remains unqualified.
+
+The Numba lane authored the selection, luminosity mask and mass in Python and required the native Numba bridge. The fresh 80,000-entry SingleMuon run and two disjoint 40,000-entry persistent-session runs both matched the Coffea nominal histogram exactly. Seven signatures were compiled for the first persistent range. The second range reused all seven. This is a nominal data qualification, with MC correction and systematic authoring covered by the native C++ lanes.
+
+One published RNTuple file matched its original NanoAOD file by basename and had the same 1,320,000 entries. The compared event identifiers and required physics columns were identical on the first 20,000 entries. The RNTuple object was accessible through the CMS redirector. The remote witness recorded about 4.11 MB of Uproot requests for the RNTuple and 4.97 MB for the TTree. File open and setup dominated the single trial. The independent benchmark uses the original TTree for its primary comparisons.
+
+The paper's separate wide-branch plain-Uproot read-only measurement excludes 1,060 input files that failed to process. The historical narrow-branch physics numbers and that read-only row have different workloads and reported coverage. [Proceedings section 3.1](https://arxiv.org/html/2609.34698v1#S3.SS1)
+
+See the [systematic-workload figure](../evidence/native-systematic-cost.png), [native trial records](../evidence/native-systematic-trials.json), [matched trial records](../evidence/matched-million-event-trials.json), and other files under `evidence/` for raw receipts and separate scopes.

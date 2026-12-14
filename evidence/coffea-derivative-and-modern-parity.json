@@ -1,0 +1,84 @@
+[
+  {
+    "backend": "upstream-coffea-runner-iterative",
+    "coffea_metrics": {
+      "bytesread": 122514320,
+      "chunks": 1,
+      "entries": 1000000,
+      "processtime": 155.50659036636353
+    },
+    "environment": {
+      "awkward": "2.15.1",
+      "boost-histogram": "1.8.1",
+      "coffea": "2026.4.0",
+      "correctionlib": "2.9.0",
+      "dask-awkward": "2026.2.1",
+      "hist": "2.12.1",
+      "uproot": "5.7.9"
+    },
+    "ghost_observables_enabled": false,
+    "max_absolute": {
+      "sumw": 0.0,
+      "sumw2": 0.0
+    },
+    "processed_events": 1000000,
+    "runner_cpu_seconds": 152.671814542,
+    "runner_wall_seconds": 168.26984520070255,
+    "skimmed_events": 74552,
+    "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289"
+  },
+  {
+    "backend": "coffea-projected-dask-awkward-upstream-partitions",
+    "coffea_metrics": {
+      "chunks": 2,
+      "entries": 1000000
+    },
+    "environment": {
+      "awkward": "2.15.1",
+      "boost-histogram": "1.8.1",
+      "coffea": "2026.11.0",
+      "correctionlib": "2.9.0",
+      "dask-awkward": "2026.2.1",
+      "hist": "2.12.1",
+      "uproot": "5.7.9"
+    },
+    "ghost_observables_enabled": true,
+    "max_absolute": {
+      "sumw": 3.410605131648481e-13,
+      "sumw2": 4.547473508864641e-12
+    },
+    "processed_events": 1000000,
+    "runner_cpu_seconds": 243.314411024,
+    "runner_wall_seconds": 259.6207662411034,
+    "skimmed_events": 74552,
+    "upstream_revision": "f6cd7e1cf6801cad1a743b332c9deed073b70a00"
+  },
+  {
+    "backend": "upstream-coffea-runner-iterative",
+    "coffea_metrics": {
+      "bytesread": 122514320,
+      "chunks": 1,
+      "entries": 1000000,
+      "processtime": 170.4717788696289
+    },
+    "environment": {
+      "awkward": "2.15.1",
+      "boost-histogram": "1.8.1",
+      "coffea": "2026.11.0",
+      "correctionlib": "2.9.0",
+      "dask-awkward": "2026.2.1",
+      "hist": "2.12.1",
+      "uproot": "5.7.9"
+    },
+    "ghost_observables_enabled": true,
+    "max_absolute": {
+      "sumw": 0.0,
+      "sumw2": 0.0
+    },
+    "processed_events": 1000000,
+    "runner_cpu_seconds": 168.144172339,
+    "runner_wall_seconds": 183.50629223883152,
+    "skimmed_events": 74552,
+    "upstream_revision": "f6cd7e1cf6801cad1a743b332c9deed073b70a00"
+  }
+]
