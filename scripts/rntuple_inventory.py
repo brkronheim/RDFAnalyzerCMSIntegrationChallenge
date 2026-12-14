@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Map the published converted catalog and verify its analysis inputs against NanoAOD."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+import subprocess
 from time import perf_counter, process_time
 
 from coffea_reference import PROJECT, digest, write_json
@@ -38,6 +40,82 @@ def inventory(catalog_path, mapping_path):
                 absent_original_files=len(indexed), absent_original_entries=sum(r['entries'] for r in indexed.values()),
                 absent_original_lfns=sorted(row['lfn'] for row in indexed.values()),
                 unmatched_converted=unmatched, pairs=matched)
+
+
+def discover(catalog_path, fileset_path, endpoint, concurrency):
+    published = json.loads(fileset_path.read_text())
+    directories = {}
+    for sample, files in published.items():
+        parents = {str(Path('/' + path.lstrip('/')).parent) for path in files}
+        if len(parents) != 1:
+            raise ValueError(f'Unexpected published RNTuple namespace for {sample}')
+        directories[sample], = parents
+
+    def scan(item):
+        sample, directory = item
+        command = ['xrdfs', endpoint, 'ls', directory]
+        try:
+            result = subprocess.run(command, capture_output=True, text=True, check=False, timeout=18)
+        except subprocess.TimeoutExpired:
+            return sample, dict(directory=directory, files=[], status='timeout')
+        paths = sorted(set(path for path in result.stdout.splitlines()
+                           if str(Path(path).parent) == directory and Path(path).suffix == '.root'))
+        return sample, dict(directory=directory, files=paths,
+                            status='listed' if result.returncode == 0 else 'failed',
+                            returncode=result.returncode)
+    with ThreadPoolExecutor(max_workers=concurrency) as workers:
+        listings = dict(workers.map(scan, sorted(directories.items())))
+    catalog = json.loads(catalog_path.read_text())
+    original = {(row['sample'], Path(row['lfn']).name): row for row in catalog['files']}
+    discovered = {}
+    found_originals = []
+    for sample, listing in listings.items():
+        if listing['status'] != 'listed':
+            continue
+        named = {'/' + path.lstrip('/') for path in published[sample]}
+        for path in listing['files']:
+            key = sample, Path(path).name
+            if path not in named and key in original:
+                row = original[key]
+                discovered[row['lfn']] = dict(ttree=row['lfn'], rntuple=path, sample=sample,
+                                               expected_entries=row['entries'], source_bytes=row['file_size_bytes'])
+            if key in original:
+                found_originals.append(original[key])
+    return dict(endpoint=endpoint, published_fileset_sha256=digest(fileset_path),
+                source_catalog_sha256=digest(catalog_path), listings=listings,
+                listed_directories=sum(row['status'] == 'listed' for row in listings.values()),
+                listed_original_files=len(found_originals), discovered_files=len(discovered),
+                discovered_entries=sum(row['expected_entries'] for row in discovered.values()), pairs=discovered)
+
+
+def seal(registry_paths, receipt_dirs):
+    catalog = {}
+    for path in registry_paths:
+        for lfn, pair in json.loads(path.read_text())['pairs'].items():
+            if lfn in catalog and catalog[lfn]['rntuple'] != pair['rntuple']:
+                raise ValueError(f'Conflicting converted product for {lfn}')
+            catalog[lfn] = pair
+    accepted = {}
+    failures = 0
+    for directory in receipt_dirs:
+        for path in sorted(directory.glob('[0-9]*.json')):
+            row = json.loads(path.read_text())
+            if not row['matched']:
+                failures += 1
+                continue
+            lfn = row['ttree']
+            source = catalog[lfn]
+            if (any(row[key] != source[key] for key in ('sample', 'rntuple', 'expected_entries'))
+                    or row['checked_entries'] != source['expected_entries']
+                    or not {'run', 'luminosityBlock', 'event'} <= set(row['checked_columns'])):
+                raise ValueError(f'Verification result failed its logical source contract: {path.name}')
+            if lfn in accepted and any(row[key] != accepted[lfn][key]
+                                      for key in ('ttree_uuid', 'rntuple_uuid', 'checked_columns')):
+                raise ValueError(f'Qualified source changed across format verification attempts: {lfn}')
+            accepted.setdefault(lfn, row)
+    return dict(registry_sha256=[digest(path) for path in registry_paths],
+                verified_files=len(accepted), verified_entries=sum(row['checked_entries'] for row in accepted.values()),
+                verification_failures=failures, not_yet_verified=len(catalog) - len(accepted), pairs=accepted)
 
 
 def compare_columns(pair, manifest, redirector, block, ttree_redirector=None):
@@ -102,6 +180,15 @@ def main():
     mapping = modes.add_parser('inventory')
     for name in ('catalog', 'fileset', 'output'):
         mapping.add_argument(name, type=Path)
+    listing = modes.add_parser('discover')
+    for name in ('catalog', 'fileset', 'output'):
+        listing.add_argument(name, type=Path)
+    listing.add_argument('--endpoint', required=True)
+    listing.add_argument('--concurrency', type=int, choices=range(1, 5), default=2)
+    ledger = modes.add_parser('seal')
+    ledger.add_argument('output', type=Path)
+    ledger.add_argument('--registry', type=Path, required=True, action='append')
+    ledger.add_argument('--receipts', type=Path, required=True, action='append')
     check = modes.add_parser('verify')
     for name in ('pair', 'manifest', 'output'):
         check.add_argument(name, type=Path)
@@ -111,6 +198,12 @@ def main():
     args = p.parse_args()
     if args.mode == 'inventory':
         write_json(args.output, inventory(args.catalog, args.fileset))
+        return
+    if args.mode == 'seal':
+        write_json(args.output, seal(args.registry, args.receipts))
+        return
+    if args.mode == 'discover':
+        write_json(args.output, discover(args.catalog, args.fileset, args.endpoint, args.concurrency))
         return
     pair = json.loads(args.pair.read_text())
     try:

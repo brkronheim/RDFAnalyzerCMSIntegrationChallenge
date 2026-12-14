@@ -7,6 +7,7 @@ An independent implementation of the IRIS-HEP CMS single-muon Z′ → tt̄ anal
 - [Validation and performance evidence](docs/results.md)
 - [Core workload findings](docs/core-findings.md)
 - [Selective Coffea and second-stage benchmarks](docs/second-stage.md)
+- [Grouped native and packed Coffea production](docs/third-stage.md)
 
 The two public source pins enumerate 13,521 file identities and 125 sample keys. CMS DBS records 6,830,355,418 entries and 10,721,822,913,805 bytes for those identities. Both source pins dispatch 78 active variation directions per MC era and produce up to 139 slices per MC process for the pooled output. The proceedings report 13,520 files and 66 variations. The exact measurement revision, selected variation list, and production input ledger remain unidentified. This repository calls its workload **public configured systematics**. [CHEP proceedings](https://arxiv.org/html/2609.34698v1)
 

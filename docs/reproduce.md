@@ -165,3 +165,39 @@ The Python MC driver also accepts `--compiled-kernels` to keep graph authoring i
 The Dask coordinator writes completed lanes to a per-job shared checkpoint as soon as their histograms have been serialized. It keeps raw growth-axis ordering and writes a second snapshot with canonical process and systematic ordering. The private mutual TLS directory is separate from these checkpoint directories. Hold the source ranges constant when comparing Dask and Runner. Record partition sizes and source handlers alongside the timings.
 
 Set `--persistent-python` on the cohort worker to reuse interpreter initialization across a sample-consistent shard. Each range still gets a fresh analysis graph, an independent histogram payload, its own source receipt and the complete sample denominator. Keep the independent-process and persistent worker accounting in separate lanes.
+
+## Grouped production and input-format controls
+
+Use the sealed stage-three analysis and the independently qualified installed SDK. The worker runtime contains the exact analysis, SDK-linked executables, dependency libraries and checksum manifest. The pinned upstream analysis, private proxy, and source catalog are referenced separately. Build and seal in a fresh directory with a compatible ROOT and compiler environment. See the [grouped production report](third-stage.md) for the tested revisions and resource limits.
+
+Set `IC_STAGE3_RUNTIME` to the sealed runtime directory, `IC_STAGE3_ROOT` to the pinned ROOT install, and `IC_STAGE3_EXTRA_LIBRARIES` to the compatible library search path used at link time. Export `IC_STAGE3_SCHEDD` when the schedd differs from the UMD Rubin default. Condor delegates an existing CMS proxy in the usual site environment. Start from a small selection using `--select` with a prior sealed manifest plan when qualifying a new runtime.
+
+```bash
+python=.cache/coffea-2026.11/bin/python
+manifest=runs/chep-source-contract/manifest.json
+catalog=.cache/das-inventory/dbs-inventory.json
+endpoint=root://cmsxrootd.fnal.gov
+
+"$python" scripts/production_plan.py "$manifest" "$catalog" "$IC_COFFEA_PLAN" \
+  --backend coffea --target-entries 8000000 --max-files 24 --chunk-size 2000000 \
+  --redirector "$endpoint"
+"$python" scripts/production_plan.py "$manifest" "$catalog" "$IC_CORE_PLAN" \
+  --backend core --target-entries 16000000 --max-files 32 --transport root \
+  --redirector "$endpoint"
+
+IC_STAGE3_FINISH=1 batch/submit_stage3.sh "$IC_COFFEA_PLAN" 32
+IC_STAGE3_FINISH=1 batch/submit_stage3.sh "$IC_CORE_PLAN" 32
+```
+
+The submissions record attempt IDs under each plan's `jobs-run` directory. The local coordinator waits for terminal scheduler evidence, retries only missing jobs on ordinary alternate CMS redirectors, and schedules one analysis reduction slot. Resuming from archived receipts retains previously accepted jobs. For an exceptional packed-memory recovery, generate an explicit missing-job queue and submit it with the same manifest and processor, specifying the smaller `--chunk-size` in the fourth argument to the submission wrapper. The smaller value may be used for unresolved jobs after the previous attempt is terminal. The acceptance and metrics record the actual chunk and endpoint.
+
+```bash
+"$python" scripts/production_progress.py "$IC_CORE_PLAN/plan.json" "$IC_CORE_PLAN/jobs-run"
+"$python" scripts/compare_production.py \
+  "$IC_CORE_PLAN/jobs-run/reduction/verified" "$IC_COFFEA_PLAN/jobs-run/reduction/verified" \
+  "$IC_COMPARISON"
+```
+
+To inspect storage products, run `scripts/rntuple_inventory.py inventory` on the exact DAS catalog and the pinned upstream `example_cms/rntuples.json`. To qualify a representative candidate, write its `pairs` record into a JSON file and run `scripts/rntuple_inventory.py verify`, or submit it through `batch/rntuple_verify.sub` with one candidate path per queue row. Keep the successful whole-file verification records in a JSON object keyed as `{"pairs": {"<original LFN>": <verification record>}}`. An RNTuple plan uses `--converted "$IC_CONVERTED_LEDGER"` and `--transport root`. Native submissions pass the ledger as `--converted "$IC_CONVERTED_LEDGER"` in the wrapper's fourth argument and export `IC_STAGE3_CONVERTED_LEDGER` for automatic recovery. Select the RNTuple plan when preparing the equivalent TTree control. This preserves the original logical coverage and full-sample denominators.
+
+The verified reduction contains the labeled weighted moments, per-era source axis order, source bookkeeping, process and attempt receipts, scheduler interval integration and summary checksums. Rule out differences in byte-counter boundaries before comparing measured I/O between input products.

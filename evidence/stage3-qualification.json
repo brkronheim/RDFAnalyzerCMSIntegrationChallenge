@@ -1,0 +1,2861 @@
+{
+  "analysis_revision": "18f35c9",
+  "coffea_chunk_trials": [
+    {
+      "case": "6003.0.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3329712,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/data/Run2016D/SingleMuon/NANOAOD/HIPM_UL2016_MiniAODv2_NanoAODv9-v2/40000/3F52214E-3B7D-764D-9B2D-A817D242E211.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 230593010,
+            "chunks": 7,
+            "entries": 3329712,
+            "processtime": 324.32339811325073
+          },
+          "normalization": {
+            "entries": 98017996,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1571604,
+          "processed_events": 3329712,
+          "returncode": 0,
+          "runner_cpu_seconds": 56.345453897999995,
+          "runner_wall_seconds": 370.1476491205394,
+          "sample": "data_2",
+          "skimmed_events": 93718,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 69.46713500000001,
+          "whole_process_wall_seconds": 395.8667683452368,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3329712,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/data/Run2016D/SingleMuon/NANOAOD/HIPM_UL2016_MiniAODv2_NanoAODv9-v2/40000/3F52214E-3B7D-764D-9B2D-A817D242E211.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 223044058,
+            "chunks": 4,
+            "entries": 3329712,
+            "processtime": 150.33901143074036
+          },
+          "normalization": {
+            "entries": 98017996,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1652120,
+          "processed_events": 3329712,
+          "returncode": 0,
+          "runner_cpu_seconds": 45.202027720000004,
+          "runner_wall_seconds": 175.49563873000443,
+          "sample": "data_2",
+          "skimmed_events": 93718,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 57.042387,
+          "whole_process_wall_seconds": 192.7435693172738,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 2000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3329712,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "2000000",
+          "lfn": "/store/data/Run2016D/SingleMuon/NANOAOD/HIPM_UL2016_MiniAODv2_NanoAODv9-v2/40000/3F52214E-3B7D-764D-9B2D-A817D242E211.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 218041254,
+            "chunks": 2,
+            "entries": 3329712,
+            "processtime": 203.62687182426453
+          },
+          "normalization": {
+            "entries": 98017996,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1761716,
+          "processed_events": 3329712,
+          "returncode": 0,
+          "runner_cpu_seconds": 36.26736535,
+          "runner_wall_seconds": 218.29305036272854,
+          "sample": "data_2",
+          "skimmed_events": 93718,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 48.27576400000001,
+          "whole_process_wall_seconds": 240.02943627443165,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3329712,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/data/Run2016D/SingleMuon/NANOAOD/HIPM_UL2016_MiniAODv2_NanoAODv9-v2/40000/3F52214E-3B7D-764D-9B2D-A817D242E211.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 215533982,
+            "chunks": 1,
+            "entries": 3329712,
+            "processtime": 105.83892321586609
+          },
+          "normalization": {
+            "entries": 98017996,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 2129020,
+          "processed_events": 3329712,
+          "returncode": 0,
+          "runner_cpu_seconds": 24.404556883000005,
+          "runner_wall_seconds": 111.36487098876387,
+          "sample": "data_2",
+          "skimmed_events": 93718,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 35.75711799999998,
+          "whole_process_wall_seconds": 129.74885096028447,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.1.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3568245,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/data/Run2017B/SingleMuon/NANOAOD/UL2017_MiniAODv2_NanoAODv9-v1/70000/BF0E1B07-23D6-5347-ADE2-E9B6DE5A4BDA.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 217807900,
+            "chunks": 1,
+            "entries": 3568245,
+            "processtime": 104.86377239227295
+          },
+          "normalization": {
+            "entries": 136300266,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 2131496,
+          "processed_events": 3568245,
+          "returncode": 0,
+          "runner_cpu_seconds": 29.700266333000002,
+          "runner_wall_seconds": 114.11621964164078,
+          "sample": "data_5",
+          "skimmed_events": 93269,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 42.301476,
+          "whole_process_wall_seconds": 135.5171123109758,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 2000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3568245,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "2000000",
+          "lfn": "/store/data/Run2017B/SingleMuon/NANOAOD/UL2017_MiniAODv2_NanoAODv9-v1/70000/BF0E1B07-23D6-5347-ADE2-E9B6DE5A4BDA.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 220253136,
+            "chunks": 2,
+            "entries": 3568245,
+            "processtime": 118.57180619239807
+          },
+          "normalization": {
+            "entries": 136300266,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1734856,
+          "processed_events": 3568245,
+          "returncode": 0,
+          "runner_cpu_seconds": 38.097608134,
+          "runner_wall_seconds": 130.76992361526936,
+          "sample": "data_5",
+          "skimmed_events": 93269,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 49.734348000000004,
+          "whole_process_wall_seconds": 149.54450247529894,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3568245,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/data/Run2017B/SingleMuon/NANOAOD/UL2017_MiniAODv2_NanoAODv9-v1/70000/BF0E1B07-23D6-5347-ADE2-E9B6DE5A4BDA.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 225237488,
+            "chunks": 4,
+            "entries": 3568245,
+            "processtime": 60.42198944091797
+          },
+          "normalization": {
+            "entries": 136300266,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1644228,
+          "processed_events": 3568245,
+          "returncode": 0,
+          "runner_cpu_seconds": 45.713260207999994,
+          "runner_wall_seconds": 83.96656922250986,
+          "sample": "data_5",
+          "skimmed_events": 93269,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 56.04788400000001,
+          "whole_process_wall_seconds": 100.5841741207987,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3568245,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/data/Run2017B/SingleMuon/NANOAOD/UL2017_MiniAODv2_NanoAODv9-v1/70000/BF0E1B07-23D6-5347-ADE2-E9B6DE5A4BDA.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 233514270,
+            "chunks": 8,
+            "entries": 3568245,
+            "processtime": 321.91813611984253
+          },
+          "normalization": {
+            "entries": 136300266,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1575168,
+          "processed_events": 3568245,
+          "returncode": 0,
+          "runner_cpu_seconds": 71.623927298,
+          "runner_wall_seconds": 383.3257648088038,
+          "sample": "data_5",
+          "skimmed_events": 93269,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 82.07569699999998,
+          "whole_process_wall_seconds": 403.004306089133,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.10.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1760237,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/DYJetsToLL_M-50_HT-70to100_TuneCP5_PSweights_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/120000/ACD124B9-5B1B-3442-9CBC-6318B99CD1AA.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 96000066,
+            "chunks": 1,
+            "entries": 1760237,
+            "processtime": 91.85879945755005
+          },
+          "normalization": {
+            "entries": 12205958,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1474856,
+          "processed_events": 1760237,
+          "returncode": 0,
+          "runner_cpu_seconds": 18.17026138,
+          "runner_wall_seconds": 101.15447931177914,
+          "sample": "dyjets_8__nominal",
+          "skimmed_events": 29012,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 30.741913,
+          "whole_process_wall_seconds": 120.94359011389315,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1760237,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/DYJetsToLL_M-50_HT-70to100_TuneCP5_PSweights_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/120000/ACD124B9-5B1B-3442-9CBC-6318B99CD1AA.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 98405288,
+            "chunks": 2,
+            "entries": 1760237,
+            "processtime": 48.57128095626831
+          },
+          "normalization": {
+            "entries": 12205958,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1469384,
+          "processed_events": 1760237,
+          "returncode": 0,
+          "runner_cpu_seconds": 23.160597699,
+          "runner_wall_seconds": 64.20720655284822,
+          "sample": "dyjets_8__nominal",
+          "skimmed_events": 29012,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 34.306720999999996,
+          "whole_process_wall_seconds": 81.58490461949259,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1760237,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/DYJetsToLL_M-50_HT-70to100_TuneCP5_PSweights_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/120000/ACD124B9-5B1B-3442-9CBC-6318B99CD1AA.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 103214020,
+            "chunks": 4,
+            "entries": 1760237,
+            "processtime": 32.04307746887207
+          },
+          "normalization": {
+            "entries": 12205958,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1443792,
+          "processed_events": 1760237,
+          "returncode": 0,
+          "runner_cpu_seconds": 33.246273925,
+          "runner_wall_seconds": 59.489281500689685,
+          "sample": "dyjets_8__nominal",
+          "skimmed_events": 29012,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 43.459975,
+          "whole_process_wall_seconds": 75.58076792024076,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.11.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2016000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/WW_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/130000/06EB69E5-1BCE-8043-9EF5-8F7ECCAC06D3.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 117155747,
+            "chunks": 5,
+            "entries": 2016000,
+            "processtime": 95.69901514053345
+          },
+          "normalization": {
+            "entries": 15821000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1439892,
+          "processed_events": 2016000,
+          "returncode": 0,
+          "runner_cpu_seconds": 38.202378703,
+          "runner_wall_seconds": 118.81413058098406,
+          "sample": "diboson_0__nominal",
+          "skimmed_events": 38880,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 49.17624000000001,
+          "whole_process_wall_seconds": 135.84791908226907,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2016000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/WW_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/130000/06EB69E5-1BCE-8043-9EF5-8F7ECCAC06D3.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 126589599,
+            "chunks": 3,
+            "entries": 2016000,
+            "processtime": 70.28569793701172
+          },
+          "normalization": {
+            "entries": 15821000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1481484,
+          "processed_events": 2016000,
+          "returncode": 0,
+          "runner_cpu_seconds": 32.575758511,
+          "runner_wall_seconds": 85.2133319946006,
+          "sample": "diboson_0__nominal",
+          "skimmed_events": 38880,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 45.04790799999999,
+          "whole_process_wall_seconds": 101.76005435734987,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 2000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2016000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "2000000",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/WW_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/130000/06EB69E5-1BCE-8043-9EF5-8F7ECCAC06D3.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 152247954,
+            "chunks": 2,
+            "entries": 2016000,
+            "processtime": 71.76423358917236
+          },
+          "normalization": {
+            "entries": 15821000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1687068,
+          "processed_events": 2016000,
+          "returncode": 0,
+          "runner_cpu_seconds": 27.284080690999996,
+          "runner_wall_seconds": 82.64446503575891,
+          "sample": "diboson_0__nominal",
+          "skimmed_events": 38880,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 38.746446000000006,
+          "whole_process_wall_seconds": 97.55642262287438,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2016000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/WW_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/130000/06EB69E5-1BCE-8043-9EF5-8F7ECCAC06D3.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 150335671,
+            "chunks": 1,
+            "entries": 2016000,
+            "processtime": 87.77559661865234
+          },
+          "normalization": {
+            "entries": 15821000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1818208,
+          "processed_events": 2016000,
+          "returncode": 0,
+          "runner_cpu_seconds": 30.892734592000004,
+          "runner_wall_seconds": 302.72976416163146,
+          "sample": "diboson_0__nominal",
+          "skimmed_events": 38880,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 41.96777899999999,
+          "whole_process_wall_seconds": 322.2212847089395,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.2.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3364387,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/data/Run2018D/SingleMuon/NANOAOD/UL2018_MiniAODv2_NanoAODv9-v1/280000/8761BB06-F16A-E445-AFD2-7B5FCE031835.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 233225068,
+            "chunks": 7,
+            "entries": 3364387,
+            "processtime": 97.44234490394592
+          },
+          "normalization": {
+            "entries": 513909894,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1498500,
+          "processed_events": 3364387,
+          "returncode": 0,
+          "runner_cpu_seconds": 65.789858639,
+          "runner_wall_seconds": 144.72035992704332,
+          "sample": "data_13",
+          "skimmed_events": 133079,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 80.85719,
+          "whole_process_wall_seconds": 167.62361278105527,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3364387,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/data/Run2018D/SingleMuon/NANOAOD/UL2018_MiniAODv2_NanoAODv9-v1/280000/8761BB06-F16A-E445-AFD2-7B5FCE031835.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 224725789,
+            "chunks": 4,
+            "entries": 3364387,
+            "processtime": 63.81637620925903
+          },
+          "normalization": {
+            "entries": 513909894,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1670052,
+          "processed_events": 3364387,
+          "returncode": 0,
+          "runner_cpu_seconds": 47.884031062000005,
+          "runner_wall_seconds": 87.62267691548914,
+          "sample": "data_13",
+          "skimmed_events": 133079,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 59.592121000000006,
+          "whole_process_wall_seconds": 105.84997053537518,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 2000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3364387,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "2000000",
+          "lfn": "/store/data/Run2018D/SingleMuon/NANOAOD/UL2018_MiniAODv2_NanoAODv9-v1/280000/8761BB06-F16A-E445-AFD2-7B5FCE031835.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 219028671,
+            "chunks": 2,
+            "entries": 3364387,
+            "processtime": 45.76601791381836
+          },
+          "normalization": {
+            "entries": 513909894,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1726124,
+          "processed_events": 3364387,
+          "returncode": 0,
+          "runner_cpu_seconds": 34.462449811,
+          "runner_wall_seconds": 59.08620292134583,
+          "sample": "data_13",
+          "skimmed_events": 133079,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 47.161832000000004,
+          "whole_process_wall_seconds": 79.07608138490468,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 3364387,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/data/Run2018D/SingleMuon/NANOAOD/UL2018_MiniAODv2_NanoAODv9-v1/280000/8761BB06-F16A-E445-AFD2-7B5FCE031835.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 216167078,
+            "chunks": 1,
+            "entries": 3364387,
+            "processtime": 232.87449598312378
+          },
+          "normalization": {
+            "entries": 513909894,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 2157164,
+          "processed_events": 3364387,
+          "returncode": 0,
+          "runner_cpu_seconds": 31.835958187000003,
+          "runner_wall_seconds": 242.23212950490415,
+          "sample": "data_13",
+          "skimmed_events": 133079,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 43.402671,
+          "whole_process_wall_seconds": 267.49766323249787,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.3.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 200000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 228000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "200000",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/7A83E108-8CB7-5647-8848-C2C48F430E09.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 4.884981308350689e-15,
+            "sumw2": 8.673617379884035e-18
+          },
+          "metrics": {
+            "bytesread": 35108084,
+            "chunks": 2,
+            "entries": 228000,
+            "processtime": 36.611428022384644
+          },
+          "normalization": {
+            "entries": 230000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1427728,
+          "processed_events": 228000,
+          "returncode": 0,
+          "runner_cpu_seconds": 21.808949689000002,
+          "runner_wall_seconds": 47.43231774214655,
+          "sample": "signal_0__nominal",
+          "skimmed_events": 42400,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 35.156822000000005,
+          "whole_process_wall_seconds": 69.91000603977591,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 228000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/7A83E108-8CB7-5647-8848-C2C48F430E09.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 34156977,
+            "chunks": 1,
+            "entries": 228000,
+            "processtime": 7.445573091506958
+          },
+          "normalization": {
+            "entries": 230000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1418968,
+          "processed_events": 228000,
+          "returncode": 0,
+          "runner_cpu_seconds": 11.731917095999998,
+          "runner_wall_seconds": 13.008534631691873,
+          "sample": "signal_0__nominal",
+          "skimmed_events": 42400,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 23.124687999999995,
+          "whole_process_wall_seconds": 28.339912416413426,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.4.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 105000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v2/260000/BD74E0B8-9C70-AF47-B135-CD5335F59108.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 16638744,
+            "chunks": 1,
+            "entries": 105000,
+            "processtime": 15.343555212020874
+          },
+          "normalization": {
+            "entries": 500000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1179848,
+          "processed_events": 105000,
+          "returncode": 0,
+          "runner_cpu_seconds": 11.765787434999998,
+          "runner_wall_seconds": 21.813733287155628,
+          "sample": "signal_1__nominal",
+          "skimmed_events": 19947,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 26.041112000000002,
+          "whole_process_wall_seconds": 45.090871199034154,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.5.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 200000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 497000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "200000",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v2/250000/213F67CC-2A3A-B24F-8EB7-19F118A3F45C.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 9.325873406851315e-15,
+            "sumw2": 9.974659986866641e-18
+          },
+          "metrics": {
+            "bytesread": 80404404,
+            "chunks": 3,
+            "entries": 497000,
+            "processtime": 49.26831293106079
+          },
+          "normalization": {
+            "entries": 500000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1546616,
+          "processed_events": 497000,
+          "returncode": 0,
+          "runner_cpu_seconds": 34.717838946,
+          "runner_wall_seconds": 64.16005326993763,
+          "sample": "signal_2__nominal",
+          "skimmed_events": 93361,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 47.900974,
+          "whole_process_wall_seconds": 85.60867144819349,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 497000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v2/250000/213F67CC-2A3A-B24F-8EB7-19F118A3F45C.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 77476954,
+            "chunks": 1,
+            "entries": 497000,
+            "processtime": 87.38003420829773
+          },
+          "normalization": {
+            "entries": 500000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1832920,
+          "processed_events": 497000,
+          "returncode": 0,
+          "runner_cpu_seconds": 20.373453728999998,
+          "runner_wall_seconds": 94.0114243933931,
+          "sample": "signal_2__nominal",
+          "skimmed_events": 93361,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 29.710221,
+          "whole_process_wall_seconds": 106.04610437806696,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.6.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1406000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/270000/D1257262-C0FA-D345-8A82-8E4EB1551830.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 5.329070518200751e-15,
+            "sumw2": 8.881784197001252e-16
+          },
+          "metrics": {
+            "bytesread": 166638989,
+            "chunks": 3,
+            "entries": 1406000,
+            "processtime": 991.6864032745361
+          },
+          "normalization": {
+            "entries": 144722000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1510120,
+          "processed_events": 1406000,
+          "returncode": 0,
+          "runner_cpu_seconds": 44.363146629,
+          "runner_wall_seconds": 1013.4527260232717,
+          "sample": "ttbar_semilep_0__nominal",
+          "skimmed_events": 102292,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 58.874944,
+          "whole_process_wall_seconds": 1038.1358477249742,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1406000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/270000/D1257262-C0FA-D345-8A82-8E4EB1551830.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 4.440892098500626e-15,
+            "sumw2": 4.440892098500626e-16
+          },
+          "metrics": {
+            "bytesread": 164079694,
+            "chunks": 2,
+            "entries": 1406000,
+            "processtime": 76.57855248451233
+          },
+          "normalization": {
+            "entries": 144722000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1497696,
+          "processed_events": 1406000,
+          "returncode": 0,
+          "runner_cpu_seconds": 37.574174557,
+          "runner_wall_seconds": 89.40931839402765,
+          "sample": "ttbar_semilep_0__nominal",
+          "skimmed_events": 102292,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 51.245720999999996,
+          "whole_process_wall_seconds": 106.75189801864326,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1406000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/270000/D1257262-C0FA-D345-8A82-8E4EB1551830.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 161516655,
+            "chunks": 1,
+            "entries": 1406000,
+            "processtime": 19.122534036636353
+          },
+          "normalization": {
+            "entries": 144722000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1678192,
+          "processed_events": 1406000,
+          "returncode": 0,
+          "runner_cpu_seconds": 25.002312906999997,
+          "runner_wall_seconds": 27.251811114139855,
+          "sample": "ttbar_semilep_0__nominal",
+          "skimmed_events": 102292,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 36.930026000000005,
+          "whole_process_wall_seconds": 43.78553235344589,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 200000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1406000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "200000",
+          "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/270000/D1257262-C0FA-D345-8A82-8E4EB1551830.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 4.440892098500626e-15,
+            "sumw2": 6.661338147750939e-16
+          },
+          "metrics": {
+            "bytesread": 179440196,
+            "chunks": 8,
+            "entries": 1406000,
+            "processtime": 71.00196433067322
+          },
+          "normalization": {
+            "entries": 144722000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1499668,
+          "processed_events": 1406000,
+          "returncode": 0,
+          "runner_cpu_seconds": 73.496703392,
+          "runner_wall_seconds": 109.3893213737756,
+          "sample": "ttbar_semilep_0__nominal",
+          "skimmed_events": 102292,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 86.37021399999999,
+          "whole_process_wall_seconds": 124.87676355149597,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.7.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1350000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/280000/7996B2A4-A9BE-2645-A419-787AE5C0FCD9.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 1.1102230246251565e-15,
+            "sumw2": 4.163336342344337e-17
+          },
+          "metrics": {
+            "bytesread": 169871235,
+            "chunks": 3,
+            "entries": 1350000,
+            "processtime": 442.785263299942
+          },
+          "normalization": {
+            "entries": 476408000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1860044,
+          "processed_events": 1350000,
+          "returncode": 0,
+          "runner_cpu_seconds": 50.781803055,
+          "runner_wall_seconds": 806.207155524753,
+          "sample": "ttbar_semilep_2__nominal",
+          "skimmed_events": 100083,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 64.753319,
+          "whole_process_wall_seconds": 830.9589581880718,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1350000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/280000/7996B2A4-A9BE-2645-A419-787AE5C0FCD9.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 1.1102230246251565e-15,
+            "sumw2": 2.0816681711721685e-17
+          },
+          "metrics": {
+            "bytesread": 167189636,
+            "chunks": 2,
+            "entries": 1350000,
+            "processtime": 125.72588682174683
+          },
+          "normalization": {
+            "entries": 476408000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1531756,
+          "processed_events": 1350000,
+          "returncode": 0,
+          "runner_cpu_seconds": 33.220715514,
+          "runner_wall_seconds": 139.95282790157944,
+          "sample": "ttbar_semilep_2__nominal",
+          "skimmed_events": 100083,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 44.426337,
+          "whole_process_wall_seconds": 165.31410216540098,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1350000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/280000/7996B2A4-A9BE-2645-A419-787AE5C0FCD9.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 164509233,
+            "chunks": 1,
+            "entries": 1350000,
+            "processtime": 239.7638454437256
+          },
+          "normalization": {
+            "entries": 476408000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1688692,
+          "processed_events": 1350000,
+          "returncode": 0,
+          "runner_cpu_seconds": 28.317720304000005,
+          "runner_wall_seconds": 246.6059931209311,
+          "sample": "ttbar_semilep_2__nominal",
+          "skimmed_events": 100083,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 40.116322,
+          "whole_process_wall_seconds": 264.48440832365304,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 200000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1350000,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "200000",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/TTToSemiLeptonic_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/280000/7996B2A4-A9BE-2645-A419-787AE5C0FCD9.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 1.1102230246251565e-15,
+            "sumw2": 4.163336342344337e-17
+          },
+          "metrics": {
+            "bytesread": 180589827,
+            "chunks": 7,
+            "entries": 1350000,
+            "processtime": 130.8543782234192
+          },
+          "normalization": {
+            "entries": 476408000,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1499732,
+          "processed_events": 1350000,
+          "returncode": 0,
+          "runner_cpu_seconds": 66.755845535,
+          "runner_wall_seconds": 165.86490216013044,
+          "sample": "ttbar_semilep_2__nominal",
+          "skimmed_events": 100083,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 77.186624,
+          "whole_process_wall_seconds": 182.90331352781504,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.8.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 200000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2218834,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "200000",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/QCD_HT50to100_TuneCP5_PSWeights_13TeV-madgraph-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/260000/06D49359-916E-A84D-97DC-C9302D01DA38.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 29401323,
+            "chunks": 12,
+            "entries": 2218834,
+            "processtime": 85.30634188652039
+          },
+          "normalization": {
+            "entries": 26243010,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1314796,
+          "processed_events": 2218834,
+          "returncode": 0,
+          "runner_cpu_seconds": 62.004543383,
+          "runner_wall_seconds": 168.03497334662825,
+          "sample": "qcd_9__nominal",
+          "skimmed_events": 0,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 73.895107,
+          "whole_process_wall_seconds": 187.78191940952092,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2218834,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/QCD_HT50to100_TuneCP5_PSWeights_13TeV-madgraph-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/260000/06D49359-916E-A84D-97DC-C9302D01DA38.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 9711818,
+            "chunks": 1,
+            "entries": 2218834,
+            "processtime": 25.44322896003723
+          },
+          "normalization": {
+            "entries": 26243010,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1104564,
+          "processed_events": 2218834,
+          "returncode": 0,
+          "runner_cpu_seconds": 5.806835246999999,
+          "runner_wall_seconds": 32.23030644841492,
+          "sample": "qcd_9__nominal",
+          "skimmed_events": 0,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 16.465886,
+          "whole_process_wall_seconds": 50.448916980065405,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 2000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2218834,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "2000000",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/QCD_HT50to100_TuneCP5_PSWeights_13TeV-madgraph-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/260000/06D49359-916E-A84D-97DC-C9302D01DA38.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 11501605,
+            "chunks": 2,
+            "entries": 2218834,
+            "processtime": 7.332512378692627
+          },
+          "normalization": {
+            "entries": 26243010,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1292108,
+          "processed_events": 2218834,
+          "returncode": 0,
+          "runner_cpu_seconds": 11.284844295,
+          "runner_wall_seconds": 18.787596712820232,
+          "sample": "qcd_9__nominal",
+          "skimmed_events": 0,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 21.929192000000008,
+          "whole_process_wall_seconds": 37.241573880426586,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2218834,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/QCD_HT50to100_TuneCP5_PSWeights_13TeV-madgraph-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/260000/06D49359-916E-A84D-97DC-C9302D01DA38.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 13291416,
+            "chunks": 3,
+            "entries": 2218834,
+            "processtime": 50.55094075202942
+          },
+          "normalization": {
+            "entries": 26243010,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1306528,
+          "processed_events": 2218834,
+          "returncode": 0,
+          "runner_cpu_seconds": 13.636582945999997,
+          "runner_wall_seconds": 68.84849010966718,
+          "sample": "qcd_9__nominal",
+          "skimmed_events": 0,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 22.533394999999985,
+          "whole_process_wall_seconds": 83.92651050258428,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 2218834,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/QCD_HT50to100_TuneCP5_PSWeights_13TeV-madgraph-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/260000/06D49359-916E-A84D-97DC-C9302D01DA38.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 16871918,
+            "chunks": 5,
+            "entries": 2218834,
+            "processtime": 5.504377603530884
+          },
+          "normalization": {
+            "entries": 26243010,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1324348,
+          "processed_events": 2218834,
+          "returncode": 0,
+          "runner_cpu_seconds": 23.529525545000002,
+          "runner_wall_seconds": 29.57358706742525,
+          "sample": "qcd_9__nominal",
+          "skimmed_events": 0,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 36.03672000000002,
+          "whole_process_wall_seconds": 45.34896161220968,
+          "workload": "configured-systematics"
+        }
+      ]
+    },
+    {
+      "case": "6003.9.results",
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "trials": [
+        {
+          "backend": "coffea",
+          "chunk_size": 500000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1863080,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "500000",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/WJetsToLNu_HT-70To100_TuneCP5_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/130000/2C6B2975-0D83-E84A-AD96-58BD55F23151.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 92637610,
+            "chunks": 4,
+            "entries": 1863080,
+            "processtime": 59.744473695755005
+          },
+          "normalization": {
+            "entries": 138257300,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1388508,
+          "processed_events": 1863080,
+          "returncode": 0,
+          "runner_cpu_seconds": 30.963162358,
+          "runner_wall_seconds": 84.77077519334853,
+          "sample": "wjets_16__nominal",
+          "skimmed_events": 32904,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 41.291461,
+          "whole_process_wall_seconds": 101.77292844187468,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": 1000000,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1863080,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "1000000",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/WJetsToLNu_HT-70To100_TuneCP5_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/130000/2C6B2975-0D83-E84A-AD96-58BD55F23151.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 88026344,
+            "chunks": 2,
+            "entries": 1863080,
+            "processtime": 81.49495220184326
+          },
+          "normalization": {
+            "entries": 138257300,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1421668,
+          "processed_events": 1863080,
+          "returncode": 0,
+          "runner_cpu_seconds": 19.343107811,
+          "runner_wall_seconds": 91.01591849792749,
+          "sample": "wjets_16__nominal",
+          "skimmed_events": 32904,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 31.994861999999994,
+          "whole_process_wall_seconds": 110.51092765666544,
+          "workload": "configured-systematics"
+        },
+        {
+          "backend": "coffea",
+          "chunk_size": null,
+          "driver_sha256": "45c8279067b2bf291175500d5a2ba73aa673702a5ca2c1122b0e558b5328ed62",
+          "entry_start": 0,
+          "entry_stop": 1863080,
+          "environment": {
+            "awkward": "2.15.1",
+            "boost-histogram": "1.8.1",
+            "coffea": "2026.11.0",
+            "correctionlib": "2.9.0",
+            "dask-awkward": "2026.2.1",
+            "hist": "2.12.1",
+            "uproot": "5.7.9"
+          },
+          "label": "whole",
+          "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/WJetsToLNu_HT-70To100_TuneCP5_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v1/130000/2C6B2975-0D83-E84A-AD96-58BD55F23151.root",
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "metrics": {
+            "bytesread": 85722563,
+            "chunks": 1,
+            "entries": 1863080,
+            "processtime": 19.766454458236694
+          },
+          "normalization": {
+            "entries": 138257300,
+            "scope": "complete pinned sample"
+          },
+          "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+          "peak_rss_kib": 1416280,
+          "processed_events": 1863080,
+          "returncode": 0,
+          "runner_cpu_seconds": 13.399903234000002,
+          "runner_wall_seconds": 27.189766264520586,
+          "sample": "wjets_16__nominal",
+          "skimmed_events": 32904,
+          "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+          "whole_process_cpu_seconds": 24.334159,
+          "whole_process_wall_seconds": 44.58740720432252,
+          "workload": "configured-systematics"
+        }
+      ]
+    }
+  ],
+  "converted_discovery": {
+    "discovered_entries": 28972112,
+    "discovered_files": 16,
+    "endpoint": "root://red-xfer1.unl.edu",
+    "listed_directories": 125,
+    "listed_original_files": 13083,
+    "published_fileset_sha256": "71270625cdddc6076537ce5ce16befa6d9dc630d8991b8d6a0477777089677a1",
+    "source_catalog_sha256": "03b875bbfb11701500363fb62de4574736d7de50a7292c30ae6df4c75cdce4f9"
+  },
+  "core_sdk_revision": "08117ac48ab63f5b2ae21485c8a06dc1f330a3f1",
+  "distributed_executor": {
+    "campaign_accounts": {
+      "6012": {
+        "allocated_cpu_slot_seconds": 3433.0,
+        "attempts": [
+          {
+            "attempt": 1,
+            "cpus": 1,
+            "end": "2026-12-14T11:22:57",
+            "event_code": 5,
+            "execute": "2026-12-14T11:08:39",
+            "job": "6012.0",
+            "materialized_to_first_allocation_seconds": 3.0,
+            "output_transfer_start": "2026-12-14T11:22:56",
+            "peak_scheduler_rss_kib": 766072,
+            "remote_cpu_seconds": 54,
+            "start": "2026-12-14T11:08:39",
+            "successful": true
+          },
+          {
+            "attempt": 1,
+            "cpus": 1,
+            "end": "2026-12-14T11:22:57",
+            "event_code": 5,
+            "execute": "2026-12-14T11:08:39",
+            "job": "6012.3",
+            "materialized_to_first_allocation_seconds": 3.0,
+            "output_transfer_start": "2026-12-14T11:22:57",
+            "peak_scheduler_rss_kib": 1414668,
+            "remote_cpu_seconds": 140,
+            "start": "2026-12-14T11:08:39",
+            "successful": true
+          },
+          {
+            "attempt": 1,
+            "cpus": 1,
+            "end": "2026-12-14T11:22:57",
+            "event_code": 5,
+            "execute": "2026-12-14T11:08:39",
+            "job": "6012.1",
+            "materialized_to_first_allocation_seconds": 3.0,
+            "output_transfer_start": "2026-12-14T11:22:57",
+            "peak_scheduler_rss_kib": 2091904,
+            "remote_cpu_seconds": 154,
+            "start": "2026-12-14T11:08:39",
+            "successful": true
+          },
+          {
+            "attempt": 1,
+            "cpus": 1,
+            "end": "2026-12-14T11:22:58",
+            "event_code": 5,
+            "execute": "2026-12-14T11:08:39",
+            "job": "6012.2",
+            "materialized_to_first_allocation_seconds": 3.0,
+            "output_transfer_start": "2026-12-14T11:22:58",
+            "peak_scheduler_rss_kib": 1752232,
+            "remote_cpu_seconds": 243,
+            "start": "2026-12-14T11:08:39",
+            "successful": true
+          }
+        ],
+        "boundary": "Input transfer start if recorded, otherwise Execute, through first execution end event",
+        "first_allocation_to_last_end_seconds": 859.0,
+        "remote_cpu_seconds_from_event_log": {
+          "attempts_with_missing_cpu": 0,
+          "failed": 0,
+          "success": 591
+        },
+        "resolution_seconds": 1,
+        "resource_observations": {
+          "attempts_with_scheduler_rss_observations": 4,
+          "concurrent_rss_boundary": "Last scheduler RSS sample per active worker, unknown workers excluded",
+          "input_delivery_slot_seconds": 0.0,
+          "materialized_to_first_allocation_seconds_sum": 12.0,
+          "output_delivery_slot_seconds": 1.0,
+          "peak_scheduler_rss_kib": 2091904,
+          "sampled_concurrent_rss_kib": 6024876
+        },
+        "submit_to_terminal_seconds": 862.0,
+        "timeline": [
+          {
+            "allocated_cpus": 4,
+            "seconds_after_first_allocation": 0.0,
+            "workers": 4
+          },
+          {
+            "allocated_cpus": 1,
+            "seconds_after_first_allocation": 858.0,
+            "workers": 1
+          },
+          {
+            "allocated_cpus": 0,
+            "seconds_after_first_allocation": 859.0,
+            "workers": 0
+          }
+        ],
+        "union_active_seconds": 859.0
+      }
+    },
+    "candidates": [
+      {
+        "parity": {
+          "axis_order_matches": {
+            "process": true,
+            "variation": true
+          },
+          "sumw": 0.0,
+          "sumw2": 0.0,
+          "sumw2_matches": true,
+          "sumw_matches": true
+        },
+        "receipt": {
+          "canonical_histogram_sha256": "7f40de04955657943a3dec9b64aad9947ec87e5ab40fcef17f5e6057e242061a",
+          "compute_postprocess_wall_seconds": 272.5966314515099,
+          "coordinator_python_cpu_seconds": 11.531957097,
+          "explicit_xrootd_source": true,
+          "histogram_sha256": "c73798d79b69dbe17297048f4d1d22b10a91b1e19c67cafd9e31e17d5b133e2f",
+          "input_events": 7960821,
+          "lane": "awkward-packed",
+          "lane_elapsed_seconds": 320.50938284769654,
+          "mass_contract": "binary64",
+          "partition_creation_wall_seconds": 47.391017966903746,
+          "partitions": 12,
+          "plan_sha256": "275b46fdc8f24b7194bbf9ba228bb3ef7cd767f1bca1310a3f4732deda0af197",
+          "processor_task_count": 12,
+          "processor_task_workers": 3,
+          "range_chunk_size": 1000000,
+          "redirector": "root://cms-xrd-global.cern.ch",
+          "requested_bytes": null,
+          "source_files": 9,
+          "task_retry_budget": 1,
+          "worker_cpu_seconds_sum": 230.193616272,
+          "worker_lifetime_peak_rss_kib": 2809192,
+          "workers": 3
+        }
+      }
+    ],
+    "native_source_control": null,
+    "reference": {
+      "canonical_histogram_sha256": "7f40de04955657943a3dec9b64aad9947ec87e5ab40fcef17f5e6057e242061a",
+      "compute_postprocess_wall_seconds": 494.6476853666827,
+      "coordinator_python_cpu_seconds": 8.173922426,
+      "explicit_xrootd_source": false,
+      "histogram_sha256": "c73798d79b69dbe17297048f4d1d22b10a91b1e19c67cafd9e31e17d5b133e2f",
+      "input_events": 7960821,
+      "lane": "virtual-packed",
+      "lane_elapsed_seconds": 500.85689361952245,
+      "mass_contract": "binary64",
+      "partition_creation_wall_seconds": 3.428943455219269e-05,
+      "partitions": 12,
+      "plan_sha256": "275b46fdc8f24b7194bbf9ba228bb3ef7cd767f1bca1310a3f4732deda0af197",
+      "processor_task_count": 12,
+      "processor_task_workers": 3,
+      "range_chunk_size": 1000000,
+      "redirector": "root://cms-xrd-global.cern.ch",
+      "requested_bytes": 777774221,
+      "source_files": 9,
+      "task_retry_budget": 1,
+      "worker_cpu_seconds_sum": 297.587024979,
+      "worker_lifetime_peak_rss_kib": 1771804,
+      "workers": 3
+    }
+  },
+  "first_format_control": {
+    "coffea-rntuple": {
+      "accepted_analysis_cpu_seconds": 318.90592186099997,
+      "accepted_jobs_sha256": "9a199c6a50ff1d8a7b459e95456f195de2adc74894b1449ba0c5fda9d3746653",
+      "accepted_packed_process_cpu_seconds": 747.161754329,
+      "accepted_sources_sha256": "2104400a4dc0a0648ff7bab1e970fdad3d7f3dcd9e3768aed8f86f95e97e0bd3",
+      "accepted_workers": 27,
+      "active_campaign_events_per_second": 60065.906926406926,
+      "active_seconds": 462.0,
+      "allocated_cpu_slot_seconds": 1706.0,
+      "allocated_cpu_utilization": 0.447831184056272,
+      "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+      "attempts": 27,
+      "attempts_with_missing_cpu": 0,
+      "axis_order_sha256": "c94120af77b6d09d146edf9e57cf2ee5df998030126370b8b87797f480fd09cf",
+      "booking_cpu_seconds": null,
+      "command": "verified IC atomic production reduction",
+      "entries": 27750449,
+      "event_loop_cpu_seconds": null,
+      "events_per_accepted_analysis_cpu_second": 87017.66601905705,
+      "events_per_actual_condor_cpu_second": 36322.57722513089,
+      "events_per_allocated_cpu_second": 16266.382766705745,
+      "failed_attempts": 0,
+      "failed_condor_cpu_seconds": 0,
+      "files": 37,
+      "gen_sumw": 2364416679.8348007,
+      "graphs": null,
+      "histogram_sha256": "b83e493509598428b8929845823d48be12f8fb2137f6e35233955b25616f0ed4",
+      "histogram_slices": 1252,
+      "peak_allocated_workers": 4,
+      "peak_retained_worker_rss_kib": 1200040,
+      "peak_worker_rss_kib": 1578664,
+      "policy": {
+        "backend": "coffea",
+        "chunk_size": 1000000,
+        "core_pin": "v1.2-candidate",
+        "mass_contract": "binary64",
+        "max_files": 24,
+        "product": "rntuple",
+        "profile": false,
+        "redirector": "root://cms-xrd-global.cern.ch",
+        "target_entries": 6000000,
+        "transport": "root"
+      },
+      "processes": 10,
+      "reduction_cpu_seconds": 0.3075300379999999,
+      "reduction_wall_seconds": 0.7003071401268244,
+      "requested_bytes": 2226559490,
+      "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+      "samples": 25,
+      "scope": "explicit cohort",
+      "skimmed": 1486664,
+      "submit_to_finalization_wall_seconds": 520.5021901130676,
+      "tfile_counter_bytes": null,
+      "total_actual_condor_cpu_seconds": 764,
+      "work_items": 50
+    },
+    "rntuple": {
+      "accepted_analysis_cpu_seconds": 98.908529,
+      "accepted_jobs_sha256": "a20f6b53becb7bb2f000d63d82a79ec366ab605c0eaa180319158da0b3f02174",
+      "accepted_packed_process_cpu_seconds": null,
+      "accepted_sources_sha256": "fd66b17fe59fd61f4fef7d2d80c5aecd446d36e708e1c6bfc09558938076815c",
+      "accepted_workers": 25,
+      "active_campaign_events_per_second": 334342.7590361446,
+      "active_seconds": 83.0,
+      "allocated_cpu_slot_seconds": 331.0,
+      "allocated_cpu_utilization": 0.3081570996978852,
+      "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+      "attempts": 25,
+      "attempts_with_missing_cpu": 0,
+      "axis_order_sha256": "c94120af77b6d09d146edf9e57cf2ee5df998030126370b8b87797f480fd09cf",
+      "booking_cpu_seconds": 43.89531,
+      "command": "verified IC atomic production reduction",
+      "entries": 27750449,
+      "event_loop_cpu_seconds": 54.123661000000006,
+      "events_per_accepted_analysis_cpu_second": 280566.7952052952,
+      "events_per_actual_condor_cpu_second": 272063.2254901961,
+      "events_per_allocated_cpu_second": 83838.21450151058,
+      "failed_attempts": 0,
+      "failed_condor_cpu_seconds": 0,
+      "files": 37,
+      "gen_sumw": 2364416679.8348007,
+      "graphs": 25,
+      "histogram_sha256": "237751c36a08216f100875b65fb41645010ff375cb64395e5e6a3d8cfe945a35",
+      "histogram_slices": 1252,
+      "peak_allocated_workers": 5,
+      "peak_retained_worker_rss_kib": null,
+      "peak_worker_rss_kib": 483040,
+      "policy": {
+        "backend": "core",
+        "chunk_size": 1000000,
+        "core_pin": "v1.2-candidate",
+        "mass_contract": "binary64",
+        "max_files": 24,
+        "product": "rntuple",
+        "profile": false,
+        "redirector": "root://cms-xrd-global.cern.ch",
+        "target_entries": 12000000,
+        "transport": "root"
+      },
+      "processes": 10,
+      "reduction_cpu_seconds": 4.693466228,
+      "reduction_wall_seconds": 7.050353892147541,
+      "requested_bytes": null,
+      "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+      "samples": 25,
+      "scope": "explicit cohort",
+      "skimmed": 1486664,
+      "submit_to_finalization_wall_seconds": 315.3384211063385,
+      "tfile_counter_bytes": 1075000,
+      "total_actual_condor_cpu_seconds": 102,
+      "work_items": 25
+    },
+    "ttree": {
+      "accepted_analysis_cpu_seconds": 231.152856,
+      "accepted_jobs_sha256": "1877e098eddb46f3a5fd6a62701fa2d3dc71f31361984a80a90872cd4dda85e5",
+      "accepted_packed_process_cpu_seconds": null,
+      "accepted_sources_sha256": "fd66b17fe59fd61f4fef7d2d80c5aecd446d36e708e1c6bfc09558938076815c",
+      "accepted_workers": 25,
+      "active_campaign_events_per_second": 126714.37899543378,
+      "active_seconds": 219.0,
+      "allocated_cpu_slot_seconds": 877.0,
+      "allocated_cpu_utilization": 0.2633979475484607,
+      "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+      "attempts": 25,
+      "attempts_with_missing_cpu": 0,
+      "axis_order_sha256": "c94120af77b6d09d146edf9e57cf2ee5df998030126370b8b87797f480fd09cf",
+      "booking_cpu_seconds": 52.544606,
+      "command": "verified IC atomic production reduction",
+      "entries": 27750449,
+      "event_loop_cpu_seconds": 178.016051,
+      "events_per_accepted_analysis_cpu_second": 120052.37348224674,
+      "events_per_actual_condor_cpu_second": 120131.81385281385,
+      "events_per_allocated_cpu_second": 31642.473204104903,
+      "failed_attempts": 0,
+      "failed_condor_cpu_seconds": 0,
+      "files": 37,
+      "gen_sumw": 2364416679.8348007,
+      "graphs": 25,
+      "histogram_sha256": "237751c36a08216f100875b65fb41645010ff375cb64395e5e6a3d8cfe945a35",
+      "histogram_slices": 1252,
+      "peak_allocated_workers": 5,
+      "peak_retained_worker_rss_kib": null,
+      "peak_worker_rss_kib": 729640,
+      "policy": {
+        "backend": "core",
+        "chunk_size": 1000000,
+        "core_pin": "v1.2-candidate",
+        "mass_contract": "binary64",
+        "max_files": 24,
+        "product": "ttree",
+        "profile": false,
+        "redirector": "root://cmsxrootd.fnal.gov",
+        "target_entries": 12000000,
+        "transport": "root"
+      },
+      "processes": 10,
+      "reduction_cpu_seconds": 4.6329040379999995,
+      "reduction_wall_seconds": 7.396801706403494,
+      "requested_bytes": null,
+      "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+      "samples": 25,
+      "scope": "explicit cohort",
+      "skimmed": 1486664,
+      "submit_to_finalization_wall_seconds": 304.5507061481476,
+      "tfile_counter_bytes": 2628727253,
+      "total_actual_condor_cpu_seconds": 231,
+      "work_items": 25
+    }
+  },
+  "first_format_source_metadata": {
+    "rntuple_file_bytes": 33273919554,
+    "rntuple_file_compression": {
+      "ZLIB(1)": 37
+    },
+    "rntuple_requested_bytes": 2250167331,
+    "ttree_file_bytes": 42077341439,
+    "ttree_file_compression": {
+      "LZMA(9)": 37
+    },
+    "ttree_requested_bytes": 2795507177
+  },
+  "independent_executor": {
+    "accepted_analysis_cpu_seconds": 144.615848955,
+    "accepted_jobs_sha256": "4482a82d2d1f96d9d46b5a75c444b644b4ccb3f494f29468bf98d3d9bec31f0a",
+    "accepted_packed_process_cpu_seconds": 299.043893949,
+    "accepted_sources_sha256": "0b2de5e03bdb9812750b74d2f543da5a07f5a6828e08ca3fd9e7140ea7e05027",
+    "accepted_workers": 9,
+    "active_campaign_events_per_second": 26273.336633663366,
+    "active_seconds": 303.0,
+    "allocated_cpu_slot_seconds": 671.0,
+    "allocated_cpu_utilization": 0.4828614008941878,
+    "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+    "attempts": 10,
+    "attempts_with_missing_cpu": 0,
+    "axis_order_sha256": "b2130fe05e771b00e890fdbb4c5edcb98b6eb524582279d3a76dbfd67264f9ff",
+    "booking_cpu_seconds": null,
+    "command": "verified IC atomic production reduction",
+    "entries": 7960821,
+    "event_loop_cpu_seconds": null,
+    "events_per_accepted_analysis_cpu_second": 55048.05356760837,
+    "events_per_actual_condor_cpu_second": 24570.435185185186,
+    "events_per_allocated_cpu_second": 11864.11475409836,
+    "failed_attempts": 1,
+    "failed_condor_cpu_seconds": 20,
+    "files": 9,
+    "gen_sumw": 851056432.4895197,
+    "graphs": null,
+    "histogram_sha256": "c78cc6eb324e89901528f20da7584a2634c2e3311a7ecdd4ef3a5d3fb9b212a9",
+    "histogram_slices": 696,
+    "peak_allocated_workers": 3,
+    "peak_retained_worker_rss_kib": 1015588,
+    "peak_worker_rss_kib": 1248448,
+    "policy": {
+      "backend": "coffea",
+      "chunk_size": 1000000,
+      "core_pin": "v1.2-candidate",
+      "mass_contract": "binary64",
+      "max_files": 8,
+      "product": "ttree",
+      "profile": false,
+      "redirector": "root://cmsxrootd.fnal.gov",
+      "target_entries": 10000000,
+      "transport": "root"
+    },
+    "processes": 6,
+    "reduction_cpu_seconds": 0.1547372760000001,
+    "reduction_wall_seconds": 0.568801986053586,
+    "requested_bytes": 773125926,
+    "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+    "samples": 9,
+    "scope": "explicit cohort",
+    "skimmed": 286226,
+    "submit_to_finalization_wall_seconds": 854.9281997680664,
+    "tfile_counter_bytes": null,
+    "total_actual_condor_cpu_seconds": 324,
+    "work_items": 12
+  },
+  "native_format_physics": {
+    "candidate_histogram_sha256": "237751c36a08216f100875b65fb41645010ff375cb64395e5e6a3d8cfe945a35",
+    "entries": 27750449,
+    "files": 37,
+    "histogram_atol": 1e-08,
+    "histogram_residuals": [],
+    "histogram_rtol": 2e-06,
+    "histogram_slices": 1252,
+    "mass_contract": "binary64",
+    "matched": true,
+    "max_absolute_source_gen_sumw": 0.0,
+    "moments": {
+      "sumw": {
+        "max_absolute": 0.0,
+        "outside_tolerance": 0,
+        "sum_absolute": 0.0,
+        "unequal_bins": 0
+      },
+      "sumw2": {
+        "max_absolute": 0.0,
+        "outside_tolerance": 0,
+        "sum_absolute": 0.0,
+        "unequal_bins": 0
+      }
+    },
+    "reference_histogram_sha256": "237751c36a08216f100875b65fb41645010ff375cb64395e5e6a3d8cfe945a35",
+    "selection_residuals": [],
+    "source_residuals": []
+  },
+  "native_stratified_qualification": {
+    "accepted_analysis_cpu_seconds": 1093.975329,
+    "accepted_jobs_sha256": "f10ddc57bede03762fdbff15772293a5275acbde54542f634fe9dee1e8a6b5d5",
+    "accepted_packed_process_cpu_seconds": null,
+    "accepted_sources_sha256": "22d06bb6efe435774b8d8f63f3118ef1831865f0208fcb92c1bf2027381a628e",
+    "accepted_workers": 125,
+    "active_campaign_events_per_second": 295147.0950226244,
+    "active_seconds": 442.0,
+    "allocated_cpu_slot_seconds": 3267.0,
+    "allocated_cpu_utilization": 0.3318028772574227,
+    "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+    "attempts": 125,
+    "attempts_with_missing_cpu": 0,
+    "axis_order_sha256": "c94120af77b6d09d146edf9e57cf2ee5df998030126370b8b87797f480fd09cf",
+    "booking_cpu_seconds": 259.738919,
+    "command": "verified IC atomic production reduction",
+    "entries": 130455016,
+    "event_loop_cpu_seconds": 831.138646,
+    "events_per_accepted_analysis_cpu_second": 119248.59047712582,
+    "events_per_actual_condor_cpu_second": 120345.9557195572,
+    "events_per_allocated_cpu_second": 39931.13437404347,
+    "failed_attempts": 0,
+    "failed_condor_cpu_seconds": 0,
+    "files": 268,
+    "gen_sumw": 9639166704.364069,
+    "graphs": 125,
+    "histogram_sha256": "ffa3aa36e163ae32db2522197150531b7769590ceb29bf3a19352243b8a8c24f",
+    "histogram_slices": 1252,
+    "peak_allocated_workers": 8,
+    "peak_retained_worker_rss_kib": null,
+    "peak_worker_rss_kib": 768840,
+    "policy": {
+      "backend": "core",
+      "chunk_size": 1000000,
+      "core_pin": "v1.2-candidate",
+      "mass_contract": "binary64",
+      "max_files": 24,
+      "product": "ttree",
+      "profile": false,
+      "redirector": "root://cmsxrootd.fnal.gov",
+      "target_entries": 10000000,
+      "transport": "root"
+    },
+    "processes": 10,
+    "reduction_cpu_seconds": 22.218539331,
+    "reduction_wall_seconds": 26.898898975923657,
+    "requested_bytes": null,
+    "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+    "samples": 125,
+    "scope": "explicit cohort",
+    "skimmed": 5776512,
+    "submit_to_finalization_wall_seconds": 544.2302811145782,
+    "tfile_counter_bytes": 12769584547,
+    "total_actual_condor_cpu_seconds": 1084,
+    "work_items": 125
+  },
+  "persistent_chunk_physics": {
+    "candidate_histogram_sha256": "c24799c1d3d3ff1408e4666ee4b3fafc88304256172d922da3983b8a0c0ab0cf",
+    "entries": 23862275,
+    "files": 28,
+    "histogram_atol": 1e-08,
+    "histogram_residuals": [],
+    "histogram_rtol": 2e-06,
+    "histogram_slices": 835,
+    "mass_contract": "binary64",
+    "matched": true,
+    "max_absolute_source_gen_sumw": 0.0,
+    "moments": {
+      "sumw": {
+        "max_absolute": 5.329070518200751e-15,
+        "outside_tolerance": 0,
+        "sum_absolute": 8.845701948700935e-13,
+        "unequal_bins": 1098
+      },
+      "sumw2": {
+        "max_absolute": 4.440892098500626e-16,
+        "outside_tolerance": 0,
+        "sum_absolute": 9.593020822151743e-14,
+        "unequal_bins": 1263
+      }
+    },
+    "reference_histogram_sha256": "767e1b666d3e7d0b855afde0ae468e9a92a0bcdb37a5cc5de325539dece2068a",
+    "selection_residuals": [],
+    "source_residuals": []
+  },
+  "persistent_framework_physics": {
+    "candidate_histogram_sha256": "c24799c1d3d3ff1408e4666ee4b3fafc88304256172d922da3983b8a0c0ab0cf",
+    "entries": 23862275,
+    "files": 28,
+    "histogram_atol": 1e-08,
+    "histogram_residuals": [],
+    "histogram_rtol": 2e-06,
+    "histogram_slices": 835,
+    "mass_contract": "binary64",
+    "matched": true,
+    "max_absolute_source_gen_sumw": 0.0,
+    "moments": {
+      "sumw": {
+        "max_absolute": 0.0,
+        "outside_tolerance": 0,
+        "sum_absolute": 0.0,
+        "unequal_bins": 0
+      },
+      "sumw2": {
+        "max_absolute": 0.0,
+        "outside_tolerance": 0,
+        "sum_absolute": 0.0,
+        "unequal_bins": 0
+      }
+    },
+    "reference_histogram_sha256": "c24799c1d3d3ff1408e4666ee4b3fafc88304256172d922da3983b8a0c0ab0cf",
+    "selection_residuals": [],
+    "source_residuals": []
+  },
+  "persistent_worker_qualification": {
+    "1000000": {
+      "accepted_analysis_cpu_seconds": 289.7762642,
+      "accepted_jobs_sha256": "5fa8207010ee97549779b5e7ad5592f859061091a031417588181febb2abcc66",
+      "accepted_packed_process_cpu_seconds": 484.643963821,
+      "accepted_sources_sha256": "ca8e620631c5f89db5e054154ef8bd582459b8b8ccad36890ebf83f9340de6cd",
+      "accepted_workers": 12,
+      "active_campaign_events_per_second": 96608.4008097166,
+      "active_seconds": 247.0,
+      "allocated_cpu_slot_seconds": 886.0,
+      "allocated_cpu_utilization": 0.5564334085778782,
+      "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+      "attempts": 12,
+      "attempts_with_missing_cpu": 0,
+      "axis_order_sha256": "c94120af77b6d09d146edf9e57cf2ee5df998030126370b8b87797f480fd09cf",
+      "booking_cpu_seconds": null,
+      "command": "verified IC atomic production reduction",
+      "entries": 23862275,
+      "event_loop_cpu_seconds": null,
+      "events_per_accepted_analysis_cpu_second": 82347.23801784728,
+      "events_per_actual_condor_cpu_second": 48402.18052738337,
+      "events_per_allocated_cpu_second": 26932.590293453726,
+      "failed_attempts": 0,
+      "failed_condor_cpu_seconds": 0,
+      "files": 28,
+      "gen_sumw": 840146458.8022507,
+      "graphs": null,
+      "histogram_sha256": "767e1b666d3e7d0b855afde0ae468e9a92a0bcdb37a5cc5de325539dece2068a",
+      "histogram_slices": 835,
+      "peak_allocated_workers": 4,
+      "peak_retained_worker_rss_kib": 1162376,
+      "peak_worker_rss_kib": 1539180,
+      "policy": {
+        "backend": "coffea",
+        "chunk_size": 1000000,
+        "core_pin": "v1.2-candidate",
+        "mass_contract": "binary64",
+        "max_files": 24,
+        "product": "ttree",
+        "profile": true,
+        "redirector": "root://cmsxrootd.fnal.gov",
+        "target_entries": 8000000,
+        "transport": "root"
+      },
+      "processes": 7,
+      "reduction_cpu_seconds": 0.18785190899999993,
+      "reduction_wall_seconds": 0.346884872764349,
+      "requested_bytes": 1524773919,
+      "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+      "samples": 12,
+      "scope": "explicit cohort",
+      "skimmed": 817486,
+      "submit_to_finalization_wall_seconds": 308.47490429878235,
+      "tfile_counter_bytes": null,
+      "total_actual_condor_cpu_seconds": 493,
+      "work_items": 45
+    },
+    "2000000": {
+      "accepted_analysis_cpu_seconds": 297.627854336,
+      "accepted_jobs_sha256": "4f06028cbd35f76d29920d16d04e13ca9e0023cbfe77a0633b56fdabe12db059",
+      "accepted_packed_process_cpu_seconds": 509.060609189,
+      "accepted_sources_sha256": "6f35f8390aa6b8bba1b6d57ce43e7ba214a4dbca5c82520d330ce0016d4498eb",
+      "accepted_workers": 12,
+      "active_campaign_events_per_second": 94317.29249011858,
+      "active_seconds": 253.0,
+      "allocated_cpu_slot_seconds": 929.0,
+      "allocated_cpu_utilization": 0.5565123789020452,
+      "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+      "attempts": 12,
+      "attempts_with_missing_cpu": 0,
+      "axis_order_sha256": "c94120af77b6d09d146edf9e57cf2ee5df998030126370b8b87797f480fd09cf",
+      "booking_cpu_seconds": null,
+      "command": "verified IC atomic production reduction",
+      "entries": 23862275,
+      "event_loop_cpu_seconds": null,
+      "events_per_accepted_analysis_cpu_second": 80174.87157993366,
+      "events_per_actual_condor_cpu_second": 46155.27079303675,
+      "events_per_allocated_cpu_second": 25685.97954790097,
+      "failed_attempts": 0,
+      "failed_condor_cpu_seconds": 0,
+      "files": 28,
+      "gen_sumw": 840146458.8022507,
+      "graphs": null,
+      "histogram_sha256": "c24799c1d3d3ff1408e4666ee4b3fafc88304256172d922da3983b8a0c0ab0cf",
+      "histogram_slices": 835,
+      "peak_allocated_workers": 4,
+      "peak_retained_worker_rss_kib": 1187448,
+      "peak_worker_rss_kib": 1541744,
+      "policy": {
+        "backend": "coffea",
+        "chunk_size": 2000000,
+        "core_pin": "v1.2-candidate",
+        "mass_contract": "binary64",
+        "max_files": 24,
+        "product": "ttree",
+        "profile": true,
+        "redirector": "root://cmsxrootd.fnal.gov",
+        "target_entries": 8000000,
+        "transport": "root"
+      },
+      "processes": 7,
+      "reduction_cpu_seconds": 0.18833014099999978,
+      "reduction_wall_seconds": 0.47662788070738316,
+      "requested_bytes": 1547920629,
+      "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+      "samples": 12,
+      "scope": "explicit cohort",
+      "skimmed": 817486,
+      "submit_to_finalization_wall_seconds": 308.7086453437805,
+      "tfile_counter_bytes": null,
+      "total_actual_condor_cpu_seconds": 517,
+      "work_items": 33
+    },
+    "core": {
+      "accepted_analysis_cpu_seconds": 131.170715,
+      "accepted_jobs_sha256": "d3a20c48a91b6419d1e2bdc3f0258f975c16e3744eededed9f77c7590d2bf6b5",
+      "accepted_packed_process_cpu_seconds": null,
+      "accepted_sources_sha256": "2a96401fb00ee04f963bc8ac6c60bd36cd166caf8fec0fa16567419de8c26c12",
+      "accepted_workers": 12,
+      "active_campaign_events_per_second": 259372.55434782608,
+      "active_seconds": 92.0,
+      "allocated_cpu_slot_seconds": 398.0,
+      "allocated_cpu_utilization": 0.32160804020100503,
+      "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+      "attempts": 12,
+      "attempts_with_missing_cpu": 0,
+      "axis_order_sha256": "c94120af77b6d09d146edf9e57cf2ee5df998030126370b8b87797f480fd09cf",
+      "booking_cpu_seconds": 21.369233,
+      "command": "verified IC atomic production reduction",
+      "entries": 23862275,
+      "event_loop_cpu_seconds": 109.570568,
+      "events_per_accepted_analysis_cpu_second": 181917.70167601816,
+      "events_per_actual_condor_cpu_second": 186424.0234375,
+      "events_per_allocated_cpu_second": 59955.4648241206,
+      "failed_attempts": 0,
+      "failed_condor_cpu_seconds": 0,
+      "files": 28,
+      "gen_sumw": 840146458.8022507,
+      "graphs": 12,
+      "histogram_sha256": "c24799c1d3d3ff1408e4666ee4b3fafc88304256172d922da3983b8a0c0ab0cf",
+      "histogram_slices": 835,
+      "peak_allocated_workers": 5,
+      "peak_retained_worker_rss_kib": null,
+      "peak_worker_rss_kib": 712404,
+      "policy": {
+        "backend": "core",
+        "chunk_size": 1000000,
+        "core_pin": "v1.2-candidate",
+        "mass_contract": "binary64",
+        "max_files": 24,
+        "product": "ttree",
+        "profile": false,
+        "redirector": "root://cmsxrootd.fnal.gov",
+        "target_entries": 8000000,
+        "transport": "root"
+      },
+      "processes": 7,
+      "reduction_cpu_seconds": 1.7722793399999999,
+      "reduction_wall_seconds": 2.085563328117132,
+      "requested_bytes": null,
+      "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+      "samples": 12,
+      "scope": "explicit cohort",
+      "skimmed": 817486,
+      "submit_to_finalization_wall_seconds": 218.6185131072998,
+      "tfile_counter_bytes": 1835804300,
+      "total_actual_condor_cpu_seconds": 128,
+      "work_items": 12
+    }
+  },
+  "published_converted_catalog": {
+    "absent_original_entries": 689785059,
+    "absent_original_files": 454,
+    "candidate_entries": 6140570359,
+    "candidate_files": 13067
+  },
+  "rntuple_framework_physics": {
+    "candidate_histogram_sha256": "b83e493509598428b8929845823d48be12f8fb2137f6e35233955b25616f0ed4",
+    "entries": 27750449,
+    "files": 37,
+    "histogram_atol": 1e-08,
+    "histogram_residuals": [],
+    "histogram_rtol": 2e-06,
+    "histogram_slices": 1252,
+    "mass_contract": "binary64",
+    "matched": true,
+    "max_absolute_source_gen_sumw": 0.0,
+    "moments": {
+      "sumw": {
+        "max_absolute": 7.993605777301127e-15,
+        "outside_tolerance": 0,
+        "sum_absolute": 2.4908963780490012e-12,
+        "unequal_bins": 2101
+      },
+      "sumw2": {
+        "max_absolute": 1.942890293094024e-16,
+        "outside_tolerance": 0,
+        "sum_absolute": 4.034403019992361e-14,
+        "unequal_bins": 1661
+      }
+    },
+    "reference_histogram_sha256": "237751c36a08216f100875b65fb41645010ff375cb64395e5e6a3d8cfe945a35",
+    "selection_residuals": [],
+    "source_residuals": []
+  },
+  "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289",
+  "wjets_grouping": {
+    "runs": [
+      {
+        "records": [
+          {
+            "entries": 4359056,
+            "files_per_chain": 1,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 105.81055047400001,
+            "peak_rss_kib": 669108,
+            "processes": 32,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 322198220,
+            "serial_process_wall_seconds": 195.8752844352275,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 74.47752700000001
+          },
+          {
+            "entries": 4359056,
+            "files_per_chain": 4,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 23.398521746,
+            "peak_rss_kib": 681388,
+            "processes": 8,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 321166220,
+            "serial_process_wall_seconds": 89.33094008732587,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 28.332614
+          },
+          {
+            "entries": 4359056,
+            "files_per_chain": 8,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 9.628158395,
+            "peak_rss_kib": 693860,
+            "processes": 4,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 320994220,
+            "serial_process_wall_seconds": 65.69443707820028,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 19.288465
+          },
+          {
+            "entries": 4359056,
+            "files_per_chain": 16,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 8.110264449999999,
+            "peak_rss_kib": 685040,
+            "processes": 2,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 320908220,
+            "serial_process_wall_seconds": 94.52534746658057,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 13.760651999999995
+          },
+          {
+            "entries": 4359056,
+            "files_per_chain": 32,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 2.529517438,
+            "peak_rss_kib": 699600,
+            "processes": 1,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 320865220,
+            "serial_process_wall_seconds": 50.37676885351539,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 14.147869000000002
+          }
+        ],
+        "trial": "6011.0"
+      },
+      {
+        "records": [
+          {
+            "entries": 4359056,
+            "files_per_chain": 1,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 95.676393232,
+            "peak_rss_kib": 668928,
+            "processes": 32,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 322198220,
+            "serial_process_wall_seconds": 157.59536118526012,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 74.02124500000001
+          },
+          {
+            "entries": 4359056,
+            "files_per_chain": 4,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 24.555671879000002,
+            "peak_rss_kib": 681848,
+            "processes": 8,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 321166220,
+            "serial_process_wall_seconds": 84.70256269071251,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 29.17394899999999
+          },
+          {
+            "entries": 4359056,
+            "files_per_chain": 8,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 12.279874296,
+            "peak_rss_kib": 694944,
+            "processes": 4,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 320994220,
+            "serial_process_wall_seconds": 84.61952747125179,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 19.738258
+          },
+          {
+            "entries": 4359056,
+            "files_per_chain": 16,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 5.210097256999999,
+            "peak_rss_kib": 699124,
+            "processes": 2,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 320908220,
+            "serial_process_wall_seconds": 98.9509095037356,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 16.712696
+          },
+          {
+            "entries": 4359056,
+            "files_per_chain": 32,
+            "histogram_slices": 139,
+            "matched": true,
+            "max_abs_sumw": 0.0,
+            "max_abs_sumw2": 0.0,
+            "native_booking_wall_seconds": 3.569635991,
+            "peak_rss_kib": 681108,
+            "processes": 1,
+            "raw_generator_sum": 4359056.0,
+            "root_file_bytes_read": 320865220,
+            "serial_process_wall_seconds": 87.9135245801881,
+            "source_files": 32,
+            "whole_process_cpu_seconds": 13.957361
+          }
+        ],
+        "trial": "6011.1"
+      }
+    ]
+  },
+  "wjets_transport_physics": {
+    "results": [
+      {
+        "candidate_output_sha256": "e442be9e919e9cfa5328e7fd09b2148148cb8c273f8cbf78e6987e4d3f8a2a91",
+        "failures": [],
+        "label": "root-basket-cache",
+        "matched": true,
+        "reference_output_sha256": "597561ac9b86022d87c06e1f748689453fc8b07cce09256907a21ea317388ac1",
+        "slices": 139,
+        "trial": "6011.2.results"
+      },
+      {
+        "candidate_output_sha256": "d9223972ca2b85ecde744b0d9e823cdc75209eb179d1bc244a3f0c6cb22de3c5",
+        "failures": [],
+        "label": "root-async-basket-cache",
+        "matched": true,
+        "reference_output_sha256": "597561ac9b86022d87c06e1f748689453fc8b07cce09256907a21ea317388ac1",
+        "slices": 139,
+        "trial": "6011.2.results"
+      },
+      {
+        "candidate_output_sha256": "2cae16491b216ef9748c740c70fcb3344014b86e863dcfa1d594a3a275219f3c",
+        "failures": [],
+        "label": "root-async-open",
+        "matched": true,
+        "reference_output_sha256": "597561ac9b86022d87c06e1f748689453fc8b07cce09256907a21ea317388ac1",
+        "slices": 139,
+        "trial": "6011.2.results"
+      },
+      {
+        "candidate_output_sha256": "44b02c107dbdf9745699b7e2fc4db687a69923ce08cd36561301c5d019f9b1ec",
+        "failures": [],
+        "label": "xrd-adaptor",
+        "matched": true,
+        "reference_output_sha256": "597561ac9b86022d87c06e1f748689453fc8b07cce09256907a21ea317388ac1",
+        "slices": 139,
+        "trial": "6011.2.results"
+      },
+      {
+        "candidate_output_sha256": "99c858b4ea677ff7aa595514f371ad9fb6c4a8f3aec0484230d17139051c6541",
+        "failures": [],
+        "label": "xrd-adaptor-lookahead",
+        "matched": true,
+        "reference_output_sha256": "597561ac9b86022d87c06e1f748689453fc8b07cce09256907a21ea317388ac1",
+        "slices": 139,
+        "trial": "6011.2.results"
+      }
+    ]
+  }
+}
