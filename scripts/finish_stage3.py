@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Resume bounded same-processor retries and reduce verified grouped IC production."""
 import argparse
+from collections import defaultdict
 from datetime import datetime
 import fcntl
 import json
@@ -81,6 +82,17 @@ def finish(args):
         if not missing:
             break
         spec = args.run / f'{recovery_prefix}-{index}.json'
+        if args.skip_failed_redirectors and not spec.exists():
+            attempted = defaultdict(set)
+            for path in (args.run/'attempts').glob('*/status.json'):
+                if json.loads(path.read_text())['status'] == 0:
+                    continue
+                outcome = json.loads((path.parent/'attempt.json').read_text())
+                if outcome['actual_chunk_size'] == plan['policy']['chunk_size']:
+                    attempted[outcome['plan_index']].add(outcome['actual_redirector'])
+            missing = [item for item in missing if route not in attempted[item]]
+            if not missing:
+                continue
         record = ensure_spec(spec, dict(indices=missing, plan_sha256=plan_sha, route=route))
         if record['plan_sha256'] != plan_sha or record['route'] != route:
             raise ValueError('Recovery dispatch differs from the original source plan')
@@ -124,6 +136,7 @@ def main():
     p.add_argument('--memory-mib', type=int, default=3584)
     p.add_argument('--converted', type=Path)
     p.add_argument('--exclude-machine')
+    p.add_argument('--skip-failed-redirectors', action='store_true')
     args = p.parse_args()
     if args.memory_mib <= 0:
         p.error('Worker memory request must be positive')
