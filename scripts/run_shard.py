@@ -5,6 +5,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from coffea_reference import PROJECT, digest, write_json
@@ -41,15 +42,25 @@ def main():
         destination = args.output / identity
         if destination.exists():
             with (destination / "receipt.json").open() as record:
-                if json.load(record)["status"] != "success":
-                    raise ValueError(f"Use a fresh attempt directory for failed source {identity}")
+                completed = json.load(record)
+            if (completed["status"] != "success" or completed["lfn"] != source["lfn"]
+                or completed["entry_stop"] != source["entry_stop"]
+                or digest(destination / "native/histograms.root") != completed["histogram_root_sha256"]):
+                raise ValueError(f"Retained source receipt is inconsistent: {identity}")
             continue
         write_json(row, source)
+        pending = args.output / "pending"
+        pending.mkdir(exist_ok=True)
+        attempt_output = Path(tempfile.mkdtemp(prefix=f"{identity[:12]}-", dir=pending))
+        result_directory = attempt_output / "result"
         command = [sys.executable, PROJECT / "scripts/native_range.py",
                    "--executable", args.executable, "--source", args.source, "--inventory", args.inventory,
-                   "--range-receipt", row, "--output", destination, "--core-pin", args.core_pin]
+                   "--range-receipt", row, "--output", result_directory, "--core-pin", args.core_pin]
         if subprocess.run(command).returncode:
             failed.append(identity)
+        else:
+            result_directory.rename(destination)
+            attempt_output.rmdir()
     write_json(args.output / "shard.json", {
         "shard_index": args.index, "attempt": args.attempt,
         "plan_sha256": args.plan_sha256, "status": "failure" if failed else "success",
