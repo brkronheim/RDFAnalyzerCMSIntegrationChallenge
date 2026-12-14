@@ -1,0 +1,8 @@
+universe = local
+executable = batch/compare_stage3.sh
+arguments = $(project) $(reference) $(candidate) $(run_dir) $(legacy:)
+output = $(run_dir)/$(ClusterId).out
+error = $(run_dir)/$(ClusterId).err
+log = $(run_dir)/$(ClusterId).events
+notification = Never
+queue 1
