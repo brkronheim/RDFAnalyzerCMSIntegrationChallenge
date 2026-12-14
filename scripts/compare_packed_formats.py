@@ -44,20 +44,22 @@ def compare(ttree, rntuple):
     matched_cpu = {'ttree': [], 'rntuple': []}
     payload = {'ttree': 0, 'rntuple': 0}
     errors = []
-    zero_residual_sources = matched_host = matched_entries = 0
+    zero_residual_sources = matched_host = matched_entries = different_work_item_policy = 0
     maximum = [0., 0.]
     for key, r in right.items():
         l = left[key]
         pa, ha, ca = first_paths[key]
         pb, hb, cb = second_paths[key]
-        if (l['entries'] != r['entries'] or l['skimmed'] != r['skimmed'] or ca != cb
+        different_work_item_policy += int(ca != cb)
+        if (l['entries'] != r['entries'] or l['skimmed'] != r['skimmed']
                 or not math.isclose(l['gen_sumw'], r['gen_sumw'], rel_tol=1e-10, abs_tol=1e-6)):
-            errors.append(dict(identity=key, reason='bookkeeping or work-item policy differs'))
+            errors.append(dict(identity=key, reason='source event bookkeeping differs'))
         files = [path/f'{key}.npz' for path in (pa, pb)]
         if any(digest(path) != row['histogram_sha256'] for path, row in zip(files, (l, r), strict=True)):
             raise ValueError(f'Packed histogram checksum changed for {key}')
         a, b = [json.loads(path.with_suffix('.json').read_text()) for path in files]
-        if a['labels'] != b['labels'] or a['selected_by_variation'] != b['selected_by_variation']:
+        if (a['labels'] != b['labels'] or a['selected_by_variation'] != b['selected_by_variation']
+                or a['source']['normalization'] != b['source']['normalization']):
             errors.append(dict(identity=key, reason='systematic axes or selected event counts differ'))
         with np.load(files[0], allow_pickle=False) as va, np.load(files[1], allow_pickle=False) as vb:
             if not np.array_equal(va['edges'], vb['edges']):
@@ -72,13 +74,14 @@ def compare(ttree, rntuple):
         for kind, row in (('ttree', l), ('rntuple', r)):
             cpu[kind].append(row['worker_cpu_seconds'])
             payload[kind] += row['requested_bytes']
-        if ha == hb and ha is not None:
+        if ha == hb and ha is not None and ca == cb:
             matched_host += 1
             matched_entries += r['entries']
             matched_cpu['ttree'].append(l['worker_cpu_seconds'])
             matched_cpu['rntuple'].append(r['worker_cpu_seconds'])
     return dict(matched=not errors, files=len(right), entries=second['entries'],
                 exactly_equal_source_histograms=zero_residual_sources, max_absolute=maximum, errors=errors,
+                sources_with_different_work_item_limits=different_work_item_policy,
                 matched_source_cpu_seconds={k:math.fsum(v) for k,v in cpu.items()}, requested_bytes=payload,
                 same_host_subset=dict(files=matched_host, entries=matched_entries,
                                       matched_source_cpu_seconds={k:math.fsum(v) for k,v in matched_cpu.items()}),

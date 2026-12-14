@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repartition only terminal, unresolved native graphs without changing source coverage."""
+"""Repartition only terminal, unresolved analysis groups without changing source coverage."""
 import argparse
 import json
 from pathlib import Path
@@ -12,8 +12,8 @@ def prepare(plan_path, run, output, max_files):
     plan = json.loads(plan_path.read_text())
     terminal = json.loads((run/'incomplete.json').read_text())
     checksum = digest(plan_path)
-    if terminal['plan_sha256'] != checksum or plan['policy']['backend'] not in ('core', 'bare'):
-        raise ValueError('A terminal native recovery receipt for this exact plan is required')
+    if terminal['plan_sha256'] != checksum or plan['policy']['backend'] not in ('core', 'bare', 'coffea'):
+        raise ValueError('A terminal recovery receipt for this exact plan is required')
     accepted = discover(plan, run)
     missing = {row['index'] for row in plan['shards']} - accepted.keys()
     if not missing or missing != set(terminal['missing_graphs']):
