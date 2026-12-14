@@ -33,3 +33,10 @@ endif()
 
 add_executable(ic-read native/Read.cc)
 target_link_libraries(ic-read PRIVATE ROOT::Core ROOT::RIO ROOT::Tree Boost::headers)
+
+set(IC_EXECUTABLES ic-bare ic-read)
+if(IC_BUILD_CORE)
+  list(APPEND IC_EXECUTABLES ic-core)
+endif()
+set_target_properties(${IC_EXECUTABLES} PROPERTIES INSTALL_RPATH "$ORIGIN/../lib")
+install(TARGETS ${IC_EXECUTABLES} RUNTIME DESTINATION bin)

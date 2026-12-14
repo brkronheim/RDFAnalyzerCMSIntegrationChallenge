@@ -80,6 +80,35 @@ The native worker consumes the Coffea source receipt or a verified plan entry, e
 
 The plan packs sample-consistent whole files. Use its shard indices as the item-data file for `batch/native_campaign.sub`. Supply the plan hash, runtime path, shared output path, maximum materialized jobs, and a measured wall limit. Ship only the job wrapper and use the shared runtime. Attempts return separate output directories. Keep successful source receipts and schedule the missing or failed shards from the same plan. Failed attempts and evictions can be accounted for independently from accepted source coverage. For a resumed allocation, list exactly one accepted receipt path per expected source.
 
+Set `IC_SDK_LIB` to the library directory of the exact installed Core SDK and `IC_TBB_LIBRARY` to its compatible TBB runtime. Provide `IC_ROOT_ENVIRONMENT` as the `thisroot.sh` path and `IC_EXTRA_LIBRARIES` as the additional verified platform library paths. The stage-two build used the ROOT 6.40.04 AlmaLinux 9 CVMFS release. The native runtime can be installed under a fresh directory in shared storage, with dependencies staged once for all workers.
+
+```bash
+.cache/coffea-2026.4/bin/python scripts/seal_runtime.py build-stage2 "$IC_RUNTIME" \
+  --library "$PWD/.cache/coffea-2026.4/lib/python3.12/site-packages/correctionlib/lib/libcorrectionlib.so" \
+  --library "$IC_TBB_LIBRARY" \
+  --library "$IC_SDK_LIB/libonnxruntime.so.1" \
+  --library "$IC_SDK_LIB/libRDFXrdAdaptor.so" \
+  --library "$IC_SDK_LIB/libRDFXrdAdaptor.rootmap" \
+  --library "$IC_SDK_LIB/libRDFXrdAdaptor_rdict.pcm"
+
+mkdir -p "$IC_RUN"
+python3 - "$IC_PLAN" > "$IC_RUN/queue.txt" <<'PY'
+import json
+import sys
+with open(sys.argv[1]) as plan:
+    for shard in json.load(plan)["shards"]:
+        print(shard["index"])
+PY
+read -r IC_PLAN_HASH _ < <(sha256sum "$IC_PLAN")
+condor_submit -terse batch/native_campaign.sub \
+  "project=$PWD" "runtime=$IC_RUNTIME" "inventory=$PWD/runs/chep-source-contract" \
+  "plan=$IC_PLAN" "plan_hash=$IC_PLAN_HASH" "queue_file=$IC_RUN/queue.txt" "run_dir=$IC_RUN" \
+  "root_environment=$IC_ROOT_ENVIRONMENT" "extra_libraries=$IC_EXTRA_LIBRARIES" \
+  backend=ic-core core_pin=stage-two max_workers=4 wall_limit=900 | tee "$IC_RUN/submit.txt"
+```
+
+Use an absolute shared path for `IC_RUNTIME`, `IC_PLAN` and `IC_RUN`. Qualify the wall limit and concurrency from representative workers. The example submits the supplied plan, so first point it to a small explicit cohort. The checksum manifest also seals the analysis scripts and configuration at the commit recorded in the runtime. The pinned upstream, catalog and calibration assets stay on shared storage, with payload hashes checked on the worker.
+
 ```bash
 .cache/coffea-2026.4/bin/python scripts/merge_campaign.py \
   runs/chep-source-contract/manifest.json "$IC_PLAN" "$IC_ACCEPTED_LIST" "$IC_MERGED" \
@@ -92,6 +121,8 @@ The merge rejects missing, overlapping or duplicate planned whole-file coverage,
 ## Additional control commands
 
 `batch/core_modes.sub` runs the exact frozen SDK comparison, the single-thread transport profiles, or the opt-in graph and correction-count witnesses. The frozen SDK is built from its detached commit by `batch/build_frozen_sdk.sub`. Its host must provide the ROOT-linked OpenBLAS runtime as well as the standard CVMFS prerequisites. The Python data control uses the installed `rdfanalyzer` binding and the pinned `env/numba-bridge.lock` layer. `batch/rntuple_witness.sub` reads a matched original and converted file through the same authorized CMS redirector.
+
+Set `route=audit` in `batch/extra_validation.sub` and `probe_input` to a sealed source-range JSON with an `audit_variations` array to repeat the selected-event comparison. `scripts/explain_bin_migration.py` requires each reported crossing to be inside the event mass tolerance and reproduces the exact change in sumw and sumw2. Keep the initial strict comparison when using that diagnostic.
 
 The optional `batch/finish_campaign.sub` local coordinator waits for positive terminal evidence, collects exact accepted range identities, and retries only unresolved source ranges through alternative CMS redirectors. It writes a finalization receipt after the complete merge and integrated Condor accounting pass. The execution slots remain allocated to the production workers.
 
