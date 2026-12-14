@@ -13,5 +13,6 @@ when_to_transfer_output = ON_EXIT
 output = $(run_dir)/$(ClusterId).$(ProcId).out
 error = $(run_dir)/$(ClusterId).$(ProcId).err
 log = $(run_dir)/$(ClusterId).events
++ICStage3Dispatch = "$(dispatch:manual)"
 notification = Never
 queue index, job_sha from $(queue_file)

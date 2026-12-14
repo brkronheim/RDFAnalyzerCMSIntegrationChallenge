@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Resume bounded same-processor retries and reduce verified grouped IC production."""
+import argparse
+from datetime import datetime
+import fcntl
+import json
+from pathlib import Path
+import subprocess
+import time
+
+from coffea_reference import PROJECT, digest, write_json
+from finalize_production import discover
+from finish_campaign import job_id, scheduler, submissions, terminal
+
+REPLICA_ROUTES = ('root://cmsxrootd.fnal.gov', 'root://cms-xrd-global.cern.ch', 'root://xrootd-cms.infn.it')
+
+
+def wait(args, cluster, count):
+    while active := scheduler(args, 'condor_q', str(cluster), '-json', '-attributes',
+                             'ProcId,JobStatus,HoldReasonCode'):
+        held = [row['ProcId'] for row in active if row['JobStatus'] == 5]
+        if held:
+            raise ValueError(f'Cluster {cluster} needs diagnosis before retrying held jobs {held}')
+        time.sleep(45)
+    if not terminal(args, cluster, count):
+        raise ValueError(f'Incomplete Condor terminal history for cluster {cluster}')
+
+
+def dispatch(args, template, spec, options):
+    checksum = digest(spec)
+    existing = job_id(args, 'ICStage3Dispatch', checksum)
+    if existing is not None:
+        return existing
+    values = dict(project=PROJECT, runtime=args.runtime, root_home=args.root_home,
+                  extra_libraries=args.extra_libraries, source=args.source, inventory=args.inventory,
+                  run_dir=args.run, dispatch=checksum, **options)
+    command = ['condor_submit', '-name', args.schedd, '-terse', PROJECT / 'batch' / template]
+    statement = subprocess.run([*command, *(f'{k}={v}' for k, v in values.items())],
+                               cwd=PROJECT, check=True, capture_output=True, text=True, timeout=60).stdout.strip()
+    with (args.run/'controller-submissions.txt').open('a') as out:
+        print(statement, file=out)
+    return int(statement.split('.', 1)[0])
+
+
+def ensure_spec(path, proposal):
+    if not path.exists():
+        write_json(path, proposal)
+    return json.loads(path.read_text())
+
+
+def finish(args):
+    plan_path = args.plan / 'plan.json'
+    plan = json.loads(plan_path.read_text())
+    plan_sha = digest(plan_path)
+    original = submissions(args.run / 'submissions.txt')
+    if not original or sum(original.values()) < len(plan['shards']):
+        raise ValueError('Missing source cluster submission ledger')
+    for cluster, count in original.items():
+        wait(args, cluster, count)
+    endpoint = plan['policy']['redirector']
+    retries = [route for route in REPLICA_ROUTES if endpoint != route]
+    # The published converted path has been qualified through the CERN route.
+    # Try it again after the regional witness before using another global route.
+    if plan['policy']['product'] == 'rntuple':
+        retries = ['root://cms-xrd-global.cern.ch', 'root://xrootd-cms.infn.it']
+        if args.converted is None:
+            raise ValueError('Native RNTuple recovery requires its sealed conversion ledger')
+    convert = f' --converted {args.converted}' if args.converted else ''
+    for index, route in enumerate(retries):
+        accepted = discover(plan, args.run)
+        missing = [row['index'] for row in plan['shards'] if row['index'] not in accepted]
+        if not missing:
+            break
+        spec = args.run / f'recovery-{index}.json'
+        record = ensure_spec(spec, dict(indices=missing, plan_sha256=plan_sha, route=route))
+        if record['plan_sha256'] != plan_sha or record['route'] != route:
+            raise ValueError('Recovery dispatch differs from the original source plan')
+        rows = [plan['shards'][i] for i in record['indices']]
+        queue = spec.with_suffix('.queue')
+        queue.write_text(''.join(f"{row['index']} {row['job_sha256']}\n" for row in rows))
+        cluster = dispatch(args, 'production_stage3.sub', spec, dict(
+            plan=args.plan, queue_file=queue, options=f'--redirector {route}{convert}',
+            cap=args.cap, wall_limit=args.wall_limit))
+        wait(args, cluster, len(rows))
+    accepted = discover(plan, args.run)
+    missing = [row['index'] for row in plan['shards'] if row['index'] not in accepted]
+    if missing:
+        write_json(args.run/'incomplete.json', dict(plan_sha256=plan_sha, missing_graphs=missing,
+                                                   accepted_graphs=len(accepted)))
+        raise ValueError(f'{len(missing)} planned work groups remain unresolved after recovery')
+
+    reduction = args.run / 'reduction'
+    reduction.mkdir(exist_ok=True)
+    output = reduction / 'verified'
+    spec = reduction / 'dispatch.json'
+    ensure_spec(spec, dict(plan_sha256=plan_sha, output=str(output)))
+    cluster = dispatch(args, 'reduce_stage3.sub', spec, dict(plan=plan_path, output_dir=output))
+    wait(args, cluster, 1)
+    summary = output / 'summary.json'
+    if not summary.is_file():
+        raise ValueError('Verified reduction output did not arrive')
+    write_json(args.run / 'finalization.json', dict(status='success', plan_sha256=plan_sha,
+               summary_sha256=digest(summary), reduction_cluster=cluster, finalized_at=datetime.now().isoformat()))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ('plan', 'run', 'runtime', 'inventory', 'source', 'root_home'):
+        p.add_argument(name, type=Path)
+    p.add_argument('extra_libraries')
+    p.add_argument('schedd')
+    p.add_argument('--cap', type=int, default=8)
+    p.add_argument('--wall-limit', type=int, default=3600)
+    p.add_argument('--converted', type=Path)
+    args = p.parse_args()
+    with (args.run/'controller.lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        finish(args)
+
+
+if __name__ == '__main__':
+    main()

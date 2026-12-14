@@ -29,7 +29,7 @@ def summarize(run):
         file_cpu = file_wall = booking = 0.
         for receipt, root, trial in rows:
             domains.extend(tuple(row[key] for key in ('lfn', 'entry_start', 'entry_stop'))
-                           for row in receipt.get('grouped_source_ranges', [receipt]))
+                           for row in (receipt.get('grouped_source_ranges') or [receipt]))
             for label, selected in receipt['selected_by_variation'].items():
                 counts[label] += selected
             file_cpu += trial['whole_process_cpu_seconds']

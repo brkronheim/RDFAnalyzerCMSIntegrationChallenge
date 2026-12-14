@@ -40,7 +40,7 @@ def inventory(catalog_path, mapping_path):
                 unmatched_converted=unmatched, pairs=matched)
 
 
-def compare_columns(pair, manifest, redirector, block):
+def compare_columns(pair, manifest, redirector, block, ttree_redirector=None):
     import awkward as ak
     import numpy as np
     import uproot
@@ -63,7 +63,8 @@ def compare_columns(pair, manifest, redirector, block):
         return x.dtype == y.dtype and np.array_equal(x.view('u1'), y.view('u1'))
 
     started, cpu = perf_counter(), process_time()
-    urls = [redirector.rstrip('/') + '/' + pair[name] for name in ('ttree', 'rntuple')]
+    urls = [(ttree_redirector or redirector).rstrip('/') + '/' + pair['ttree'],
+            redirector.rstrip('/') + '/' + pair['rntuple']]
     from uproot.source.xrootd import XRootDSource
     with uproot.open(urls[0], timeout=35, handler=XRootDSource) as left, uproot.open(
             urls[1], timeout=35, handler=XRootDSource) as right:
@@ -90,6 +91,7 @@ def compare_columns(pair, manifest, redirector, block):
                     ttree_file_compression=str(left.file.compression),
                     rntuple_file_compression=str(right.file.compression),
                     ttree_uuid=str(left.file.uuid), rntuple_uuid=str(right.file.uuid),
+                    ttree_redirector=ttree_redirector or redirector, rntuple_redirector=redirector,
                     open_wall_seconds=before-started, wall_seconds=perf_counter()-started,
                     cpu_seconds=process_time()-cpu)
 
@@ -104,6 +106,7 @@ def main():
     for name in ('pair', 'manifest', 'output'):
         check.add_argument(name, type=Path)
     check.add_argument('--redirector', default='root://cms-xrd-global.cern.ch')
+    check.add_argument('--ttree-redirector', help='Optional original NanoAOD endpoint')
     check.add_argument('--block', type=int, default=100_000)
     args = p.parse_args()
     if args.mode == 'inventory':
@@ -111,7 +114,8 @@ def main():
         return
     pair = json.loads(args.pair.read_text())
     try:
-        result = compare_columns(pair, json.loads(args.manifest.read_text()), args.redirector, args.block)
+        result = compare_columns(pair, json.loads(args.manifest.read_text()), args.redirector, args.block,
+                                 args.ttree_redirector)
     except (ValueError, OSError, KeyError) as error:
         result = dict(pair, matched=False, error=str(error))
     write_json(args.output, result)

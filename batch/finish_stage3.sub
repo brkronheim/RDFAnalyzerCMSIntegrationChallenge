@@ -1,0 +1,9 @@
+universe = local
+executable = batch/finish_stage3.sh
+arguments = $(project) $(plan) $(run_dir) $(runtime) $(inventory) $(source) $(root_home) $(extra_libraries) $(schedd) --cap $(cap) $(options)
+getenv = X509_USER_PROXY
+output = $(run_dir)/controller.$(ClusterId).out
+error = $(run_dir)/controller.$(ClusterId).err
+log = $(run_dir)/controller.$(ClusterId).events
+notification = Never
+queue 1

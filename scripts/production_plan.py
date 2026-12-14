@@ -46,6 +46,7 @@ def main():
         raise ValueError('No qualified input sources')
     plan = make_plan(manifest, manifest_hash, records, keys, args.target_entries, False,
                      max_files_per_shard=args.max_files, selection=selected)
+    plan['catalog_sha256'] = digest(args.catalog)
     plan['policy'] = dict(backend=args.backend, chunk_size=args.chunk_size, transport=args.transport,
                           core_pin=args.core_pin, redirector=args.redirector, profile=args.profile,
                           mass_contract='binary64', target_entries=args.target_entries,
