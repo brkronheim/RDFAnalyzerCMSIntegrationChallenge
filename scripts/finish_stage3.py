@@ -53,11 +53,16 @@ def finish(args):
     plan_path = args.plan / 'plan.json'
     plan = json.loads(plan_path.read_text())
     plan_sha = digest(plan_path)
-    original = submissions(args.run / 'submissions.txt')
+    ledger = args.run / 'submissions.txt'
+    original = submissions(ledger)
     if not original or sum(original.values()) < len(plan['shards']):
         raise ValueError('Missing source cluster submission ledger')
-    for cluster, count in original.items():
-        wait(args, cluster, count)
+    terminal_clusters = set()
+    while pending := {cluster: count for cluster, count in submissions(ledger).items()
+                      if cluster not in terminal_clusters}:
+        for cluster, count in pending.items():
+            wait(args, cluster, count)
+            terminal_clusters.add(cluster)
     endpoint = plan['policy']['redirector']
     retries = [route for route in REPLICA_ROUTES if endpoint != route]
     # The published converted path has been qualified through the CERN route.
