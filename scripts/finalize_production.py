@@ -302,11 +302,14 @@ def reduce(plan, run, inventory, output):
             summary['peak_allocated_workers'] = max(row['workers'] for row in htcondor['timeline'])
             summary['attempts'] = len(htcondor['attempts'])
             summary['failed_attempts'] = sum(not row['successful'] for row in htcondor['attempts'])
-            summary['events_per_allocated_cpu_second'] = entries / summary['allocated_cpu_slot_seconds']
-            summary['events_per_actual_condor_cpu_second'] = entries / summary['total_actual_condor_cpu_seconds']
-            summary['allocated_cpu_utilization'] = (summary['total_actual_condor_cpu_seconds']
-                                                    / summary['allocated_cpu_slot_seconds'])
-            summary['active_campaign_events_per_second'] = entries / summary['active_seconds']
+            summary['events_per_allocated_cpu_second'] = (entries / summary['allocated_cpu_slot_seconds']
+                                                          if summary['allocated_cpu_slot_seconds'] > 0 else None)
+            cpu_total = summary['total_actual_condor_cpu_seconds']
+            slots = summary['allocated_cpu_slot_seconds']
+            summary['events_per_actual_condor_cpu_second'] = entries / cpu_total if cpu_total > 0 else None
+            summary['allocated_cpu_utilization'] = cpu_total / slots if slots > 0 else None
+            summary['active_campaign_events_per_second'] = (entries / summary['active_seconds']
+                                                             if summary['active_seconds'] > 0 else None)
         summary['events_per_accepted_analysis_cpu_second'] = entries / summary['accepted_analysis_cpu_seconds']
 
         write_json(staging/'summary.json', summary)
