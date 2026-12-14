@@ -14,5 +14,6 @@ output = $(run_dir)/$(ClusterId).$(ProcId).out
 error = $(run_dir)/$(ClusterId).$(ProcId).err
 log = $(run_dir)/$(ClusterId).events
 +ICStage3Dispatch = "$(dispatch:manual)"
+priority = $(job_priority:0)
 notification = Never
 queue index, job_sha from $(queue_file)

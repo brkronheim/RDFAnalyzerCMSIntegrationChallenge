@@ -24,7 +24,7 @@ cd "$project"
 condor_submit -name "$schedd" -terse batch/production_stage3.sub \
     "project=$project" "runtime=$runtime" "root_home=$root_home" "extra_libraries=$extra" \
     "inventory=$inventory" "source=$source" "plan=$base" "run_dir=$run" "queue_file=$queue" \
-    "options=$options" "cap=$cap" "host_requirement=$host_requirement" | tee -a "$run/submissions.txt"
+    "options=$options" "cap=$cap" "host_requirement=$host_requirement" "job_priority=${IC_STAGE3_PRIORITY:-0}" | tee -a "$run/submissions.txt"
 if [[ "${IC_STAGE3_FINISH:-}" = 1 ]]; then
     recovery=()
     if [[ -n "$excluded_machine" ]]; then
