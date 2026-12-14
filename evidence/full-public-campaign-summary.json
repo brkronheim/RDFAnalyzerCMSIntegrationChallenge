@@ -1,0 +1,1044 @@
+{
+  "caveats": [
+    "Condor scheduler CPU usage is rounded to seconds in these event logs.",
+    "ROOT TFile bytes cover successful source processes. Failed-attempt WAN bytes were not separately captured.",
+    "A CPU slot is one logical CPU in this pool. The physical-core utilization was not measured.",
+    "The public configured workload has a different inventory from the unpublished 66-state historical configuration."
+  ],
+  "condor_worker_cpu_hours": 22.535,
+  "events_per_all_measured_condor_worker_cpu_second": 84194.40645415772,
+  "published_external_reference": {
+    "allocated_single_core_workers": 800,
+    "analysis_chunk_events": 500000,
+    "analysis_talk": "https://indico.cern.ch/event/1471803/contributions/6968224/",
+    "events_approx": 6830000000,
+    "facility_talk": "https://indico.cern.ch/event/1471803/contributions/6968297/",
+    "files": 13520,
+    "nominal": {
+      "allocated_event_rate_hz_per_core": 28900,
+      "cpu_event_rate_hz": 85800
+    },
+    "proceedings": "https://arxiv.org/html/2609.34698v1",
+    "revision": null,
+    "source_product": "CMS Run 2 NanoAOD TTree, LZMA",
+    "source_tb_approx": 10.8,
+    "systematics": {
+      "allocated_event_rate_hz_per_core": 9500,
+      "cpu_event_rate_hz": 12600
+    },
+    "variations_reported": 66
+  },
+  "source_processing": {
+    "accepted_cpu_hours_per_million_events": 0.0030534019474358193,
+    "accepted_worker_cpu_hours": 20.855820535,
+    "accepted_worker_cpu_seconds": 75080.953926,
+    "accounting_sha256": "e9d53437589959fc4b0ad18090682d861fa17cf8daa14b4b78b7158ea5d55fe7",
+    "active_seconds": 7693.0,
+    "allocated_slot_seconds": 183447.0,
+    "condor_resource_observations": {
+      "attempts_with_scheduler_rss_observations": 636,
+      "concurrent_rss_boundary": "Last scheduler RSS sample per active worker, unknown workers excluded",
+      "input_delivery_slot_seconds": 103.0,
+      "materialized_to_first_allocation_seconds_sum": 3432.0,
+      "output_delivery_slot_seconds": 283.0,
+      "peak_scheduler_rss_kib": 311244,
+      "sampled_concurrent_rss_kib": 8487904
+    },
+    "condor_rounded_worker_cpu_seconds": {
+      "attempts_with_missing_cpu": 0,
+      "failed": 998,
+      "success": 80128
+    },
+    "events": 6830355418,
+    "events_per_accepted_cpu_second": 90973.21039277174,
+    "events_per_active_second": 887866.2963733264,
+    "events_per_allocated_slot_second": 37233.39939055967,
+    "events_per_submit_to_terminal_second": 878389.3284465021,
+    "failed_job_attempts": 9,
+    "files": 13521,
+    "input_and_output_observations": {
+      "accepted_histogram_bytes": 958118397,
+      "booking_wall_seconds_sum": 43696.185641024924,
+      "child_elapsed_seconds_sum": 177700.9640398072,
+      "event_loop_wall_seconds_sum": 130895.10035112835,
+      "histogram_output_wall_seconds_sum": 965.1604344369963,
+      "nominal_selected": 1036369,
+      "root_file_bytes_read": 656544002653,
+      "root_file_read_calls": 1023420,
+      "skimmed_events": 297702672
+    },
+    "max_active_workers": 32,
+    "merged_sha256": "1b361d988091a4db952096296c2ec69f86546f9717ddabb38928136b4dcc732b",
+    "peak_worker_rss_kib": 714040,
+    "plan_sha256": "dcde41e04c5f97479eab85f4084c3823a660cc336b76460c8e18b403e5ddec3a",
+    "raw_generator_sum_by_sample": {
+      "data_0": 0.0,
+      "data_1": 0.0,
+      "data_10": 0.0,
+      "data_11": 0.0,
+      "data_12": 0.0,
+      "data_13": 0.0,
+      "data_2": 0.0,
+      "data_3": 0.0,
+      "data_4": 0.0,
+      "data_5": 0.0,
+      "data_6": 0.0,
+      "data_7": 0.0,
+      "data_8": 0.0,
+      "data_9": 0.0,
+      "diboson_0__nominal": 15821137.255064607,
+      "diboson_1__nominal": 7584000.0,
+      "diboson_2__nominal": 1151000.0,
+      "diboson_3__nominal": 15634116.199513435,
+      "diboson_4__nominal": 7889000.0,
+      "diboson_5__nominal": 2706000.0,
+      "diboson_6__nominal": 15679122.714613318,
+      "diboson_7__nominal": 7940000.0,
+      "diboson_8__nominal": 3526000.0,
+      "dyjets_0__nominal": 5893910.0,
+      "dyjets_10__nominal": 12451701.0,
+      "dyjets_11__nominal": 5384252.0,
+      "dyjets_12__nominal": 5118706.0,
+      "dyjets_13__nominal": 4347168.0,
+      "dyjets_14__nominal": 4725936.0,
+      "dyjets_15__nominal": 1480047.0,
+      "dyjets_16__nominal": 17004433.0,
+      "dyjets_17__nominal": 26202328.0,
+      "dyjets_18__nominal": 18455718.0,
+      "dyjets_19__nominal": 8682257.0,
+      "dyjets_1__nominal": 8316351.0,
+      "dyjets_20__nominal": 7035971.0,
+      "dyjets_21__nominal": 6554679.0,
+      "dyjets_22__nominal": 5966661.0,
+      "dyjets_23__nominal": 1978203.0,
+      "dyjets_2__nominal": 5653782.0,
+      "dyjets_3__nominal": 2491416.0,
+      "dyjets_4__nominal": 2299853.0,
+      "dyjets_5__nominal": 2393976.0,
+      "dyjets_6__nominal": 1970857.0,
+      "dyjets_7__nominal": 696811.0,
+      "dyjets_8__nominal": 12205958.0,
+      "dyjets_9__nominal": 18648544.0,
+      "qcd_0__nominal": 11197186.0,
+      "qcd_10__nominal": 54381393.0,
+      "qcd_11__nominal": 42714435.0,
+      "qcd_12__nominal": 43429979.0,
+      "qcd_13__nominal": 36194860.0,
+      "qcd_14__nominal": 32934816.0,
+      "qcd_15__nominal": 10186734.0,
+      "qcd_16__nominal": 7701876.0,
+      "qcd_17__nominal": 4112573.0,
+      "qcd_18__nominal": 38599389.0,
+      "qcd_19__nominal": 84434559.0,
+      "qcd_1__nominal": 23717410.0,
+      "qcd_20__nominal": 57336623.0,
+      "qcd_21__nominal": 61609663.0,
+      "qcd_22__nominal": 49184771.0,
+      "qcd_23__nominal": 48506751.0,
+      "qcd_24__nominal": 14394786.0,
+      "qcd_25__nominal": 10411831.0,
+      "qcd_26__nominal": 5374711.0,
+      "qcd_2__nominal": 17569141.0,
+      "qcd_3__nominal": 16747056.0,
+      "qcd_4__nominal": 14212819.0,
+      "qcd_5__nominal": 13750537.0,
+      "qcd_6__nominal": 4365993.0,
+      "qcd_7__nominal": 3003707.0,
+      "qcd_8__nominal": 1847781.0,
+      "qcd_9__nominal": 26243010.0,
+      "signal_0__nominal": 230000.0,
+      "signal_1__nominal": 500000.0,
+      "signal_2__nominal": 500000.0,
+      "single_top_0__nominal": 19433132.10064888,
+      "single_top_10__nominal": 68767081.00575876,
+      "single_top_11__nominal": 18955983283.500824,
+      "single_top_12__nominal": 6114949634.866653,
+      "single_top_13__nominal": 365675749.16130066,
+      "single_top_14__nominal": 355945908.0487976,
+      "single_top_1__nominal": 6703801969.7691345,
+      "single_top_2__nominal": 1957283183.146637,
+      "single_top_3__nominal": 109290196.26619339,
+      "single_top_4__nominal": 118799348.67233276,
+      "single_top_5__nominal": 48361410.42054272,
+      "single_top_6__nominal": 13808000645.662537,
+      "single_top_7__nominal": 4462868882.059891,
+      "single_top_8__nominal": 276021555.6210518,
+      "single_top_9__nominal": 274168362.6239929,
+      "ttbar_had_0__nominal": 33608820579.913696,
+      "ttbar_had_1__nominal": 73140766669.42169,
+      "ttbar_had_2__nominal": 104910440323.48181,
+      "ttbar_lep_0__nominal": 3140127310.6740723,
+      "ttbar_lep_1__nominal": 7695841652.167358,
+      "ttbar_lep_2__nominal": 10457567170.13379,
+      "ttbar_semilep_0__nominal": 43548253970.61554,
+      "ttbar_semilep_1__nominal": 104129959629.04999,
+      "ttbar_semilep_2__nominal": 143354138329.1336,
+      "wjets_0__nominal": 39910118.0,
+      "wjets_10__nominal": 86662720.0,
+      "wjets_11__nominal": 14110773.0,
+      "wjets_12__nominal": 21386116.0,
+      "wjets_13__nominal": 18260678.0,
+      "wjets_14__nominal": 19195040.0,
+      "wjets_15__nominal": 18537836.0,
+      "wjets_16__nominal": 138257300.0,
+      "wjets_17__nominal": 119965046.0,
+      "wjets_18__nominal": 117237349.0,
+      "wjets_19__nominal": 19413151.0,
+      "wjets_1__nominal": 40273718.0,
+      "wjets_20__nominal": 29084732.0,
+      "wjets_21__nominal": 27271761.0,
+      "wjets_22__nominal": 27137883.0,
+      "wjets_23__nominal": 27316432.0,
+      "wjets_2__nominal": 33462316.0,
+      "wjets_3__nominal": 5049143.0,
+      "wjets_4__nominal": 6723882.0,
+      "wjets_5__nominal": 6518571.0,
+      "wjets_6__nominal": 5993246.0,
+      "wjets_7__nominal": 5001606.0,
+      "wjets_8__nominal": 91895915.0,
+      "wjets_9__nominal": 97127353.0
+    },
+    "reduction_observations": {
+      "arithmetic": "deterministic sorted partition order, long-double accumulation, float64 JSON checkpoints",
+      "coordinator_cpu_seconds_before_json_write": 0.2967375109999999,
+      "coordinator_wall_seconds_before_json_write": 1.7933946140110493,
+      "partition_cpu_seconds_before_json_write": 1972.36350084,
+      "partition_schedule_sha256": "be3ecf757609e4ae8e33f29a0fb4e1c247fcc81c82bfaee426052d836427c0a2",
+      "partitions": 34
+    },
+    "root_bytes_read_per_active_second": 85343039.47133759,
+    "root_bytes_read_per_event": 96.121499171597,
+    "runtime": {
+      "allocator": null,
+      "analysis_revision": "6c3285156e563977bd391815f7bc5a45bd99d3a4",
+      "backend": "core-histogram-bank",
+      "binary_sha256": "ef2c72a5603f311c3fc8191fa186e9e41f37a619e8601b6d04c61dcab4361740",
+      "core_revision": "2b07b1e942dead256ab1f746b3f4e66ab203cee1",
+      "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+      "physics_contract_sha256": "661ec80b615f85cf62b30dc7b13068ce584991b85ec2b3be4239af7a5dd6adf1",
+      "runtime_manifest_sha256": "45eaf80254118fe1775433dc05ebfde7daad5c4c4f9ec030d0e83a2279eaefe6",
+      "source_manifest_sha256": "47d889c270b53dd214191233d3dbd99835be183a753d7e0e4a004bc8fe413b8c",
+      "workload": "configured-systematics"
+    },
+    "samples": {
+      "data_0": {
+        "files": 70,
+        "input_events": 158145722,
+        "nominal_selected": 1032,
+        "skimmed_events": 3617670
+      },
+      "data_1": {
+        "files": 28,
+        "input_events": 67441308,
+        "nominal_selected": 475,
+        "skimmed_events": 1725462
+      },
+      "data_10": {
+        "files": 92,
+        "input_events": 241608232,
+        "nominal_selected": 2456,
+        "skimmed_events": 10968012
+      },
+      "data_11": {
+        "files": 51,
+        "input_events": 119918017,
+        "nominal_selected": 1194,
+        "skimmed_events": 5050941
+      },
+      "data_12": {
+        "files": 56,
+        "input_events": 109986009,
+        "nominal_selected": 1131,
+        "skimmed_events": 4703216
+      },
+      "data_13": {
+        "files": 194,
+        "input_events": 513909894,
+        "nominal_selected": 5223,
+        "skimmed_events": 21505394
+      },
+      "data_2": {
+        "files": 40,
+        "input_events": 98017996,
+        "nominal_selected": 727,
+        "skimmed_events": 2737969
+      },
+      "data_3": {
+        "files": 47,
+        "input_events": 90984718,
+        "nominal_selected": 668,
+        "skimmed_events": 2836256
+      },
+      "data_4": {
+        "files": 43,
+        "input_events": 57465359,
+        "nominal_selected": 494,
+        "skimmed_events": 1859494
+      },
+      "data_5": {
+        "files": 79,
+        "input_events": 136300266,
+        "nominal_selected": 877,
+        "skimmed_events": 3258697
+      },
+      "data_6": {
+        "files": 117,
+        "input_events": 165652756,
+        "nominal_selected": 1699,
+        "skimmed_events": 7042707
+      },
+      "data_7": {
+        "files": 47,
+        "input_events": 70361660,
+        "nominal_selected": 793,
+        "skimmed_events": 2932655
+      },
+      "data_8": {
+        "files": 78,
+        "input_events": 154618774,
+        "nominal_selected": 1680,
+        "skimmed_events": 7330158
+      },
+      "data_9": {
+        "files": 115,
+        "input_events": 242140980,
+        "nominal_selected": 2488,
+        "skimmed_events": 11926447
+      },
+      "diboson_0__nominal": {
+        "files": 41,
+        "input_events": 15821000,
+        "nominal_selected": 32,
+        "skimmed_events": 305959
+      },
+      "diboson_1__nominal": {
+        "files": 16,
+        "input_events": 7584000,
+        "nominal_selected": 17,
+        "skimmed_events": 118357
+      },
+      "diboson_2__nominal": {
+        "files": 17,
+        "input_events": 1151000,
+        "nominal_selected": 0,
+        "skimmed_events": 10281
+      },
+      "diboson_3__nominal": {
+        "files": 16,
+        "input_events": 15634000,
+        "nominal_selected": 22,
+        "skimmed_events": 309339
+      },
+      "diboson_4__nominal": {
+        "files": 20,
+        "input_events": 7889000,
+        "nominal_selected": 11,
+        "skimmed_events": 125803
+      },
+      "diboson_5__nominal": {
+        "files": 2,
+        "input_events": 2706000,
+        "nominal_selected": 2,
+        "skimmed_events": 25610
+      },
+      "diboson_6__nominal": {
+        "files": 31,
+        "input_events": 15679000,
+        "nominal_selected": 20,
+        "skimmed_events": 311660
+      },
+      "diboson_7__nominal": {
+        "files": 16,
+        "input_events": 7940000,
+        "nominal_selected": 10,
+        "skimmed_events": 127637
+      },
+      "diboson_8__nominal": {
+        "files": 6,
+        "input_events": 3526000,
+        "nominal_selected": 3,
+        "skimmed_events": 33142
+      },
+      "dyjets_0__nominal": {
+        "files": 35,
+        "input_events": 5893910,
+        "nominal_selected": 0,
+        "skimmed_events": 83701
+      },
+      "dyjets_10__nominal": {
+        "files": 37,
+        "input_events": 12451701,
+        "nominal_selected": 0,
+        "skimmed_events": 572359
+      },
+      "dyjets_11__nominal": {
+        "files": 17,
+        "input_events": 5384252,
+        "nominal_selected": 28,
+        "skimmed_events": 388129
+      },
+      "dyjets_12__nominal": {
+        "files": 14,
+        "input_events": 5118706,
+        "nominal_selected": 500,
+        "skimmed_events": 486978
+      },
+      "dyjets_13__nominal": {
+        "files": 16,
+        "input_events": 4347168,
+        "nominal_selected": 2737,
+        "skimmed_events": 523388
+      },
+      "dyjets_14__nominal": {
+        "files": 14,
+        "input_events": 4725936,
+        "nominal_selected": 10512,
+        "skimmed_events": 769538
+      },
+      "dyjets_15__nominal": {
+        "files": 12,
+        "input_events": 1480047,
+        "nominal_selected": 5035,
+        "skimmed_events": 342741
+      },
+      "dyjets_16__nominal": {
+        "files": 13,
+        "input_events": 17004433,
+        "nominal_selected": 0,
+        "skimmed_events": 270313
+      },
+      "dyjets_17__nominal": {
+        "files": 30,
+        "input_events": 26202328,
+        "nominal_selected": 0,
+        "skimmed_events": 681099
+      },
+      "dyjets_18__nominal": {
+        "files": 21,
+        "input_events": 18455718,
+        "nominal_selected": 1,
+        "skimmed_events": 842667
+      },
+      "dyjets_19__nominal": {
+        "files": 28,
+        "input_events": 8682257,
+        "nominal_selected": 40,
+        "skimmed_events": 630185
+      },
+      "dyjets_1__nominal": {
+        "files": 43,
+        "input_events": 8316351,
+        "nominal_selected": 0,
+        "skimmed_events": 199660
+      },
+      "dyjets_20__nominal": {
+        "files": 11,
+        "input_events": 7035971,
+        "nominal_selected": 569,
+        "skimmed_events": 675767
+      },
+      "dyjets_21__nominal": {
+        "files": 24,
+        "input_events": 6554679,
+        "nominal_selected": 3727,
+        "skimmed_events": 799900
+      },
+      "dyjets_22__nominal": {
+        "files": 13,
+        "input_events": 5966661,
+        "nominal_selected": 12406,
+        "skimmed_events": 977710
+      },
+      "dyjets_23__nominal": {
+        "files": 19,
+        "input_events": 1978203,
+        "nominal_selected": 6373,
+        "skimmed_events": 448731
+      },
+      "dyjets_2__nominal": {
+        "files": 26,
+        "input_events": 5653782,
+        "nominal_selected": 0,
+        "skimmed_events": 242941
+      },
+      "dyjets_3__nominal": {
+        "files": 32,
+        "input_events": 2491416,
+        "nominal_selected": 12,
+        "skimmed_events": 170319
+      },
+      "dyjets_4__nominal": {
+        "files": 7,
+        "input_events": 2299853,
+        "nominal_selected": 276,
+        "skimmed_events": 209138
+      },
+      "dyjets_5__nominal": {
+        "files": 36,
+        "input_events": 2393976,
+        "nominal_selected": 2109,
+        "skimmed_events": 277831
+      },
+      "dyjets_6__nominal": {
+        "files": 19,
+        "input_events": 1970857,
+        "nominal_selected": 7144,
+        "skimmed_events": 311244
+      },
+      "dyjets_7__nominal": {
+        "files": 22,
+        "input_events": 696811,
+        "nominal_selected": 5827,
+        "skimmed_events": 157444
+      },
+      "dyjets_8__nominal": {
+        "files": 18,
+        "input_events": 12205958,
+        "nominal_selected": 0,
+        "skimmed_events": 201028
+      },
+      "dyjets_9__nominal": {
+        "files": 22,
+        "input_events": 18648544,
+        "nominal_selected": 0,
+        "skimmed_events": 494612
+      },
+      "qcd_0__nominal": {
+        "files": 11,
+        "input_events": 11197186,
+        "nominal_selected": 0,
+        "skimmed_events": 2
+      },
+      "qcd_10__nominal": {
+        "files": 39,
+        "input_events": 54381393,
+        "nominal_selected": 0,
+        "skimmed_events": 58
+      },
+      "qcd_11__nominal": {
+        "files": 36,
+        "input_events": 42714435,
+        "nominal_selected": 0,
+        "skimmed_events": 1752
+      },
+      "qcd_12__nominal": {
+        "files": 42,
+        "input_events": 43429979,
+        "nominal_selected": 0,
+        "skimmed_events": 14989
+      },
+      "qcd_13__nominal": {
+        "files": 39,
+        "input_events": 36194860,
+        "nominal_selected": 0,
+        "skimmed_events": 57585
+      },
+      "qcd_14__nominal": {
+        "files": 41,
+        "input_events": 32934816,
+        "nominal_selected": 6,
+        "skimmed_events": 121091
+      },
+      "qcd_15__nominal": {
+        "files": 41,
+        "input_events": 10186734,
+        "nominal_selected": 48,
+        "skimmed_events": 73981
+      },
+      "qcd_16__nominal": {
+        "files": 24,
+        "input_events": 7701876,
+        "nominal_selected": 133,
+        "skimmed_events": 96722
+      },
+      "qcd_17__nominal": {
+        "files": 34,
+        "input_events": 4112573,
+        "nominal_selected": 92,
+        "skimmed_events": 76835
+      },
+      "qcd_18__nominal": {
+        "files": 59,
+        "input_events": 38599389,
+        "nominal_selected": 0,
+        "skimmed_events": 6
+      },
+      "qcd_19__nominal": {
+        "files": 82,
+        "input_events": 84434559,
+        "nominal_selected": 0,
+        "skimmed_events": 67
+      },
+      "qcd_1__nominal": {
+        "files": 62,
+        "input_events": 23717410,
+        "nominal_selected": 0,
+        "skimmed_events": 17
+      },
+      "qcd_20__nominal": {
+        "files": 46,
+        "input_events": 57336623,
+        "nominal_selected": 0,
+        "skimmed_events": 2117
+      },
+      "qcd_21__nominal": {
+        "files": 154,
+        "input_events": 61609663,
+        "nominal_selected": 0,
+        "skimmed_events": 20140
+      },
+      "qcd_22__nominal": {
+        "files": 48,
+        "input_events": 49184771,
+        "nominal_selected": 0,
+        "skimmed_events": 73604
+      },
+      "qcd_23__nominal": {
+        "files": 68,
+        "input_events": 48506751,
+        "nominal_selected": 4,
+        "skimmed_events": 161132
+      },
+      "qcd_24__nominal": {
+        "files": 51,
+        "input_events": 14394786,
+        "nominal_selected": 61,
+        "skimmed_events": 89914
+      },
+      "qcd_25__nominal": {
+        "files": 15,
+        "input_events": 10411831,
+        "nominal_selected": 168,
+        "skimmed_events": 102162
+      },
+      "qcd_26__nominal": {
+        "files": 8,
+        "input_events": 5374711,
+        "nominal_selected": 121,
+        "skimmed_events": 69779
+      },
+      "qcd_2__nominal": {
+        "files": 17,
+        "input_events": 17569141,
+        "nominal_selected": 0,
+        "skimmed_events": 652
+      },
+      "qcd_3__nominal": {
+        "files": 16,
+        "input_events": 16747056,
+        "nominal_selected": 0,
+        "skimmed_events": 5240
+      },
+      "qcd_4__nominal": {
+        "files": 44,
+        "input_events": 14212819,
+        "nominal_selected": 0,
+        "skimmed_events": 20629
+      },
+      "qcd_5__nominal": {
+        "files": 73,
+        "input_events": 13750537,
+        "nominal_selected": 4,
+        "skimmed_events": 45450
+      },
+      "qcd_6__nominal": {
+        "files": 21,
+        "input_events": 4365993,
+        "nominal_selected": 24,
+        "skimmed_events": 27826
+      },
+      "qcd_7__nominal": {
+        "files": 38,
+        "input_events": 3003707,
+        "nominal_selected": 61,
+        "skimmed_events": 31996
+      },
+      "qcd_8__nominal": {
+        "files": 22,
+        "input_events": 1847781,
+        "nominal_selected": 57,
+        "skimmed_events": 27574
+      },
+      "qcd_9__nominal": {
+        "files": 19,
+        "input_events": 26243010,
+        "nominal_selected": 0,
+        "skimmed_events": 4
+      },
+      "signal_0__nominal": {
+        "files": 2,
+        "input_events": 230000,
+        "nominal_selected": 10529,
+        "skimmed_events": 42768
+      },
+      "signal_1__nominal": {
+        "files": 22,
+        "input_events": 500000,
+        "nominal_selected": 20291,
+        "skimmed_events": 94541
+      },
+      "signal_2__nominal": {
+        "files": 2,
+        "input_events": 500000,
+        "nominal_selected": 20334,
+        "skimmed_events": 93939
+      },
+      "single_top_0__nominal": {
+        "files": 19,
+        "input_events": 5471000,
+        "nominal_selected": 367,
+        "skimmed_events": 186006
+      },
+      "single_top_10__nominal": {
+        "files": 19,
+        "input_events": 19365999,
+        "nominal_selected": 1242,
+        "skimmed_events": 682859
+      },
+      "single_top_11__nominal": {
+        "files": 149,
+        "input_events": 178336000,
+        "nominal_selected": 1198,
+        "skimmed_events": 2515192
+      },
+      "single_top_12__nominal": {
+        "files": 130,
+        "input_events": 95627000,
+        "nominal_selected": 431,
+        "skimmed_events": 1346798
+      },
+      "single_top_13__nominal": {
+        "files": 15,
+        "input_events": 11270430,
+        "nominal_selected": 2994,
+        "skimmed_events": 1048284
+      },
+      "single_top_14__nominal": {
+        "files": 16,
+        "input_events": 10949620,
+        "nominal_selected": 2797,
+        "skimmed_events": 1015921
+      },
+      "single_top_1__nominal": {
+        "files": 86,
+        "input_events": 63073000,
+        "nominal_selected": 465,
+        "skimmed_events": 856845
+      },
+      "single_top_2__nominal": {
+        "files": 35,
+        "input_events": 30609000,
+        "nominal_selected": 157,
+        "skimmed_events": 417379
+      },
+      "single_top_3__nominal": {
+        "files": 11,
+        "input_events": 3368375,
+        "nominal_selected": 965,
+        "skimmed_events": 306370
+      },
+      "single_top_4__nominal": {
+        "files": 10,
+        "input_events": 3654510,
+        "nominal_selected": 1065,
+        "skimmed_events": 332090
+      },
+      "single_top_5__nominal": {
+        "files": 16,
+        "input_events": 13620000,
+        "nominal_selected": 910,
+        "skimmed_events": 476485
+      },
+      "single_top_6__nominal": {
+        "files": 197,
+        "input_events": 129903000,
+        "nominal_selected": 952,
+        "skimmed_events": 1829799
+      },
+      "single_top_7__nominal": {
+        "files": 60,
+        "input_events": 69793000,
+        "nominal_selected": 342,
+        "skimmed_events": 984976
+      },
+      "single_top_8__nominal": {
+        "files": 20,
+        "input_events": 8507203,
+        "nominal_selected": 2434,
+        "skimmed_events": 785583
+      },
+      "single_top_9__nominal": {
+        "files": 9,
+        "input_events": 8433998,
+        "nominal_selected": 2375,
+        "skimmed_events": 777200
+      },
+      "ttbar_had_0__nominal": {
+        "files": 146,
+        "input_events": 107067000,
+        "nominal_selected": 505,
+        "skimmed_events": 326038
+      },
+      "ttbar_had_1__nominal": {
+        "files": 199,
+        "input_events": 232999999,
+        "nominal_selected": 1019,
+        "skimmed_events": 769153
+      },
+      "ttbar_had_2__nominal": {
+        "files": 339,
+        "input_events": 334206000,
+        "nominal_selected": 1465,
+        "skimmed_events": 1080217
+      },
+      "ttbar_lep_0__nominal": {
+        "files": 49,
+        "input_events": 43546000,
+        "nominal_selected": 9161,
+        "skimmed_events": 7175141
+      },
+      "ttbar_lep_1__nominal": {
+        "files": 99,
+        "input_events": 106724000,
+        "nominal_selected": 22659,
+        "skimmed_events": 17596647
+      },
+      "ttbar_lep_2__nominal": {
+        "files": 155,
+        "input_events": 145020000,
+        "nominal_selected": 28151,
+        "skimmed_events": 24189080
+      },
+      "ttbar_semilep_0__nominal": {
+        "files": 138,
+        "input_events": 144722000,
+        "nominal_selected": 77335,
+        "skimmed_events": 10541966
+      },
+      "ttbar_semilep_1__nominal": {
+        "files": 297,
+        "input_events": 346052000,
+        "nominal_selected": 182357,
+        "skimmed_events": 25589244
+      },
+      "ttbar_semilep_2__nominal": {
+        "files": 391,
+        "input_events": 476408000,
+        "nominal_selected": 236437,
+        "skimmed_events": 35417259
+      },
+      "wjets_0__nominal": {
+        "files": 236,
+        "input_events": 39910118,
+        "nominal_selected": 0,
+        "skimmed_events": 666684
+      },
+      "wjets_10__nominal": {
+        "files": 427,
+        "input_events": 86662720,
+        "nominal_selected": 4,
+        "skimmed_events": 5252942
+      },
+      "wjets_11__nominal": {
+        "files": 252,
+        "input_events": 14110773,
+        "nominal_selected": 113,
+        "skimmed_events": 1230842
+      },
+      "wjets_12__nominal": {
+        "files": 223,
+        "input_events": 21386116,
+        "nominal_selected": 2015,
+        "skimmed_events": 2238668
+      },
+      "wjets_13__nominal": {
+        "files": 233,
+        "input_events": 18260678,
+        "nominal_selected": 10800,
+        "skimmed_events": 2222429
+      },
+      "wjets_14__nominal": {
+        "files": 338,
+        "input_events": 19195040,
+        "nominal_selected": 39560,
+        "skimmed_events": 2816912
+      },
+      "wjets_15__nominal": {
+        "files": 298,
+        "input_events": 18537836,
+        "nominal_selected": 57883,
+        "skimmed_events": 3453621
+      },
+      "wjets_16__nominal": {
+        "files": 766,
+        "input_events": 138257300,
+        "nominal_selected": 0,
+        "skimmed_events": 2450307
+      },
+      "wjets_17__nominal": {
+        "files": 580,
+        "input_events": 119965046,
+        "nominal_selected": 0,
+        "skimmed_events": 4056335
+      },
+      "wjets_18__nominal": {
+        "files": 881,
+        "input_events": 117237349,
+        "nominal_selected": 1,
+        "skimmed_events": 7158428
+      },
+      "wjets_19__nominal": {
+        "files": 248,
+        "input_events": 19413151,
+        "nominal_selected": 128,
+        "skimmed_events": 1711375
+      },
+      "wjets_1__nominal": {
+        "files": 242,
+        "input_events": 40273718,
+        "nominal_selected": 0,
+        "skimmed_events": 1325413
+      },
+      "wjets_20__nominal": {
+        "files": 322,
+        "input_events": 29084732,
+        "nominal_selected": 2309,
+        "skimmed_events": 3078529
+      },
+      "wjets_21__nominal": {
+        "files": 242,
+        "input_events": 27271761,
+        "nominal_selected": 14550,
+        "skimmed_events": 3343157
+      },
+      "wjets_22__nominal": {
+        "files": 231,
+        "input_events": 27137883,
+        "nominal_selected": 52896,
+        "skimmed_events": 3960307
+      },
+      "wjets_23__nominal": {
+        "files": 342,
+        "input_events": 27316432,
+        "nominal_selected": 80881,
+        "skimmed_events": 4903412
+      },
+      "wjets_2__nominal": {
+        "files": 255,
+        "input_events": 33462316,
+        "nominal_selected": 0,
+        "skimmed_events": 2005777
+      },
+      "wjets_3__nominal": {
+        "files": 100,
+        "input_events": 5049143,
+        "nominal_selected": 41,
+        "skimmed_events": 437235
+      },
+      "wjets_4__nominal": {
+        "files": 126,
+        "input_events": 6723882,
+        "nominal_selected": 854,
+        "skimmed_events": 697569
+      },
+      "wjets_5__nominal": {
+        "files": 180,
+        "input_events": 6518571,
+        "nominal_selected": 5604,
+        "skimmed_events": 784222
+      },
+      "wjets_6__nominal": {
+        "files": 127,
+        "input_events": 5993246,
+        "nominal_selected": 20899,
+        "skimmed_events": 864694
+      },
+      "wjets_7__nominal": {
+        "files": 161,
+        "input_events": 5001606,
+        "nominal_selected": 39765,
+        "skimmed_events": 899966
+      },
+      "wjets_8__nominal": {
+        "files": 406,
+        "input_events": 91895915,
+        "nominal_selected": 0,
+        "skimmed_events": 1638360
+      },
+      "wjets_9__nominal": {
+        "files": 773,
+        "input_events": 97127353,
+        "nominal_selected": 0,
+        "skimmed_events": 3286095
+      }
+    },
+    "scope": "complete pinned manifest",
+    "slices_by_process": {
+      "data": 1,
+      "diboson": 139,
+      "dyjets": 139,
+      "qcd": 139,
+      "signal": 139,
+      "single_top": 139,
+      "ttbar_had": 139,
+      "ttbar_lep": 139,
+      "ttbar_semilep": 139,
+      "wjets": 139
+    },
+    "submit_to_terminal_seconds": 7776.0,
+    "successful_job_attempts": 627,
+    "workload": "configured-systematics"
+  },
+  "source_processing_seconds_with_condor_worker_cpu": 81126,
+  "staged_merge": {
+    "allocated_cpu_slot_seconds": 2956.0,
+    "max_workers": 8,
+    "remote_cpu_seconds_from_event_log": {
+      "attempts_with_missing_cpu": 0,
+      "failed": 0,
+      "success": 1957
+    },
+    "resource_observations": {
+      "attempts_with_scheduler_rss_observations": 34,
+      "concurrent_rss_boundary": "Last scheduler RSS sample per active worker, unknown workers excluded",
+      "input_delivery_slot_seconds": 2.0,
+      "materialized_to_first_allocation_seconds_sum": 131.0,
+      "output_delivery_slot_seconds": 0.0,
+      "peak_scheduler_rss_kib": 99624,
+      "sampled_concurrent_rss_kib": 634512
+    },
+    "submit_to_terminal_seconds": 530.0,
+    "union_active_seconds": 530.0
+  },
+  "through_first_verified_finalization_seconds": 8444.974737,
+  "verification": {
+    "accounting_sha256": "e9d53437589959fc4b0ad18090682d861fa17cf8daa14b4b78b7158ea5d55fe7",
+    "clusters": {
+      "5907": 627,
+      "5915": 1,
+      "5950": 8
+    },
+    "merged_histograms_sha256": "1b361d988091a4db952096296c2ec69f86546f9717ddabb38928136b4dcc732b",
+    "progress": {
+      "accepted_events": 6830355418,
+      "accepted_files": 13521,
+      "complete_accepted_coverage": true,
+      "expected_events": 6830355418,
+      "expected_files": 13521,
+      "expected_shards": 627,
+      "failed_without_successful_attempt": [],
+      "plan_sha256": "dcde41e04c5f97479eab85f4084c3823a660cc336b76460c8e18b403e5ddec3a",
+      "scope": "complete pinned manifest",
+      "successful_returned_shards": 627
+    },
+    "resource_report_sha256": "b668eb236a37cf59d484cdc54bd896e299f4023c83d0bc652e08498e38d4ba8a",
+    "staged_reduction": {
+      "accounting_sha256": "a31c891a09440287190d17546dddab6027019b26944bca9afe727c731fad6104",
+      "clusters": {
+        "5951": 34
+      },
+      "schedule_sha256": "be3ecf757609e4ae8e33f29a0fb4e1c247fcc81c82bfaee426052d836427c0a2"
+    },
+    "status": "success"
+  }
+}

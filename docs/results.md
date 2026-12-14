@@ -1,5 +1,25 @@
 # Validation and performance evidence
 
+## Completed full public inventory
+
+The stage-two Core SDK at `2b07b1e942dead256ab1f746b3f4e66ab203cee1` processed the complete public NanoAOD TTree inventory from UMD. The deployed analysis revision was `6c3285156e563977bd391815f7bc5a45bd99d3a4`. The accepted ledger contains 13,521 whole-file ranges and 6,830,355,418 entries across 125 sample keys. The analysis retained 297,702,672 entries after the initial skim and selected 1,036,369 for its nominal channel. The reduction verified 1,252 weighted histogram slices across ten processes, with 20 physical bins, underflow, overflow and sumw2. [Full campaign receipt and resource summary](../evidence/full-public-campaign-summary.json) · [Allocated-worker timeline](../evidence/full-campaign-timeline.png)
+
+| Boundary | Measured resource use |
+|---|---:|
+| First submission to checksum-verified merged result | 2 h 20 m 45 s |
+| Source submissions through all terminal recovery jobs | 2 h 9 m 36 s |
+| Union of source worker allocation intervals | 2 h 8 m 13 s |
+| Source CPU-slot hours integrated from actual allocations | 50.96 h |
+| Accepted native executable CPU | 20.86 h |
+| Condor source CPU including startup and failed attempts | 22.54 h |
+| Separate staged reduction | 8 m 50 s elapsed, 0.54 worker CPU-hours |
+
+The source campaign reached 32 simultaneously allocated one-core workers. Nine worker attempts ended unsuccessfully. A first targeted retry recovered one file while the primary allocation was still active, and the final two-slot retry recovered the remaining eight files through the CMS global redirector. The accepted ledger contains each source once. Condor charged 998 rounded CPU-seconds to unsuccessful attempts, including useful work in shards that also returned accepted files. The 34 execute-node reducer jobs completed at a peak of eight workers and their staged outputs passed checksum checks. The earlier verified serial-versus-staged test measured maximum differences of 3.55 × 10⁻¹⁵ in sumw and 2.22 × 10⁻¹⁶ in sumw2. [Reduction parity](../evidence/staged-reduction-parity.json) · [Coverage and checksum rejection controls](../evidence/merge-rejection-witness.json)
+
+The full Core run delivered 887,866 input events per active source second, 90,973 per accepted executable CPU-second, 84,194 per accumulated Condor source CPU-second including failed attempts, and 37,233 per allocated logical CPU-slot second. Accepted executable CPU cost was 0.00305 hours per million entries. ROOT counted 656.54 GB read from accepted inputs, about 96.1 bytes per entry and 85.3 MB per active second. Worker histogram artifacts occupied 958.1 MB before batch reduction, and the merged histogram JSON occupied 2.24 MB. Peak native process RSS was 714,040 KiB. The scheduler's concurrent RSS samples peaked near 8.1 GiB across active jobs. Source startup and output accounting include 103 and 283 CPU-slot seconds for the recorded input delivery and output delivery intervals. The executable's summed booking, loop, and histogram-write wall times are recorded in the raw resource summary. Failed-attempt WAN bytes and physical-core occupancy were unavailable. [Recorded resource boundaries](../evidence/full-public-campaign-summary.json)
+
+The external Coffea-Casa narrow-branch campaign reports 12,600 events per actual CPU-second and 9,500 per allocated CPU-second with its historical 66-state selection. Its nominal row reports 85,800 and 28,900. The UMD figures describe the public 78-direction-per-era workload over remote XRootD, with at most 32 one-core batch workers, while the published facility used 800 single-core workers and co-located XCache. The matched UMD controls below establish the framework comparison under shared source ranges. [Published benchmark definitions](https://arxiv.org/html/2609.34698v1#S3)
+
 ## Source agreement
 
 The May and September public pins resolve to exactly the same sample keys and file identities. A throttled CMS DAS query over 159 underlying DBS datasets found all 13,521 LFNs, all marked valid. The exact public-source totals are 6,830,355,418 events and 10,721,822,913,805 bytes. The 11-file execute-node pilot verified actual ROOT access across data and signal plus the major background groups.
