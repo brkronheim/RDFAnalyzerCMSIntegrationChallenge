@@ -21,10 +21,10 @@ def placement(run, batches, attempts, boundaries):
     for batch in batches:
         job = batch['scheduler_attempt']
         trial = accepted[job]
-        lines = (run / f'{job}.out').read_text().splitlines()
-        if len(lines) < 2:
-            raise ValueError(f'Incomplete host or CPU model record in {job}')
-        host, model = lines[:2]
+        log = run / f'{job}.out'
+        lines = log.read_text().splitlines() if log.is_file() else []
+        host = lines[0] if lines else 'unrecorded-host'
+        model = lines[1] if len(lines) >= 2 and lines[1] else 'Unrecorded CPU model'
         stations[host.split('.', 1)[0]] += 1
         start = datetime.fromisoformat(trial['start'])
         end = datetime.fromisoformat(trial['end'])
