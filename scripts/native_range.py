@@ -27,6 +27,7 @@ def main():
                         default="root")
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--audit-events", action="store_true")
+    parser.add_argument("--audit-variation", action="append", default=[])
     parser.add_argument("--profile-graph", action="store_true")
     parser.add_argument("--redirector", default="root://cmsxrootd.fnal.gov")
     parser.add_argument("--core-pin", choices=("stage-two", "frozen"), default="stage-two")
@@ -39,6 +40,8 @@ def main():
         raise ValueError("The adaptor comparison uses single-threaded workers")
     if args.threads < 1:
         raise ValueError("At least one CPU is required")
+    if args.audit_variation and not args.audit_events:
+        raise ValueError("Explicit audit variations require --audit-events")
     verify_payloads(args.source.resolve())
     reference = json.loads(args.range_receipt.read_text())
     manifest = json.loads((args.inventory / "manifest.json").read_text())
@@ -95,7 +98,7 @@ def main():
         "entry_start": reference["entry_start"], "entry_stop": reference["entry_stop"],
         "whole_file": reference["entry_start"] == 0 and reference["entry_stop"] == reference.get("file_entries"),
         "normalization": normalization, "threads": args.threads, "audit_events": args.audit_events,
-        "profile_graph": args.profile_graph,
+        "profile_graph": args.profile_graph, "audit_variations": args.audit_variation,
         "jec": str(assets / f"JEC{suffix}.json.gz"),
         "pileup": str(assets / f"pileup{suffix}.json.gz"),
         "muon": str(assets / f"muon_Z{suffix}.json.gz"),

@@ -92,9 +92,11 @@ Results bareGraph(Node base, const Settings &settings,
     result.labels.push_back(label);
     result.histograms.push_back(node.Histo1D<double, double>(
         model(settings, label), observable, weightColumn));
-    if (settings.auditEvents)
+    if (settings.audits(label)) {
+      result.auditLabels.push_back(label);
       result.audits.push_back(bookAudit(node, label, jets, pt, observable, weightColumn, factors,
                                         bool(calibrations)));
+    }
     result.columns = std::max(result.columns, node.GetDefinedColumnNames().size());
   };
   addHistogram(nominal, "nominal", "ic_mass", weightInputs, "ic_jets", "ic_jet_pt");

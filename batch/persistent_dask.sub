@@ -1,6 +1,6 @@
 universe = vanilla
 executable = batch/persistent_dask.sh
-arguments = $(project) $(private) $(role) $(sample) 2
+arguments = $(project) $(private) $(role) $(sample) 2 $(matrix:workloads)
 requirements = (OpSysMajorVer == 9) && (Machine == "$(machine)")
 request_cpus = 1
 request_memory = 3500

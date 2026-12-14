@@ -1,6 +1,6 @@
 universe = vanilla
 executable = batch/extra_validation.sh
-arguments = $(project) $(runtime) $(root_home) $(extra_libraries) $(route) $(input) $(sdk_python)
+arguments = $(project) $(runtime) $(root_home) $(extra_libraries) $(route) $(probe_input) $(sdk_python)
 requirements = (OpSysMajorVer == 9)
 request_cpus = 1
 request_memory = 3072

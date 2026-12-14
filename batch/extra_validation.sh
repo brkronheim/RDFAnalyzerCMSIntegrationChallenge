@@ -19,6 +19,14 @@ case "$route" in
   read)
     exec "$worker" "$project/scripts/io_range.py" "$input" results --root-binary "$project/build-stage2/ic-read"
     ;;
+  audit)
+    exec "$worker" "$project/scripts/audit_range.py" "$input" "$project/.cache/published/cms" \
+        "$project/runs/chep-source-contract" "$project/build-stage2" results
+    ;;
+  mass-precision)
+    mkdir results
+    exec "$worker" "$project/scripts/mass_precision_witness.py" "$input" results/mass-precision.json
+    ;;
   numba)
     mkdir results
     for jobs in 1 2; do

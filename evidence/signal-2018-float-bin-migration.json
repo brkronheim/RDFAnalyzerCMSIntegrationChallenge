@@ -1,0 +1,456 @@
+{
+  "event_level": {
+    "ic-bare": {
+      "acceptance_migration": {
+        "jesRelativeBal_down": {
+          "gain": 5,
+          "loss": 0
+        }
+      },
+      "difference_examples": [
+        [
+          [
+            "jesRelativeBal_down",
+            3167,
+            1,
+            46,
+            45164
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            30730,
+            1,
+            7,
+            6714
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            67136,
+            1,
+            417,
+            416138
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            110586,
+            1,
+            85,
+            84578
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            152718,
+            1,
+            154,
+            153709
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            186307,
+            1,
+            167,
+            166308
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            357924,
+            1,
+            335,
+            334922
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            3167,
+            1,
+            46,
+            45164
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            30730,
+            1,
+            7,
+            6714
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            67136,
+            1,
+            417,
+            416138
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            110586,
+            1,
+            85,
+            84578
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            152718,
+            1,
+            154,
+            153709
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            186307,
+            1,
+            167,
+            166308
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            357924,
+            1,
+            335,
+            334922
+          ],
+          "mass"
+        ]
+      ],
+      "differences": 14,
+      "entry_start": 0,
+      "entry_stop": 497000,
+      "extra_candidate_rows": 0,
+      "extra_examples": [],
+      "largest_absolute_differences": {
+        "jet_pt": 0.0,
+        "mass": 0.003819746320232298,
+        "weight": 0.0,
+        "weights": 0.0
+      },
+      "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v2/250000/213F67CC-2A3A-B24F-8EB7-19F118A3F45C.root",
+      "matched": false,
+      "missed_reference_rows": 0,
+      "missing_examples": [],
+      "numeric_tolerances_rtol_atol": {
+        "jet_pt": [
+          2e-10,
+          1e-08
+        ],
+        "mass": [
+          2e-06,
+          0.0001
+        ],
+        "weight": [
+          2e-07,
+          1e-09
+        ],
+        "weights": [
+          2e-07,
+          1e-09
+        ]
+      },
+      "sample": "signal_2__nominal",
+      "selected_nominal": 20206,
+      "selected_rows_including_variations": 40417
+    },
+    "ic-core": {
+      "acceptance_migration": {
+        "jesRelativeBal_down": {
+          "gain": 5,
+          "loss": 0
+        }
+      },
+      "difference_examples": [
+        [
+          [
+            "jesRelativeBal_down",
+            3167,
+            1,
+            46,
+            45164
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            30730,
+            1,
+            7,
+            6714
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            67136,
+            1,
+            417,
+            416138
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            110586,
+            1,
+            85,
+            84578
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            152718,
+            1,
+            154,
+            153709
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            186307,
+            1,
+            167,
+            166308
+          ],
+          "mass"
+        ],
+        [
+          [
+            "jesRelativeBal_down",
+            357924,
+            1,
+            335,
+            334922
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            3167,
+            1,
+            46,
+            45164
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            30730,
+            1,
+            7,
+            6714
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            67136,
+            1,
+            417,
+            416138
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            110586,
+            1,
+            85,
+            84578
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            152718,
+            1,
+            154,
+            153709
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            186307,
+            1,
+            167,
+            166308
+          ],
+          "mass"
+        ],
+        [
+          [
+            "nominal",
+            357924,
+            1,
+            335,
+            334922
+          ],
+          "mass"
+        ]
+      ],
+      "differences": 14,
+      "entry_start": 0,
+      "entry_stop": 497000,
+      "extra_candidate_rows": 0,
+      "extra_examples": [],
+      "largest_absolute_differences": {
+        "jet_pt": 0.0,
+        "mass": 0.003819746320232298,
+        "weight": 0.0,
+        "weights": 0.0
+      },
+      "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v2/250000/213F67CC-2A3A-B24F-8EB7-19F118A3F45C.root",
+      "matched": false,
+      "missed_reference_rows": 0,
+      "missing_examples": [],
+      "numeric_tolerances_rtol_atol": {
+        "jet_pt": [
+          2e-10,
+          1e-08
+        ],
+        "mass": [
+          2e-06,
+          0.0001
+        ],
+        "weight": [
+          2e-07,
+          1e-09
+        ],
+        "weights": [
+          2e-07,
+          1e-09
+        ]
+      },
+      "sample": "signal_2__nominal",
+      "selected_nominal": 20206,
+      "selected_rows_including_variations": 40417
+    }
+  },
+  "mass_bin_crossing": {
+    "ic-bare": {
+      "crossings": [
+        {
+          "bin_edge": 2580.0,
+          "coffea_bin_with_flow": 17,
+          "coffea_mass": 2579.999704326936,
+          "identity": [
+            "jesRelativeBal_down",
+            171551,
+            1,
+            182,
+            181549
+          ],
+          "native_bin_with_flow": 18,
+          "native_mass": 2580.0000346375004,
+          "weight": 0.0010723817630832182
+        }
+      ],
+      "edge_bin_residual_atol": 1e-11,
+      "matched_after_accounting_for_documented_edge_crossings": true,
+      "maximum_absolute_unexplained_bin_difference": 1.1167282376600696e-16,
+      "selected_events": 20211,
+      "source": {
+        "entry_start": 0,
+        "entry_stop": 497000,
+        "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v2/250000/213F67CC-2A3A-B24F-8EB7-19F118A3F45C.root",
+        "normalization": {
+          "entries": 500000,
+          "scope": "complete pinned sample"
+        },
+        "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+        "processed_events": 497000,
+        "sample": "signal_2__nominal",
+        "skimmed_events": 93361,
+        "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289"
+      },
+      "variation": "jesRelativeBal_down"
+    },
+    "ic-core": {
+      "crossings": [
+        {
+          "bin_edge": 2580.0,
+          "coffea_bin_with_flow": 17,
+          "coffea_mass": 2579.999704326936,
+          "identity": [
+            "jesRelativeBal_down",
+            171551,
+            1,
+            182,
+            181549
+          ],
+          "native_bin_with_flow": 18,
+          "native_mass": 2580.0000346375004,
+          "weight": 0.0010723817630832182
+        }
+      ],
+      "edge_bin_residual_atol": 1e-11,
+      "matched_after_accounting_for_documented_edge_crossings": true,
+      "maximum_absolute_unexplained_bin_difference": 1.1167282376600696e-16,
+      "selected_events": 20211,
+      "source": {
+        "entry_start": 0,
+        "entry_stop": 497000,
+        "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v2/250000/213F67CC-2A3A-B24F-8EB7-19F118A3F45C.root",
+        "normalization": {
+          "entries": 500000,
+          "scope": "complete pinned sample"
+        },
+        "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+        "processed_events": 497000,
+        "sample": "signal_2__nominal",
+        "skimmed_events": 93361,
+        "upstream_revision": "1c2ac57d5395034e1a708ad16ef19327c3750289"
+      },
+      "variation": "jesRelativeBal_down"
+    }
+  },
+  "matches_original_cohort_worker_bins": true,
+  "source_job": 5936
+}

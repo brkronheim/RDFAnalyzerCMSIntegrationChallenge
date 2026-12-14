@@ -209,7 +209,7 @@ def run_range(args, config, output_manager, datasets, manifest):
         processor = None
         if args.audit_events:
             from coffea_audit import AuditingProcessor
-            processor = AuditingProcessor(config, output_manager, {args.sample: metadata})
+            processor = AuditingProcessor(config, output_manager, {args.sample: metadata}, args.audit_variation)
         output, report = run_processor_workflow(
             config=config, output_manager=output_manager,
             metadata_lookup={args.sample: metadata}, workitems=[item],
@@ -226,9 +226,13 @@ def run_range(args, config, output_manager, datasets, manifest):
                     args, config, output_manager, {args.sample: metadata}, item, client,
                 )
             else:
+                workitems = [WorkItem(dataset=item.dataset, filename=item.filename, treename=item.treename,
+                                      entrystart=first, entrystop=min(first + args.chunk_size, item.entrystop),
+                                      fileuuid=item.fileuuid)
+                             for first in range(item.entrystart, item.entrystop, args.chunk_size)]
                 output, report = run_processor_workflow(
                     config=config, output_manager=output_manager,
-                    metadata_lookup={args.sample: metadata}, workitems=[item],
+                    metadata_lookup={args.sample: metadata}, workitems=workitems,
                     executor=DaskExecutor(client=client, treereduction=8, retries=0, status=False),
                     skipbadfiles=False,
                 )
@@ -276,7 +280,9 @@ def run_range(args, config, output_manager, datasets, manifest):
         "runner_wall_seconds": wall_seconds,
         "coffea_metrics": {
             name: metrics[name]
-            for name in ("bytesread", "entries", "processtime", "chunks") if name in metrics
+            for name in ("bytesread", "entries", "processtime", "chunks", "partition_tasks_observed",
+                         "partition_workers_observed", "partition_compute_wall_seconds_sum")
+            if name in metrics
         },
         "process_peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "histogram_json_sha256": digest(histograms),
@@ -301,6 +307,7 @@ def main():
     parser.add_argument("--mixed-states", type=int, choices=(8, 16, 32), default=8)
     parser.add_argument("--lfn")
     parser.add_argument("--audit-events", action="store_true")
+    parser.add_argument("--audit-variation", action="append", default=[])
     parser.add_argument("--omit-unused-ghosts", action="store_true",
                         help="Controlled histogram-only derivative without inactive MVA ghost outputs")
     parser.add_argument("--start", type=int, default=0)
@@ -315,6 +322,8 @@ def main():
         raise ValueError("Workers and chunk size must be positive")
     if args.audit_events and (not args.sample or args.executor != "iterative"):
         raise ValueError("Selected-event audit requires an iterative reference range")
+    if args.audit_variation and not args.audit_events:
+        raise ValueError("Explicit audit variations require --audit-events")
     if args.scheduler_address and args.executor == "iterative":
         raise ValueError("A Dask scheduler requires a Dask executor")
     args.source = args.source.resolve(strict=True)

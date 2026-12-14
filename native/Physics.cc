@@ -99,6 +99,20 @@ Settings::Settings(const Tree &tree)
                       varied.get<std::string>("linked_btag", ""), varied.get<int>("sign", 0)});
   for (const auto &[unused, state] : tree.get_child("foreign"))
     foreign.push_back(state.get_value<std::string>());
+  if (const auto requested = tree.get_child_optional("audit_variations")) {
+    for (const auto &[unused, state] : *requested) {
+      const auto label = state.get_value<std::string>();
+      if (label != "nominal" && std::none_of(active.begin(), active.end(), [&](const auto &variation) {
+            return variation.label == label;
+          })) throw std::invalid_argument("Unknown selected-event audit variation " + label);
+      auditVariations.push_back(label);
+    }
+  }
+}
+
+bool Settings::audits(const std::string &label) const {
+  return auditEvents && (auditVariations.empty() ||
+      std::find(auditVariations.begin(), auditVariations.end(), label) != auditVariations.end());
 }
 
 Calibrations::Calibrations(const Settings &settings)

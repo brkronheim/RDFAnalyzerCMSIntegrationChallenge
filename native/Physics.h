@@ -72,9 +72,10 @@ struct Settings {
   double lowEdge, highEdge;
   Selection selection;
   std::vector<Variation> active;
-  std::vector<std::string> foreign;
+  std::vector<std::string> foreign, auditVariations;
 
   explicit Settings(const Tree &tree);
+  bool audits(const std::string &label) const;
 };
 
 class Calibrations {

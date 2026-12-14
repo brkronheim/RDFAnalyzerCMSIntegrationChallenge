@@ -22,7 +22,7 @@ class AuditingAnalysis(CMSAnalysis):
             object_copies, events, process, variation, xsec_weight, analysis,
             is_data=is_data, corrections=corrections, sys_values=sys_values, year=year,
         )
-        if variation != "nominal" and variation not in self.audit_labels:
+        if variation not in self.audit_labels:
             return
         channel = next(ch for ch in self.channels if ch.name == "CMS_WORKSHOP")
         mask = SelectionExecutor(channel.selection).execute(object_copies)
@@ -64,13 +64,16 @@ class AuditingAnalysis(CMSAnalysis):
 
 
 class AuditingProcessor(SkimAndAnalyseProcessor):
-    def __init__(self, config, output_manager, metadata_lookup):
+    def __init__(self, config, output_manager, metadata_lookup, labels=()):
         super().__init__(config, output_manager, metadata_lookup)
         self.analysis = AuditingAnalysis(config, output_manager)
-        self.analysis.audit_labels = set()
+        available = {"nominal"}
         for sample in metadata_lookup.values():
             corrections = self.analysis.get_corrections_for_year(sample["year"])
-            self.analysis.audit_labels |= self.analysis._collect_produced_variation_names(corrections)
+            available |= self.analysis._collect_produced_variation_names(corrections)
+        if set(labels) - available:
+            raise ValueError(f"Unknown selected-event audit variations {sorted(set(labels) - available)}")
+        self.analysis.audit_labels = set(labels) if labels else available
 
     def process(self, events):
         start = events.metadata["entrystart"]

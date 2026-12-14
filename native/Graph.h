@@ -38,6 +38,7 @@ void saveAudits(const std::vector<std::string> &labels, std::vector<AuditAction>
 struct Results {
   std::vector<std::string> labels;
   std::vector<Histogram> histograms;
+  std::vector<std::string> auditLabels;
   std::vector<AuditAction> audits;
   std::size_t columns = 0;
 };

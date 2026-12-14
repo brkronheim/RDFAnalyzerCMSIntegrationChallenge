@@ -105,7 +105,7 @@ int main(int argc, char **argv) try {
   const auto rootBytes = TFile::GetFileBytesRead() - bytesAtStart;
   const auto rootCalls = TFile::GetFileReadCalls() - readsAtStart;
   save(results, settings, (output / "histograms.root").string());
-  if (settings.auditEvents) ic::saveAudits(results.labels, results.audits, output / "events.jsonl");
+  if (settings.auditEvents) ic::saveAudits(results.auditLabels, results.audits, output / "events.jsonl");
   const auto exported = Clock::now();
   rusage usage{};
   getrusage(RUSAGE_SELF, &usage);

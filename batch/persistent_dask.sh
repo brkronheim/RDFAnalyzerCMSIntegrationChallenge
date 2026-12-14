@@ -6,6 +6,7 @@ private=$2
 role=$3
 sample=$4
 worker_count=$5
+matrix=$6
 test -r "${X509_USER_PROXY:?Missing delegated CMS proxy}"
 test -r "$private/ca.pem"
 environment="$project/.cache/coffea-2026.11/bin"
@@ -48,10 +49,18 @@ for attempt in {1..40}; do
 done
 address=$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["address"])' "$scheduler_file")
 [[ "$address" == tls://* ]]
-for workload in nominal configured-systematics; do
+case "$matrix" in
+  workloads) trials=(nominal:dask-awkward configured-systematics:dask-awkward) ;;
+  executors) trials=(configured-systematics:dask-awkward configured-systematics:dask) ;;
+  virtual) trials=(configured-systematics:dask) ;;
+  *) exit 2 ;;
+esac
+for trial in "${trials[@]}"; do
+    workload=${trial%:*}
+    executor=${trial#*:}
     python "$project/scripts/coffea_reference.py" --pin public-current --source "$source" \
-        --output "$scratch/results/$workload" --sample "$sample" --start 0 --stop 1000000 \
-        --executor dask-awkward --chunk-size 250000 --workers "$worker_count" \
+        --output "$scratch/results/$workload-$executor" --sample "$sample" --start 0 --stop 1000000 \
+        --executor "$executor" --chunk-size 250000 --workers "$worker_count" \
         --scheduler-address "$address" --workload "$workload"
 done
 python - "$address" <<'PY'

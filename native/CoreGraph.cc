@@ -79,6 +79,7 @@ Results coreGraph(Analyzer &analyzer, const Settings &settings,
   result.histograms = std::move(orderedHistograms);
   if (settings.auditEvents) {
     for (const auto &label : result.labels) {
+      if (!settings.audits(label)) continue;
       const auto resolve = [&](const std::string &name) {
         return label == "nominal" ? name : systematics.getVariationColumnName(name, label);
       };
@@ -86,6 +87,7 @@ Results coreGraph(Analyzer &analyzer, const Settings &settings,
           .Filter([](bool pass) { return pass; }, {resolve("ic_acceptance")});
       auto factors = weightInputs;
       for (auto &factor : factors) factor = resolve(factor);
+      result.auditLabels.push_back(label);
       result.audits.push_back(bookAudit(
           auditNode, label, resolve("ic_jets"), resolve("ic_jet_pt"), resolve("ic_mass"),
           resolve(weightColumn), factors, bool(calibrations)));
