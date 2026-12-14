@@ -14,7 +14,7 @@ source="$project/.cache/upstream/cms"
 worker_lifetime=14m
 if [[ "$matrix" == stage2* ]]; then
     source="$project/.cache/published/cms"
-    worker_lifetime=24m
+    worker_lifetime=29m
 fi
 export PATH="$environment:/usr/bin:/bin" PYTHONPATH="$project/scripts:$source:$source/src"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
@@ -59,6 +59,7 @@ case "$matrix" in
   stage2*)
     lanes=(virtual-stock awkward-stock awkward-ordered)
     source_args=()
+    checkpoint="${7:-$scratch/results/lanes}"
     if [[ "$matrix" == stage2-awkward ]]; then
         lanes=(awkward-stock awkward-ordered)
     fi
@@ -66,7 +67,11 @@ case "$matrix" in
         lanes=(awkward-stock awkward-ordered)
         source_args=(--redirector root://cms-xrd-global.cern.ch --xrootd-source)
     fi
-    python "$project/scripts/stage2_dask.py" "$sample" "$source" "$scratch/results/lanes" "$address" \
+    if [[ "$matrix" == stage2-optimized ]]; then
+        lanes=(awkward-packed)
+        source_args=(--redirector root://cms-xrd-global.cern.ch --xrootd-source --chunk-size 500000)
+    fi
+    python "$project/scripts/stage2_dask.py" "$sample" "$source" "$checkpoint" "$address" \
         --workers "$worker_count" "${source_args[@]}" --lanes "${lanes[@]}"
     trials=()
     ;;

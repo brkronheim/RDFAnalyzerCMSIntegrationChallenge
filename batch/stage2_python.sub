@@ -1,6 +1,6 @@
 universe = vanilla
 executable = batch/stage2_python.sh
-arguments = $(project) $(sdk) $(runtime) $(root_home) $(extra_libraries) $(configs)
+arguments = $(project) $(sdk) $(runtime) $(root_home) $(extra_libraries) $(configs) $(route:qualify)
 requirements = (OpSysMajorVer == 9) && regexp("hepcms-franklin", Machine)
 request_cpus = 1
 request_memory = 4096

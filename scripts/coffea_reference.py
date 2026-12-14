@@ -165,6 +165,26 @@ def audit_histograms(histograms):
     return result
 
 
+def canonical_histogram_order(snapshot):
+    import numpy as np
+
+    result = {}
+    for region, histograms in snapshot.items():
+        result[region] = {}
+        for name, histogram in histograms.items():
+            processes = sorted(histogram["process"])
+            labels = sorted(histogram["variation"], key=lambda label: (label != "nominal", label))
+            first = [histogram["process"].index(item) for item in processes]
+            second = [histogram["variation"].index(item) for item in labels]
+            canonical = dict(histogram, process=processes, variation=labels)
+            for moment in ("sumw", "sumw2"):
+                values = np.asarray(histogram[moment])
+                if first:
+                    canonical[moment] = values[:, first, :][:, :, second].tolist()
+            result[region][name] = canonical
+    return result
+
+
 def workshop_source_branches(is_data):
     contract = json.loads((PROJECT / "config/read-branches.json").read_text())
     return set(contract["all"]) | set(contract["data" if is_data else "corrected_mc"]) | {
@@ -364,7 +384,7 @@ def run_range(args, config, output_manager, datasets, manifest):
     })
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pin", required=True, choices=("chep-era", "public-current"))
     parser.add_argument("--source", type=Path, required=True, help="Pinned upstream cms/ directory")
@@ -400,7 +420,7 @@ def main():
     parser.add_argument("--local-input", type=Path, help="Verified scratch input receipt")
     parser.add_argument("--rntuple-pair", type=Path, help="Verified original and converted input witness")
     parser.add_argument("--redirector", default=REDIRECTOR)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.normalization_scope and args.normalization_events is None:
         raise ValueError("Explicit normalization scope requires a denominator")
     if args.workers < 1 or args.chunk_size < 1:
@@ -433,7 +453,9 @@ def main():
         verify_payloads(args.source)
 
     os.chdir(args.source)
-    sys.path[:0] = [str(args.source), str(args.source / "src")]
+    for path in (str(args.source / "src"), str(args.source)):
+        if path not in sys.path:
+            sys.path.insert(0, path)
     from intccms.utils.output import OutputDirectoryManager
 
     config = configuration(args)

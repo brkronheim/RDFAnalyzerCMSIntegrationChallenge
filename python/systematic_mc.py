@@ -59,16 +59,23 @@ def binary64_mass(muon, jets, fat, mu_pt, mu_eta, mu_phi, mu_mass, jet_pt, jet_e
     return np.copysign(np.sqrt(np.abs(m2)), m2)
 
 
-def build(analysis, settings, calibration):
+def build(analysis, settings, calibration, compiled):
     # The driver retains the loaded payload owner until its lazy graph is destroyed.
     owner = f"reinterpret_cast<const ic::PythonCalibrations *>({ROOT.addressof(calibration)}ULL)"
 
-    def define(name, kernel, fields, output):
-        analysis.define_numba(name, kernel, fields, return_type=output, nominal=True,
-                              cache_version=KERNEL_FINGERPRINT, require_native=True)
-
     def correction(name, method, args, columns):
         analysis.define_nominal(name, f'{owner}->{method}({args})', columns)
+
+    kernels = {trigger_and_met: 'triggerAndMet', muon_index: 'muonIndex', fatjet_index: 'fatJetIndex',
+               fixed_selection: 'fixedSelection', select_jets: 'jetIndices', accept_jets: 'jetSelection',
+               binary64_mass: 'reconstructedMass'}
+
+    def define(name, kernel, fields, output):
+        if compiled:
+            correction(name, kernels[kernel], ', '.join(fields), fields)
+        else:
+            analysis.define_numba(name, kernel, fields, return_type=output, nominal=True,
+                                  cache_version=KERNEL_FINGERPRINT, require_native=True)
 
     start, stop = settings['entry_start'], settings['entry_stop']
     analysis.filter('range', f'rdfentry_ >= {start}ULL && rdfentry_ < {stop}ULL')
@@ -78,9 +85,12 @@ def build(analysis, settings, calibration):
     define('ic_skim', trigger_and_met, ['HLT_Mu50', 'PuppiMET_pt'], 'bool')
     analysis.filter_column('skim', 'ic_skim')
     analysis.count('skimmed')
-    for name, branch in [('mu_tight', 'Muon_tightId'), ('mu_iso', 'Muon_miniIsoId')]:
-        analysis.define_nominal(name, f'ROOT::RVecI({branch}.begin(), {branch}.end())', [branch])
-    define('ic_muon', muon_index, ['Muon_pt', 'Muon_eta', 'mu_tight', 'mu_iso'], 'int')
+    id_columns = ['Muon_tightId', 'Muon_miniIsoId']
+    if not compiled:
+        for name, branch in zip(('mu_tight', 'mu_iso'), id_columns, strict=True):
+            analysis.define_nominal(name, f'ROOT::RVecI({branch}.begin(), {branch}.end())', [branch])
+        id_columns = ['mu_tight', 'mu_iso']
+    define('ic_muon', muon_index, ['Muon_pt', 'Muon_eta', *id_columns], 'int')
     define('ic_fat', fatjet_index, ['FatJet_pt', 'FatJet_particleNet_TvsQCD'], 'int')
     define('ic_fixed', fixed_selection, ['ic_muon', 'ic_fat', 'Muon_pt', 'PuppiMET_pt'], 'bool')
     analysis.filter_column('fixed', 'ic_fixed')
@@ -169,6 +179,7 @@ def main():
     parser.add_argument('calibrations', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('configs', type=Path, nargs='+')
+    parser.add_argument('--compiled-kernels', action='store_true')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     if ROOT.gSystem.Load(str(args.calibrations.resolve(strict=True))) < 0:
@@ -187,7 +198,7 @@ def main():
                                     skim=False, threads=1, systematics=True, strict_systematics=True,
                                     options={'batch': 'true', 'rootInputBackend': 'root',
                                              'treeCacheEnabled': 'false', 'metaFile': str(folder / 'metadata.root')})
-            result = session.run(config, build, settings, calibration)
+            result = session.run(config, build, settings, calibration, args.compiled_kernels)
             if result.counts['entries'] != settings['entry_stop'] - settings['entry_start'] or result.event_loops != 1:
                 raise ValueError('Python MC graph did not process the sealed range in one traversal')
             histograms = dict(result.histograms)
@@ -195,6 +206,8 @@ def main():
                 histograms[label] = histograms['nominal']
             receipt = {'timing': result.timing, 'compilation': result.compilation, 'counts': result.counts,
                        'sums': result.sums, 'session': session.cache_info, 'event_loops': result.event_loops,
+                       'authoring_mode': 'compiled-kernels' if args.compiled_kernels else 'python-numba',
+                       'source_range': {k: settings[k] for k in ('sample', 'lfn', 'entry_start', 'entry_stop')},
                        'histogram_order': ['nominal', *(s['label'] for s in settings['active']), *settings['foreign']],
                        'histograms': histograms,
                        'peak_rss_kib': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}

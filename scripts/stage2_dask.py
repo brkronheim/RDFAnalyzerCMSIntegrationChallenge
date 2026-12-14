@@ -10,7 +10,7 @@ import sys
 import time
 from uuid import uuid4
 
-from coffea_reference import (PINS, REDIRECTOR, audit_histograms, build_manifest, configuration,
+from coffea_reference import (PINS, REDIRECTOR, audit_histograms, build_manifest, canonical_histogram_order, configuration,
                               digest, verify_payloads, write_json)
 
 
@@ -149,7 +149,10 @@ def main():
                 raise ValueError('Persistent worker membership changed')
             timing_tasks = [row for row in tasks.data if str(row['key']).startswith('process_partition-')]
             histogram = directory / 'histograms.json'
-            write_json(histogram, audit_histograms(result['histograms']))
+            raw = audit_histograms(result['histograms'])
+            write_json(histogram, raw)
+            canonical = directory / 'histograms-canonical.json'
+            write_json(canonical, canonical_histogram_order(raw))
             inner_metrics = metrics.get('metrics', metrics)
             receipt = {'lane': lane, 'input_events': expected, 'source_files': len(sources),
                        'plan_sha256': digest(args.manifest), 'partitions': len(work),
@@ -167,7 +170,8 @@ def main():
                        'partition_creation_wall_seconds': ready - booking_start,
                        'compute_postprocess_wall_seconds': time.perf_counter() - ready,
                        'lane_elapsed_seconds': time.perf_counter() - start,
-                       'histogram_sha256': digest(histogram)}
+                       'histogram_sha256': digest(histogram),
+                       'canonical_histogram_sha256': digest(canonical)}
             write_json(directory / 'receipt.json', receipt)
             trial_index.append(receipt)
             write_json(args.output / 'matrix.json', trial_index)

@@ -3,11 +3,13 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
+from time import perf_counter, process_time
 
-from coffea_reference import PROJECT, digest, write_json
+from coffea_reference import PROJECT, digest, main as run_reference, write_json
 
 
 def main():
@@ -20,9 +22,13 @@ def main():
     parser.add_argument("--derivative", default="stock")
     parser.add_argument("--redirector", default="root://cmsxrootd.fnal.gov")
     parser.add_argument("--iterative-chunk-size", type=int)
+    parser.add_argument("--persistent-python", action="store_true",
+                        help="Run explicit source ranges in one Python process")
     parser.add_argument("--skip-accepted", type=Path, help="JSON list of accepted source identities")
     parser.add_argument("--only", action="append", help="Retry only these sealed source identities")
     args = parser.parse_args()
+    args.output = args.output.resolve()
+    args.source = args.source.resolve(strict=True)
     if digest(args.plan) != args.sha256:
         raise ValueError("Coffea cohort plan checksum changed")
     plan = json.loads(args.plan.read_text())
@@ -46,10 +52,27 @@ def main():
                    "--redirector", args.redirector]
         if args.iterative_chunk_size is not None:
             command.extend(("--iterative-chunk-size", str(args.iterative_chunk_size)))
-        result = subprocess.run(command)
-        results.append({"identity": row["identity"], "status": result.returncode})
+        wall, cpu = perf_counter(), process_time()
+        if args.persistent_python:
+            working_directory = Path.cwd()
+            try:
+                run_reference([str(value) for value in command[2:]])
+                status = 0
+            except Exception:
+                import traceback
+
+                traceback.print_exc()
+                status = 1
+            finally:
+                os.chdir(working_directory)
+        else:
+            status = subprocess.run(command).returncode
+        results.append({"identity": row["identity"], "status": status,
+                        "driver_wall_seconds": perf_counter() - wall,
+                        "controller_process_cpu_seconds": process_time() - cpu})
     write_json(args.output / "shard.json", {
         "shard_index": args.index, "plan_sha256": args.sha256, "files": results,
+        "execution_model": ("persistent Python" if args.persistent_python else "independent Python processes"),
     })
     raise SystemExit(any(item["status"] for item in results))
 
