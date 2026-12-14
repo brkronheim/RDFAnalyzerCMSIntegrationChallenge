@@ -82,7 +82,8 @@ def finish(args):
         queue.write_text(''.join(f"{row['index']} {row['job_sha256']}\n" for row in rows))
         cluster = dispatch(args, 'production_stage3.sub', spec, dict(
             plan=args.plan, queue_file=queue, options=f'--redirector {route}{convert}',
-            cap=args.cap, wall_limit=args.wall_limit, host_requirement=host_requirement))
+            cap=args.cap, wall_limit=args.wall_limit, memory=args.memory_mib,
+            host_requirement=host_requirement))
         wait(args, cluster, len(rows))
     accepted = discover(plan, args.run)
     missing = [row['index'] for row in plan['shards'] if row['index'] not in accepted]
@@ -113,9 +114,12 @@ def main():
     p.add_argument('schedd')
     p.add_argument('--cap', type=int, default=8)
     p.add_argument('--wall-limit', type=int, default=3600)
+    p.add_argument('--memory-mib', type=int, default=3584)
     p.add_argument('--converted', type=Path)
     p.add_argument('--exclude-machine')
     args = p.parse_args()
+    if args.memory_mib <= 0:
+        p.error('Worker memory request must be positive')
     if args.exclude_machine and not re.fullmatch(r'[A-Za-z0-9.-]+', args.exclude_machine):
         p.error('Invalid excluded execute-node name')
     with (args.run/'controller.lock').open('w') as lock:

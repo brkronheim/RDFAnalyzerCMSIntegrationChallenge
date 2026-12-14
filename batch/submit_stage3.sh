@@ -13,6 +13,8 @@ schedd=${IC_STAGE3_SCHEDD:-hepcms-rubin.privnet}
 source=${IC_STAGE3_SOURCE:-$project/.cache/published/cms}
 inventory=${IC_STAGE3_INVENTORY:-$project/runs/chep-source-contract}
 excluded_machine=${IC_STAGE3_EXCLUDE_MACHINE:-}
+memory_mib=${IC_STAGE3_MEMORY_MIB:-3584}
+[[ "$memory_mib" =~ ^[1-9][0-9]*$ ]]
 host_requirement=True
 if [[ -n "$excluded_machine" ]]; then
     [[ "$excluded_machine" =~ ^[A-Za-z0-9.-]+$ ]]
@@ -24,9 +26,9 @@ cd "$project"
 condor_submit -name "$schedd" -terse batch/production_stage3.sub \
     "project=$project" "runtime=$runtime" "root_home=$root_home" "extra_libraries=$extra" \
     "inventory=$inventory" "source=$source" "plan=$base" "run_dir=$run" "queue_file=$queue" \
-    "options=$options" "cap=$cap" "host_requirement=$host_requirement" "job_priority=${IC_STAGE3_PRIORITY:-0}" | tee -a "$run/submissions.txt"
+    "options=$options" "cap=$cap" "memory=$memory_mib" "host_requirement=$host_requirement"     "job_priority=${IC_STAGE3_PRIORITY:-0}" | tee -a "$run/submissions.txt"
 if [[ "${IC_STAGE3_FINISH:-}" = 1 ]]; then
-    recovery=()
+    recovery=(--memory-mib "$memory_mib")
     if [[ -n "$excluded_machine" ]]; then
         recovery+=(--exclude-machine "$excluded_machine")
     fi
