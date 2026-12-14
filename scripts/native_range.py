@@ -30,7 +30,7 @@ def main():
     parser.add_argument("--audit-variation", action="append", default=[])
     parser.add_argument("--profile-graph", action="store_true")
     parser.add_argument("--redirector", default="root://cmsxrootd.fnal.gov")
-    parser.add_argument("--core-pin", choices=("stage-two", "frozen"), default="stage-two")
+    parser.add_argument("--core-pin", choices=("stage-two", "frozen", "v1.2-candidate"), default="stage-two")
     args = parser.parse_args()
 
     args.output = args.output.resolve()

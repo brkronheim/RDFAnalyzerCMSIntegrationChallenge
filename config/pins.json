@@ -13,6 +13,7 @@
   "core": {
     "frozen": "423daba36b6ac02c39800c140e787e36ffc2845a",
     "stage-two": "2b07b1e942dead256ab1f746b3f4e66ab203cee1",
+    "v1.2-candidate": "08117ac48ab63f5b2ae21485c8a06dc1f330a3f1",
     "development-observation": "f130af6c3c1ae50f94429c01611d00222ab4a6c5"
   },
   "published": {

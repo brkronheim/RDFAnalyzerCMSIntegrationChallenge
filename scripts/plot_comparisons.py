@@ -57,12 +57,34 @@ def scaling(directory):
     plt.close(fig)
 
 
+def campaign_timeline(directory, campaign):
+    summary = json.loads((campaign / "finalization.json").read_text())
+    if summary["status"] != "success":
+        raise ValueError("The campaign must have a verified finalization receipt")
+    data = json.loads((campaign / "accounting.json").read_text())
+    timeline = data["timeline"]
+    minute = [item["seconds_after_first_allocation"] / 60 for item in timeline]
+    slots = [item["allocated_cpus"] for item in timeline]
+    fig, axis = plt.subplots(figsize=(8, 3.8), layout="constrained")
+    axis.fill_between(minute, slots, step="post", color="#176b75", alpha=0.85)
+    axis.set_ylim(0, max(slots) * 1.13)
+    axis.set_xlabel("Minutes from first source-worker allocation")
+    axis.set_ylabel("Allocated logical CPUs")
+    axis.set_title("CMS IC full public NanoAOD campaign at UMD")
+    axis.spines[["top", "right"]].set_visible(False)
+    fig.savefig(directory / "full-campaign-timeline.png", dpi=160)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
+    parser.add_argument("--campaign", type=Path)
     args = parser.parse_args()
     framework(args.evidence)
     scaling(args.evidence)
+    if args.campaign:
+        campaign_timeline(args.evidence, args.campaign)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@
 | Core stage two | `2b07b1e942dead256ab1f746b3f4e66ab203cee1` | Clean installed native SDK used for initial comparisons |
 | Core v1.1.1 | `423daba36b6ac02c39800c140e787e36ffc2845a` | Frozen SDK control pin |
 | Parallel development head | `f130af6c3c1ae50f94429c01611d00222ab4a6c5` | Recorded separately from the worker pin |
+| Qualified Core v1.2.0 candidate | `08117ac48ab63f5b2ae21485c8a06dc1f330a3f1` | Repeated native histogram-bank control against the independently installed SDK |
 
 The May and September public pins carry identical CMS dataset listings, physics configuration, and core analysis processor. The later CMS work changes ServiceX preskimming, metrics, and histogram-service experiments. The proceedings identify Coffea 2026.4/5.0 and link the repository without a SHA or the full environment lock. The notebooks declare 2026.4.0 for the published-derived route. The modern route uses Coffea 2026.11.0. The files under `env/` pin the resolved comparison environments used here. [CHEP-era public CMS code](https://github.com/iris-hep/integration-challenge/tree/1c2ac57d5395034e1a708ad16ef19327c3750289/cms) · [September CMS code](https://github.com/iris-hep/integration-challenge/tree/f6cd7e1cf6801cad1a743b332c9deed073b70a00/cms) · [CHEP slides](https://indico.cern.ch/event/1471803/contributions/6968224/attachments/3282405/5866190/27052026_Aly_IntC_CHEP26.pdf)
 

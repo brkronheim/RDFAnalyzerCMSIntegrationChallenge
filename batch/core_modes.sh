@@ -22,7 +22,7 @@ run() {
     "$project/.cache/coffea-2026.4/bin/python" "$project/scripts/native_range.py" \
         --executable "$binary" --source "$project/.cache/published/cms" \
         --inventory "$inventory" --range-receipt "$reference" --output "results/$label" \
-        --booking interleaved --transport "$transport" --core-pin "$core_pin"
+        --booking "${5:-interleaved}" --transport "$transport" --core-pin "$core_pin"
 }
 stage2="$runtime/bin/ic-core"
 if [[ "$comparison" == frozen ]]; then
@@ -31,6 +31,13 @@ if [[ "$comparison" == frozen ]]; then
     run frozen-1 "$frozen" frozen root
     run frozen-2 "$frozen" frozen root
     run stage2-2 "$stage2" stage-two root
+elif [[ "$comparison" == v1.2 ]]; then
+    candidate="$project/build-v12-candidate/ic-core"
+    stage2="$project/build-stage2/ic-core"
+    run stage2-1 "$stage2" stage-two root bank
+    run candidate-1 "$candidate" v1.2-candidate root bank
+    run candidate-2 "$candidate" v1.2-candidate root bank
+    run stage2-2 "$stage2" stage-two root bank
 elif [[ "$comparison" == profile ]]; then
     for workload in nominal weight-only kinematic-only mixed-8 mixed-16 mixed-32 configured-systematics; do
         mode=(--workload "$workload")

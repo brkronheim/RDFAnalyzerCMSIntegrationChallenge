@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "diagnostic": "Missing 1 accepted source files",
+      "rejected": true,
+      "test": "missing source receipt"
+    },
+    {
+      "diagnostic": "Receipt is failed, unexpected, or duplicated",
+      "rejected": true,
+      "test": "duplicate accepted source"
+    },
+    {
+      "diagnostic": "Duplicate, overlapping, or partial",
+      "rejected": true,
+      "test": "unexpected partial source interval"
+    },
+    {
+      "diagnostic": "Corrupted histogram payload",
+      "rejected": true,
+      "test": "corrupted histogram worker bytes"
+    }
+  ],
+  "parent_plan_sha256": "8f5d8c1b4997c93a7a247d2e65603fd594081455a009d1bab598ffc7d52fa34c",
+  "scope": "Negative reduction controls using the official 28-file cohort"
+}
