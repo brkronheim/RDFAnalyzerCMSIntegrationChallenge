@@ -54,6 +54,35 @@
       "ttree_cpu_seconds": 139.085375
     }
   },
+  "packed_coffea_matched_input_formats": {
+    "boundary": "Per-source process CPU and Uproot requested bytes, excluding shared worker setup",
+    "entries": 638793727,
+    "errors": [],
+    "exactly_equal_source_histograms": 1297,
+    "files": 1297,
+    "matched": true,
+    "matched_source_cpu_seconds": {
+      "rntuple": 10840.633974404,
+      "ttree": 12061.189083531
+    },
+    "max_absolute": [
+      0.0,
+      0.0
+    ],
+    "requested_bytes": {
+      "rntuple": 46984724931,
+      "ttree": 55022212157
+    },
+    "same_host_subset": {
+      "entries": 89482353,
+      "files": 174,
+      "matched_source_cpu_seconds": {
+        "rntuple": 1390.9183164629999,
+        "ttree": 1512.331195841
+      }
+    },
+    "sources_with_different_work_item_limits": 0
+  },
   "packed_coffea_rntuple": {
     "accepted_analysis_cpu_seconds": 10840.633974404,
     "accepted_jobs_sha256": "fd1bd6581f8f49d48bb39881d455d8aa1bb8a08e20320e1f96e62c1e86d0b760",
