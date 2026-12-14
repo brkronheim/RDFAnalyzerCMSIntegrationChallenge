@@ -118,7 +118,7 @@ def seal(registry_paths, receipt_dirs):
                 verification_failures=failures, not_yet_verified=len(catalog) - len(accepted), pairs=accepted)
 
 
-def compare_columns(pair, manifest, redirector, block, ttree_redirector=None):
+def compare_columns(pair, manifest, redirector, block, ttree_redirector=None, scalar_rntuple=False):
     import awkward as ak
     import numpy as np
     import uproot
@@ -143,9 +143,10 @@ def compare_columns(pair, manifest, redirector, block, ttree_redirector=None):
     started, cpu = perf_counter(), process_time()
     urls = [(ttree_redirector or redirector).rstrip('/') + '/' + pair['ttree'],
             redirector.rstrip('/') + '/' + pair['rntuple']]
-    from uproot.source.xrootd import XRootDSource
+    from uproot.source.xrootd import MultithreadedXRootDSource, XRootDSource
+    converted_handler = MultithreadedXRootDSource if scalar_rntuple else XRootDSource
     with uproot.open(urls[0], timeout=35, handler=XRootDSource) as left, uproot.open(
-            urls[1], timeout=35, handler=XRootDSource) as right:
+            urls[1], timeout=35, handler=converted_handler, num_workers=1) as right:
         before = perf_counter()
         ttree, rntuple = left['Events'], right['Events']
         count = pair['expected_entries']
@@ -170,6 +171,7 @@ def compare_columns(pair, manifest, redirector, block, ttree_redirector=None):
                     rntuple_file_compression=str(right.file.compression),
                     ttree_uuid=str(left.file.uuid), rntuple_uuid=str(right.file.uuid),
                     ttree_redirector=ttree_redirector or redirector, rntuple_redirector=redirector,
+                    rntuple_source_handler=converted_handler.__name__,
                     open_wall_seconds=before-started, wall_seconds=perf_counter()-started,
                     cpu_seconds=process_time()-cpu)
 
@@ -193,6 +195,7 @@ def main():
     for name in ('pair', 'manifest', 'output'):
         check.add_argument(name, type=Path)
     check.add_argument('--redirector', default='root://cms-xrd-global.cern.ch')
+    check.add_argument('--scalar-rntuple', action='store_true', help='Read contiguous ranges on the converted source')
     check.add_argument('--ttree-redirector', help='Optional original NanoAOD endpoint')
     check.add_argument('--block', type=int, default=100_000)
     args = p.parse_args()
@@ -208,7 +211,7 @@ def main():
     pair = json.loads(args.pair.read_text())
     try:
         result = compare_columns(pair, json.loads(args.manifest.read_text()), args.redirector, args.block,
-                                 args.ttree_redirector)
+                                 args.ttree_redirector, args.scalar_rntuple)
     except (ValueError, OSError, KeyError) as error:
         result = dict(pair, matched=False, error=str(error))
     write_json(args.output, result)

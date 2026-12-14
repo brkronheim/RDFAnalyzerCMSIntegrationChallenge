@@ -1,7 +1,7 @@
 universe = vanilla
 executable = batch/rntuple_verify.sh
-arguments = $(project) $(path) $(ttree_endpoint) $(rntuple_endpoint)
-requirements = OpSysMajorVer == 9
+arguments = $(project) $(path) $(ttree_endpoint) $(rntuple_endpoint) $(options:)
+requirements = (OpSysMajorVer == 9) && $(host_requirement:True)
 request_cpus = 1
 request_memory = 2800
 request_disk = 512MB

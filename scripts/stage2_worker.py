@@ -17,6 +17,12 @@ def run_matrix(project, case_path, output):
         record = json.loads(local.read_text())
         del record['path']
         write_json(output / 'local-delivery.json', record)
+    copies = {}
+    for product, record in case.get('local_copies', {}).items():
+        copies[product] = stage_local(record, output.parent, record['redirector'], product)
+        delivery = json.loads(copies[product].read_text())
+        del delivery['path']
+        write_json(output / f'delivery-{product}.json', delivery)
     trials = []
     for trial in case['trials']:
         label = trial['label']
@@ -38,7 +44,9 @@ def run_matrix(project, case_path, output):
                         'source': project / '.cache/published/cms'}
             script = 'native_range.py'
         options = defaults | case.get(f'{backend}_options', {}) | trial.get('options', {})
-        if trial.get('local', bool(local)):
+        if 'local_product' in trial:
+            options['local_input'] = copies[trial['local_product']]
+        elif trial.get('local', bool(local)):
             if not local:
                 raise ValueError('Local comparison requires a pinned DBS row')
             options['local_input'] = local

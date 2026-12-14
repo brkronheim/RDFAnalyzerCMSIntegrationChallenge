@@ -12,15 +12,24 @@ extra=${IC_STAGE3_EXTRA_LIBRARIES:?Set the compatible external library search pa
 schedd=${IC_STAGE3_SCHEDD:-hepcms-rubin.privnet}
 source=${IC_STAGE3_SOURCE:-$project/.cache/published/cms}
 inventory=${IC_STAGE3_INVENTORY:-$project/runs/chep-source-contract}
+excluded_machine=${IC_STAGE3_EXCLUDE_MACHINE:-}
+host_requirement=True
+if [[ -n "$excluded_machine" ]]; then
+    [[ "$excluded_machine" =~ ^[A-Za-z0-9.-]+$ ]]
+    host_requirement="TARGET.Machine =!= \"$excluded_machine\""
+fi
 run="$base/jobs-run"
 mkdir -p "$run"
 cd "$project"
 condor_submit -name "$schedd" -terse batch/production_stage3.sub \
     "project=$project" "runtime=$runtime" "root_home=$root_home" "extra_libraries=$extra" \
     "inventory=$inventory" "source=$source" "plan=$base" "run_dir=$run" "queue_file=$queue" \
-    "options=$options" "cap=$cap" | tee -a "$run/submissions.txt"
+    "options=$options" "cap=$cap" "host_requirement=$host_requirement" | tee -a "$run/submissions.txt"
 if [[ "${IC_STAGE3_FINISH:-}" = 1 ]]; then
     recovery=()
+    if [[ -n "$excluded_machine" ]]; then
+        recovery+=(--exclude-machine "$excluded_machine")
+    fi
     if [[ -n "${IC_STAGE3_CONVERTED_LEDGER:-}" ]]; then
         recovery+=(--converted "$IC_STAGE3_CONVERTED_LEDGER")
     fi

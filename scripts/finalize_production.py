@@ -6,6 +6,7 @@ from datetime import datetime
 import json
 import math
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import perf_counter, process_time, time
 
 import numpy as np
@@ -187,6 +188,8 @@ def verified_payloads(path, shard, marker, policy, process, labels):
 def reduce(plan, run, inventory, output):
     start = perf_counter()
     cpu = process_time()
+    if output.exists():
+        raise FileExistsError(output)
     attempts = discover(plan, run)
     missing = sorted(set(range(len(plan['shards']))) - attempts.keys())
     if missing:
@@ -248,63 +251,66 @@ def reduce(plan, run, inventory, output):
             'edges': axis.tolist(), 'sumw': values[0].astype(np.float64).tolist(),
             'sumw2': values[1].astype(np.float64).tolist(),
         }
-    output.mkdir(parents=True, exist_ok=False)
-    write_json(output/'histograms.json', histogram)
-    write_json(output/'accepted-sources.json', accepted_sources)
-    write_json(output/'axis-order.json', axes)
-    write_json(output/'accepted-jobs.json', metrics)
-    logs = sorted(path for path in run.glob('*.events') if path.stem.isdecimal())
-    htcondor = account(logs) if logs else None
-    if htcondor:
-        write_json(output/'condor.json', htcondor)
-    summary = dict(command='verified IC atomic production reduction', policy=plan['policy'],
-        analysis_revision=revision[0], runtime_manifest_sha256=revision[1],
-        files=len(existing), entries=entries, accepted_workers=len(attempts),
-        graphs=len(attempts) if plan['policy']['backend'] != 'coffea' else None,
-        samples=len(plan['samples']), scope=plan['scope'],
-        histogram_slices=len(summed), processes=len(histogram), selected_by_process=selected,
-        skimmed=sum(w['skimmed'] for w in metrics), gen_sumw=math.fsum(w['gen_sumw'] for w in metrics),
-        work_items=sum(w['work_items'] for w in metrics),
-        peak_worker_rss_kib=max(w['peak_rss_kib'] for w in metrics),
-        peak_retained_worker_rss_kib=max(w['retained_rss_kib'] or 0 for w in metrics) or None,
-        accepted_packed_process_cpu_seconds=math.fsum(w['complete_process_cpu_seconds'] or 0 for w in metrics)
-            if plan['policy']['backend'] == 'coffea' else None,
-        booking_cpu_seconds=math.fsum(w.get('booking_cpu_seconds') or 0 for w in metrics)
-            if plan['policy']['backend'] != 'coffea' else None,
-        event_loop_cpu_seconds=math.fsum(w.get('loop_cpu_seconds') or 0 for w in metrics)
-            if plan['policy']['backend'] != 'coffea' else None,
-        axis_order_sha256=digest(output/'axis-order.json'),
-        accepted_analysis_cpu_seconds=math.fsum(w['accepted_analysis_cpu_seconds'] for w in metrics),
-        requested_bytes=sum(w['requested_bytes'] or 0 for w in metrics) if any(
-                            w['requested_bytes'] is not None for w in metrics) else None,
-        tfile_counter_bytes=sum(w['tfile_counter_bytes'] or 0 for w in metrics) if any(
-                                w['tfile_counter_bytes'] is not None for w in metrics) else None,
-        histogram_sha256=digest(output/'histograms.json'), accepted_sources_sha256=digest(output/'accepted-sources.json'),
-        accepted_jobs_sha256=digest(output/'accepted-jobs.json'), reduction_cpu_seconds=process_time()-cpu,
-        reduction_wall_seconds=perf_counter()-start)
-    if htcondor:
-        summary['submit_to_finalization_wall_seconds'] = max(
-            0., time() - min(
-                datetime.fromisoformat(row['start']).timestamp()
-                for row in htcondor['attempts'])) + (
-                    htcondor['submit_to_terminal_seconds']-htcondor['first_allocation_to_last_end_seconds'])
-        summary['allocated_cpu_slot_seconds'] = htcondor['allocated_cpu_slot_seconds']
-        summary['active_seconds'] = htcondor['union_active_seconds']
-        cpu_usage = htcondor['remote_cpu_seconds_from_event_log']
-        summary['total_actual_condor_cpu_seconds'] = cpu_usage['success'] + cpu_usage['failed']
-        summary['failed_condor_cpu_seconds'] = cpu_usage['failed']
-        summary['attempts_with_missing_cpu'] = cpu_usage['attempts_with_missing_cpu']
-        summary['peak_allocated_workers'] = max(row['workers'] for row in htcondor['timeline'])
-        summary['attempts'] = len(htcondor['attempts'])
-        summary['failed_attempts'] = sum(not row['successful'] for row in htcondor['attempts'])
-        summary['events_per_allocated_cpu_second'] = entries / summary['allocated_cpu_slot_seconds']
-        summary['events_per_actual_condor_cpu_second'] = entries / summary['total_actual_condor_cpu_seconds']
-        summary['allocated_cpu_utilization'] = (summary['total_actual_condor_cpu_seconds']
-                                                / summary['allocated_cpu_slot_seconds'])
-        summary['active_campaign_events_per_second'] = entries / summary['active_seconds']
-    summary['events_per_accepted_analysis_cpu_second'] = entries / summary['accepted_analysis_cpu_seconds']
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=f'.{output.name}-', dir=output.parent) as temporary:
+        staging = Path(temporary)
+        write_json(staging/'histograms.json', histogram)
+        write_json(staging/'accepted-sources.json', accepted_sources)
+        write_json(staging/'axis-order.json', axes)
+        write_json(staging/'accepted-jobs.json', metrics)
+        logs = sorted(path for path in run.glob('*.events') if path.stem.isdecimal())
+        htcondor = account(logs) if logs else None
+        if htcondor:
+            write_json(staging/'condor.json', htcondor)
+        summary = dict(command='verified IC atomic production reduction', policy=plan['policy'],
+            analysis_revision=revision[0], runtime_manifest_sha256=revision[1],
+            files=len(existing), entries=entries, accepted_workers=len(attempts),
+            graphs=len(attempts) if plan['policy']['backend'] != 'coffea' else None,
+            samples=len(plan['samples']), scope=plan['scope'],
+            histogram_slices=len(summed), processes=len(histogram), selected_by_process=selected,
+            skimmed=sum(w['skimmed'] for w in metrics), gen_sumw=math.fsum(w['gen_sumw'] for w in metrics),
+            work_items=sum(w['work_items'] for w in metrics),
+            peak_worker_rss_kib=max(w['peak_rss_kib'] for w in metrics),
+            peak_retained_worker_rss_kib=max(w['retained_rss_kib'] or 0 for w in metrics) or None,
+            accepted_packed_process_cpu_seconds=math.fsum(w['complete_process_cpu_seconds'] or 0 for w in metrics)
+                if plan['policy']['backend'] == 'coffea' else None,
+            booking_cpu_seconds=math.fsum(w.get('booking_cpu_seconds') or 0 for w in metrics)
+                if plan['policy']['backend'] != 'coffea' else None,
+            event_loop_cpu_seconds=math.fsum(w.get('loop_cpu_seconds') or 0 for w in metrics)
+                if plan['policy']['backend'] != 'coffea' else None,
+            axis_order_sha256=digest(staging/'axis-order.json'),
+            accepted_analysis_cpu_seconds=math.fsum(w['accepted_analysis_cpu_seconds'] for w in metrics),
+            requested_bytes=sum(w['requested_bytes'] or 0 for w in metrics) if any(
+                                w['requested_bytes'] is not None for w in metrics) else None,
+            tfile_counter_bytes=sum(w['tfile_counter_bytes'] or 0 for w in metrics) if any(
+                                    w['tfile_counter_bytes'] is not None for w in metrics) else None,
+            histogram_sha256=digest(staging/'histograms.json'), accepted_sources_sha256=digest(staging/'accepted-sources.json'),
+            accepted_jobs_sha256=digest(staging/'accepted-jobs.json'), reduction_cpu_seconds=process_time()-cpu,
+            reduction_wall_seconds=perf_counter()-start)
+        if htcondor:
+            summary['submit_to_finalization_wall_seconds'] = max(
+                0., time() - min(
+                    datetime.fromisoformat(row['start']).timestamp()
+                    for row in htcondor['attempts'])) + (
+                        htcondor['submit_to_terminal_seconds']-htcondor['first_allocation_to_last_end_seconds'])
+            summary['allocated_cpu_slot_seconds'] = htcondor['allocated_cpu_slot_seconds']
+            summary['active_seconds'] = htcondor['union_active_seconds']
+            cpu_usage = htcondor['remote_cpu_seconds_from_event_log']
+            summary['total_actual_condor_cpu_seconds'] = cpu_usage['success'] + cpu_usage['failed']
+            summary['failed_condor_cpu_seconds'] = cpu_usage['failed']
+            summary['attempts_with_missing_cpu'] = cpu_usage['attempts_with_missing_cpu']
+            summary['peak_allocated_workers'] = max(row['workers'] for row in htcondor['timeline'])
+            summary['attempts'] = len(htcondor['attempts'])
+            summary['failed_attempts'] = sum(not row['successful'] for row in htcondor['attempts'])
+            summary['events_per_allocated_cpu_second'] = entries / summary['allocated_cpu_slot_seconds']
+            summary['events_per_actual_condor_cpu_second'] = entries / summary['total_actual_condor_cpu_seconds']
+            summary['allocated_cpu_utilization'] = (summary['total_actual_condor_cpu_seconds']
+                                                    / summary['allocated_cpu_slot_seconds'])
+            summary['active_campaign_events_per_second'] = entries / summary['active_seconds']
+        summary['events_per_accepted_analysis_cpu_second'] = entries / summary['accepted_analysis_cpu_seconds']
 
-    write_json(output/'summary.json', summary)
+        write_json(staging/'summary.json', summary)
+        staging.rename(output)
 
 
 def main():

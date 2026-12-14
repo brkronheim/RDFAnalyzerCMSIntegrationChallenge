@@ -38,6 +38,39 @@ def compare(expected, returned):
     return differences
 
 
+def project_output(slices, expected, scope):
+    candidate = {key: expected[key] for key in ('edges', 'process', 'variation')}
+    shape = np.asarray(expected['sumw']).shape
+    moments = {name: np.zeros(shape) for name in ('sumw', 'sumw2')}
+    for process, states in slices.items():
+        for label, weighted in states.items():
+            if weighted['edges'] != expected['edges']:
+                raise ValueError(f'{scope} and distributed bins differ')
+            if process not in expected['process'] or label not in expected['variation']:
+                if any(np.any(weighted[moment]) for moment in moments):
+                    raise ValueError(f'Distributed output omits populated slice {process}/{label}')
+                continue
+            for moment in moments:
+                moments[moment][:, expected['process'].index(process),
+                                expected['variation'].index(label)] = weighted[moment]
+    return compare(expected, candidate | moments)
+
+
+def production_comparison(path, plan_file, reference, expected):
+    from compare_production import read_result
+
+    summary, payload = read_result(path)
+    plan = json.loads(plan_file.read_text())
+    ranges = [row for shard in plan['shards'] for row in shard['ranges']]
+    if (reference['plan_sha256'] != digest(plan_file)
+            or reference['input_events'] != summary['entries']
+            or {row['identity'] for row in ranges} != {row['identity'] for row in payload['accepted-sources']}):
+        raise ValueError('Persistent worker and Dask logical coverage differ')
+    return dict(parity=project_output(payload['histograms'], expected, 'Persistent worker'),
+                entries=summary['entries'], analysis_cpu_seconds=summary['accepted_analysis_cpu_seconds'],
+                condor_cpu_seconds=summary['total_actual_condor_cpu_seconds'])
+
+
 def native_comparison(path, plan_file, manifest_file, reference, expected):
     plan = json.loads(plan_file.read_text())
     ranges = [row for shard in plan['shards'] for row in shard['ranges']]
@@ -48,23 +81,9 @@ def native_comparison(path, plan_file, manifest_file, reference, expected):
         raise ValueError('Native run and distributed worker cohort differ')
     paths = sorted(path.glob('*/receipt.json'))
     accepted, _ = read_receipts(paths, plan, {})
-    native = reduce_histograms(accepted, manifest)
-    candidate = {key: expected[key] for key in ('edges', 'process', 'variation')}
-    shape = np.asarray(expected['sumw']).shape
-    moments = {name: np.zeros(shape) for name in ('sumw', 'sumw2')}
-    for process, slices in native.items():
-        for label, weighted in slices.items():
-            if weighted['edges'] != expected['edges']:
-                raise ValueError('Native and distributed bins differ')
-            if process not in expected['process'] or label not in expected['variation']:
-                if any(np.any(weighted[moment]) for moment in moments):
-                    raise ValueError(f'Distributed output omits populated slice {process}/{label}')
-                continue
-            for moment in moments:
-                moments[moment][:, expected['process'].index(process),
-                                expected['variation'].index(label)] = weighted[moment]
+    parity = project_output(reduce_histograms(accepted, manifest), expected, 'Native')
     rows = [receipt for _, receipt, _ in accepted.values()]
-    return {'parity': compare(expected, candidate | moments),
+    return {'parity': parity,
             'files': len(rows), 'input_entries': reference['input_events'],
             'native_worker_cpu_seconds': sum(row['worker_cpu_seconds'] for row in rows),
             'native_TFile_bytes_read': sum(row['root_file_bytes_read'] for row in rows)}
@@ -77,6 +96,7 @@ def main():
     parser.add_argument('candidates', type=Path, nargs='*')
     parser.add_argument('--history', type=Path, action='append', default=[])
     parser.add_argument('--native', type=Path, nargs=3, metavar=('OUTPUTS', 'PLAN', 'MANIFEST'))
+    parser.add_argument('--production', type=Path, nargs=2, metavar=('VERIFIED_OUTPUT', 'SOURCE_PLAN'))
     args = parser.parse_args()
     ref, expected = read(args.reference)
     results = []
@@ -86,9 +106,11 @@ def main():
             raise ValueError(f'Different logical workload for {path.name}')
         results.append({'receipt': receipt, 'parity': compare(expected, histogram)})
     native = native_comparison(*args.native, ref, expected) if args.native else None
+    production = production_comparison(*args.production, ref, expected) if args.production else None
     write_json(args.output, {'reference': ref, 'candidates': results, 'native_source_control': native,
+                             'production_source_control': production,
                              'campaign_accounts': {path.stem: account(path) for path in args.history}})
-    comparisons = [*results, native] if native else results
+    comparisons = [*results, *(item for item in (native, production) if item is not None)]
     raise SystemExit(any(not all(row['parity'][f'{name}_matches'] for name in ('sumw', 'sumw2'))
                          for row in comparisons))
 

@@ -14,7 +14,7 @@ def read_result(root):
     summary = json.loads((root / 'summary.json').read_text())
     data = {}
     for name, checksum in (('accepted-sources', 'accepted_sources_sha256'),
-                           ('histograms', 'histogram_sha256')):
+                           ('histograms', 'histogram_sha256'), ('axis-order', 'axis_order_sha256')):
         path = root / f'{name}.json'
         if digest(path) != summary[checksum]:
             raise ValueError(f'Finalized result checksum differs: {path}')
@@ -30,6 +30,8 @@ def compare(reference, candidate, rtol=2e-6, atol=1e-8):
             raise ValueError(f'Different accepted workload count for {key}')
     if left['policy']['mass_contract'] != right['policy']['mass_contract']:
         raise ValueError('Results use different mass arithmetic')
+    if a['axis-order'] != b['axis-order']:
+        raise ValueError('Pinned systematic-axis order differs by era')
     first = {row['identity']: row for row in a['accepted-sources']}
     second = {row['identity']: row for row in b['accepted-sources']}
     if first.keys() != second.keys() or len(first) != left['files']:

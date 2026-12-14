@@ -194,6 +194,12 @@ def workshop_source_branches(is_data):
 
 def rntuple_product(witness_file, lfn):
     witness = json.loads(witness_file.read_text())
+    if witness.get("matched") is True:
+        if (witness["ttree"] != lfn or Path(witness["rntuple"]).name != Path(lfn).name
+                or witness["checked_entries"] != witness["expected_entries"]
+                or not {"run", "luminosityBlock", "event"} <= set(witness["checked_columns"])):
+            raise ValueError("RNTuple comparison requires a whole-file branch verification")
+        return {"lfn": witness["rntuple"], "tree_entries": witness["checked_entries"]}
     products = {item["product"]: item for item in witness["inputs"]}
     ttree, rntuple = products["ttree"], products["rntuple"]
     if (witness["different_fields"] or witness["missing_fields"] or not witness["same_tree_entry_count"]
@@ -212,14 +218,13 @@ def run_range(args, config, output_manager, datasets, manifest):
     lfn = args.lfn or sample["lfns"][0]
     if lfn not in sample["lfns"]:
         raise ValueError(f"{lfn} is not in {args.sample}")
-    url = args.redirector.rstrip("/") + "/" + lfn
+    converted = rntuple_product(args.rntuple_pair, lfn) if args.rntuple_pair else None
+    input_lfn = converted["lfn"] if converted else lfn
+    url = args.redirector.rstrip("/") + "/" + input_lfn
     if args.local_input:
         from input_delivery import local_path
 
-        url = local_path(args.local_input, lfn)
-    if args.rntuple_pair:
-        converted = rntuple_product(args.rntuple_pair, lfn)
-        url = args.redirector.rstrip("/") + "/" + converted["lfn"]
+        url = local_path(args.local_input, input_lfn)
     started = time.perf_counter()
     with uproot.open(url, timeout=25) as source:
         file_entries = source[sample["tree"]].num_entries
@@ -437,8 +442,8 @@ def main(argv=None):
         raise ValueError("Virtual source projection requires the iterative executor")
     if args.skim_only and (args.audit_events or not args.sample):
         raise ValueError("The skim control needs a sample and has no channel event audit")
-    if args.rntuple_pair and (args.local_input or args.executor != "iterative"):
-        raise ValueError("The qualified RNTuple witness uses an iterative remote source")
+    if args.rntuple_pair and args.executor != "iterative":
+        raise ValueError("The qualified RNTuple witness uses the iterative executor")
     if args.audit_variation and not args.audit_events:
         raise ValueError("Explicit audit variations require --audit-events")
     if args.scheduler_address and args.executor == "iterative":

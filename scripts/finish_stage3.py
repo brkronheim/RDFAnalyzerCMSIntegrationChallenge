@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime
 import fcntl
 import json
+import re
 from pathlib import Path
 import subprocess
 import time
@@ -66,6 +67,7 @@ def finish(args):
         if args.converted is None:
             raise ValueError('Native RNTuple recovery requires its sealed conversion ledger')
     convert = f' --converted {args.converted}' if args.converted else ''
+    host_requirement = f'TARGET.Machine =!= "{args.exclude_machine}"' if args.exclude_machine else 'True'
     for index, route in enumerate(retries):
         accepted = discover(plan, args.run)
         missing = [row['index'] for row in plan['shards'] if row['index'] not in accepted]
@@ -80,7 +82,7 @@ def finish(args):
         queue.write_text(''.join(f"{row['index']} {row['job_sha256']}\n" for row in rows))
         cluster = dispatch(args, 'production_stage3.sub', spec, dict(
             plan=args.plan, queue_file=queue, options=f'--redirector {route}{convert}',
-            cap=args.cap, wall_limit=args.wall_limit))
+            cap=args.cap, wall_limit=args.wall_limit, host_requirement=host_requirement))
         wait(args, cluster, len(rows))
     accepted = discover(plan, args.run)
     missing = [row['index'] for row in plan['shards'] if row['index'] not in accepted]
@@ -112,7 +114,10 @@ def main():
     p.add_argument('--cap', type=int, default=8)
     p.add_argument('--wall-limit', type=int, default=3600)
     p.add_argument('--converted', type=Path)
+    p.add_argument('--exclude-machine')
     args = p.parse_args()
+    if args.exclude_machine and not re.fullmatch(r'[A-Za-z0-9.-]+', args.exclude_machine):
+        p.error('Invalid excluded execute-node name')
     with (args.run/'controller.lock').open('w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         finish(args)

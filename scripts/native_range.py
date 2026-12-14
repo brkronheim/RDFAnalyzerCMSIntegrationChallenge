@@ -55,10 +55,10 @@ def main():
     reference = json.loads(args.range_receipt.read_text())
     ranges = [reference, *(json.loads(path.read_text()) for path in args.additional_range_receipt)]
     grouped = len(ranges) > 1
-    if args.rntuple_pair and (grouped or args.local_input or args.converted_ledger):
-        raise ValueError("The individual format witness uses one remote converted input")
+    if args.rntuple_pair and (grouped or args.converted_ledger):
+        raise ValueError("The individual format witness uses one converted input")
     converted_format = bool(args.rntuple_pair or args.converted_ledger)
-    if converted_format and (args.transport != "root" or args.local_input):
+    if converted_format and (args.transport != "root" or (args.converted_ledger and args.local_input)):
         raise ValueError("The RNTuple ROOT data source uses its own remote transport")
     manifest = json.loads((args.inventory / "manifest.json").read_text())
     systematics = json.loads((args.inventory / "systematics.json").read_text())
@@ -98,9 +98,11 @@ def main():
     if args.local_input:
         from input_delivery import local_path
 
-        source = local_path(args.local_input, lfn)
+        source = local_path(args.local_input, converted["lfn"] if args.rntuple_pair else lfn)
     sources = [source, *(args.redirector.rstrip("/") + "/" + row["lfn"] for row in ranges[1:])]
     opened_paths = [converted["lfn"]] if args.rntuple_pair else [row["lfn"] for row in ranges]
+    if args.local_input:
+        opened_paths = [source]
     if args.converted_ledger:
         pairs = json.loads(args.converted_ledger.read_text())["pairs"]
         opened_paths = []
@@ -166,8 +168,6 @@ def main():
         "expected_core_revision": PINS["core"][args.core_pin],
     }
     if args.verify_chain:
-        if args.local_input:
-            raise ValueError("Source identity audit requires official logical remote filenames")
         config["coverage"] = [{"path": path, "entries": row["file_entries"]}
                               for path, row in zip(opened_paths, ranges, strict=True)]
     config_file = args.output / "config.json"
