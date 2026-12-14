@@ -1,0 +1,706 @@
+{
+  "arithmetic_comparison": {
+    "candidate_histogram_sha256": "28f57bebc99024f61c423fcebe09d1e4d504213c1cf440bf9039c2dc814aa01e",
+    "current_mass_contract": "binary64",
+    "entries": 6830355418,
+    "files": 13521,
+    "histogram_atol": 1e-08,
+    "histogram_residuals": [
+      {
+        "flow_index": 3,
+        "left": 2.3808843086701814,
+        "moment": "sumw",
+        "process": "dyjets",
+        "right": 2.3809329482178394,
+        "variation": "jesFlavorQCD_down"
+      },
+      {
+        "flow_index": 4,
+        "left": 3.4296667991698664,
+        "moment": "sumw",
+        "process": "dyjets",
+        "right": 3.4296181596222084,
+        "variation": "jesFlavorQCD_down"
+      },
+      {
+        "flow_index": 1,
+        "left": 1.0303657363252108,
+        "moment": "sumw",
+        "process": "dyjets",
+        "right": 1.03721745559035,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 2,
+        "left": 2.170597939539343,
+        "moment": "sumw",
+        "process": "dyjets",
+        "right": 2.163746220274204,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 1,
+        "left": 0.011263540254989544,
+        "moment": "sumw2",
+        "process": "dyjets",
+        "right": 0.01131048631187782,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 2,
+        "left": 0.026282135881015047,
+        "moment": "sumw2",
+        "process": "dyjets",
+        "right": 0.026235189824126766,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 17,
+        "left": 3.1815312960937323,
+        "moment": "sumw",
+        "process": "signal",
+        "right": 3.1826036778568167,
+        "variation": "jesRelativeBal_down"
+      },
+      {
+        "flow_index": 18,
+        "left": 2.1340352652084067,
+        "moment": "sumw",
+        "process": "signal",
+        "right": 2.132962883445324,
+        "variation": "jesRelativeBal_down"
+      },
+      {
+        "flow_index": 17,
+        "left": 0.00442266774591365,
+        "moment": "sumw2",
+        "process": "signal",
+        "right": 0.004423817748559444,
+        "variation": "jesRelativeBal_down"
+      },
+      {
+        "flow_index": 18,
+        "left": 0.0028439605984075227,
+        "moment": "sumw2",
+        "process": "signal",
+        "right": 0.0028428105957617293,
+        "variation": "jesRelativeBal_down"
+      },
+      {
+        "flow_index": 15,
+        "left": 63.99654856267202,
+        "moment": "sumw",
+        "process": "ttbar_lep",
+        "right": 63.976655737572145,
+        "variation": "jesRelativeStatEC_2017_up"
+      },
+      {
+        "flow_index": 16,
+        "left": 49.64749679096212,
+        "moment": "sumw",
+        "process": "ttbar_lep",
+        "right": 49.667389616061996,
+        "variation": "jesRelativeStatEC_2017_up"
+      },
+      {
+        "flow_index": 15,
+        "left": 2.900025221121447,
+        "moment": "sumw2",
+        "process": "ttbar_lep",
+        "right": 2.899629496630993,
+        "variation": "jesRelativeStatEC_2017_up"
+      },
+      {
+        "flow_index": 16,
+        "left": 2.1085109754074822,
+        "moment": "sumw2",
+        "process": "ttbar_lep",
+        "right": 2.1089066998979367,
+        "variation": "jesRelativeStatEC_2017_up"
+      },
+      {
+        "flow_index": 17,
+        "left": 282.50875465709606,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 282.532663761726,
+        "variation": "jesAbsoluteScale_up"
+      },
+      {
+        "flow_index": 18,
+        "left": 212.4573778985609,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 212.43346879393098,
+        "variation": "jesAbsoluteScale_up"
+      },
+      {
+        "flow_index": 17,
+        "left": 17.43713514277177,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 17.437706788055976,
+        "variation": "jesAbsoluteScale_up"
+      },
+      {
+        "flow_index": 18,
+        "left": 13.543275431035326,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 13.54270378575112,
+        "variation": "jesAbsoluteScale_up"
+      },
+      {
+        "flow_index": 15,
+        "left": 503.3102376978956,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 503.29311937290345,
+        "variation": "jesPileUpPtBB_up"
+      },
+      {
+        "flow_index": 16,
+        "left": 379.68289491590156,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 379.7000132408937,
+        "variation": "jesPileUpPtBB_up"
+      },
+      {
+        "flow_index": 15,
+        "left": 28.5713074339099,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 28.57101439685936,
+        "variation": "jesPileUpPtBB_up"
+      },
+      {
+        "flow_index": 16,
+        "left": 22.276972100777876,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 22.27726513782841,
+        "variation": "jesPileUpPtBB_up"
+      },
+      {
+        "flow_index": 17,
+        "left": 281.7276395392786,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 281.70231316073335,
+        "variation": "jesPileUpPtRef_down"
+      },
+      {
+        "flow_index": 18,
+        "left": 211.54178545686025,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 211.5671118354055,
+        "variation": "jesPileUpPtRef_down"
+      },
+      {
+        "flow_index": 17,
+        "left": 17.536279757273203,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 17.535638331822987,
+        "variation": "jesPileUpPtRef_down"
+      },
+      {
+        "flow_index": 18,
+        "left": 13.334594861281222,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 13.335236286731439,
+        "variation": "jesPileUpPtRef_down"
+      },
+      {
+        "flow_index": 11,
+        "left": 1468.2336367898074,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 1468.2194883955287,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 12,
+        "left": 1138.3471011260224,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 1138.361249520301,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 15,
+        "left": 502.2549428675211,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 502.23813301400844,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 16,
+        "left": 378.66134074750596,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 378.6781506010186,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 11,
+        "left": 75.46967682038336,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 75.46947664332266,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 12,
+        "left": 60.056765575951545,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 60.05696575301221,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 15,
+        "left": 28.446259724103648,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 28.44597715292853,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 16,
+        "left": 22.18113973708343,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 22.181422308258554,
+        "variation": "jesPileUpPtRef_up"
+      },
+      {
+        "flow_index": 8,
+        "left": 1700.345307055015,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 1700.379927652519,
+        "variation": "jesRelativePtBB_up"
+      },
+      {
+        "flow_index": 9,
+        "left": 1901.8349493609287,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 1901.8003287634247,
+        "variation": "jesRelativePtBB_up"
+      },
+      {
+        "flow_index": 8,
+        "left": 82.51997887076254,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 82.5211774565341,
+        "variation": "jesRelativePtBB_up"
+      },
+      {
+        "flow_index": 9,
+        "left": 91.34898281061814,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 91.3477842248466,
+        "variation": "jesRelativePtBB_up"
+      },
+      {
+        "flow_index": 7,
+        "left": 1173.3127110735763,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 1173.4360066316938,
+        "variation": "jesSinglePionECAL_up"
+      },
+      {
+        "flow_index": 8,
+        "left": 1700.7648470750785,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 1700.641551516961,
+        "variation": "jesSinglePionECAL_up"
+      },
+      {
+        "flow_index": 18,
+        "left": 212.69562826774558,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 212.70874199704218,
+        "variation": "jesSinglePionECAL_up"
+      },
+      {
+        "flow_index": 19,
+        "left": 163.91759733107847,
+        "moment": "sumw",
+        "process": "ttbar_semilep",
+        "right": 163.90448360178186,
+        "variation": "jesSinglePionECAL_up"
+      },
+      {
+        "flow_index": 7,
+        "left": 58.581008913005775,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 58.59621070765727,
+        "variation": "jesSinglePionECAL_up"
+      },
+      {
+        "flow_index": 8,
+        "left": 82.83268205120616,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 82.81748025655467,
+        "variation": "jesSinglePionECAL_up"
+      },
+      {
+        "flow_index": 18,
+        "left": 13.535704149579994,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 13.535876119476061,
+        "variation": "jesSinglePionECAL_up"
+      },
+      {
+        "flow_index": 19,
+        "left": 10.331181593233167,
+        "moment": "sumw2",
+        "process": "ttbar_semilep",
+        "right": 10.331009623337101,
+        "variation": "jesSinglePionECAL_up"
+      },
+      {
+        "flow_index": 8,
+        "left": 46.975768880554554,
+        "moment": "sumw",
+        "process": "wjets",
+        "right": 46.97599847717243,
+        "variation": "jesFlavorQCD_up"
+      },
+      {
+        "flow_index": 9,
+        "left": 64.35445158350379,
+        "moment": "sumw",
+        "process": "wjets",
+        "right": 64.3542219868859,
+        "variation": "jesFlavorQCD_up"
+      },
+      {
+        "flow_index": 20,
+        "left": 14.575407341226422,
+        "moment": "sumw",
+        "process": "wjets",
+        "right": 14.575441211566229,
+        "variation": "jesRelativeStatFSR_2017_down"
+      },
+      {
+        "flow_index": 19,
+        "left": 18.242104267296618,
+        "moment": "sumw",
+        "process": "wjets",
+        "right": 18.242058533649782,
+        "variation": "jesSinglePionHCAL_down"
+      },
+      {
+        "flow_index": 20,
+        "left": 14.609516233123554,
+        "moment": "sumw",
+        "process": "wjets",
+        "right": 14.60956196677039,
+        "variation": "jesSinglePionHCAL_down"
+      }
+    ],
+    "histogram_rtol": 2e-06,
+    "histogram_slices": 1252,
+    "historical": true,
+    "historical_merge_sha256": "1b361d988091a4db952096296c2ec69f86546f9717ddabb38928136b4dcc732b",
+    "moments": {
+      "sumw": {
+        "max_absolute": 0.12329555811743376,
+        "outside_tolerance": 29,
+        "sum_absolute": 0.5931224393589447,
+        "unequal_bins": 10753
+      },
+      "sumw2": {
+        "max_absolute": 0.015201794651495959,
+        "outside_tolerance": 22,
+        "sum_absolute": 0.03801017441551869,
+        "unequal_bins": 10742
+      }
+    }
+  },
+  "cpu_model_strata": [
+    {
+      "accepted_analysis_cpu_seconds": 345.614655,
+      "accepted_condor_cpu_seconds": 347,
+      "accepted_jobs": 2,
+      "accepted_slot_seconds": 798.0,
+      "analysis_events_per_cpu_second": 91662.77975104962,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2640 v2 @ 2.00GHz",
+      "entries": 31680000,
+      "epoch": "baseline",
+      "events_per_accepted_slot_second": 39699.24812030075,
+      "peak_rss_kib": 718380
+    },
+    {
+      "accepted_analysis_cpu_seconds": 685.385123,
+      "accepted_condor_cpu_seconds": 685,
+      "accepted_jobs": 10,
+      "accepted_slot_seconds": 3365.0,
+      "analysis_events_per_cpu_second": 229193.04742481257,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz",
+      "entries": 157085505,
+      "epoch": "baseline",
+      "events_per_accepted_slot_second": 46682.17087667162,
+      "peak_rss_kib": 804748
+    },
+    {
+      "accepted_analysis_cpu_seconds": 4475.705871,
+      "accepted_condor_cpu_seconds": 4458,
+      "accepted_jobs": 54,
+      "accepted_slot_seconds": 27485.0,
+      "analysis_events_per_cpu_second": 190001.2745497949,
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "entries": 850389820,
+      "epoch": "baseline",
+      "events_per_accepted_slot_second": 30940.142623249045,
+      "peak_rss_kib": 794100
+    },
+    {
+      "accepted_analysis_cpu_seconds": 10911.066021,
+      "accepted_condor_cpu_seconds": 10985,
+      "accepted_jobs": 219,
+      "accepted_slot_seconds": 38148.0,
+      "analysis_events_per_cpu_second": 159613.78234245037,
+      "cpu_model": "Intel(R) Xeon(R) CPU           X5650  @ 2.67GHz",
+      "entries": 1741556517,
+      "epoch": "bounded-placement",
+      "events_per_accepted_slot_second": 45652.62967914438,
+      "peak_rss_kib": 820576
+    },
+    {
+      "accepted_analysis_cpu_seconds": 1013.855589,
+      "accepted_condor_cpu_seconds": 1019,
+      "accepted_jobs": 16,
+      "accepted_slot_seconds": 2770.0,
+      "analysis_events_per_cpu_second": 145141.3925183777,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2640 v2 @ 2.00GHz",
+      "entries": 147152412,
+      "epoch": "bounded-placement",
+      "events_per_accepted_slot_second": 53123.614440433215,
+      "peak_rss_kib": 713904
+    },
+    {
+      "accepted_analysis_cpu_seconds": 1081.486298,
+      "accepted_condor_cpu_seconds": 1079,
+      "accepted_jobs": 24,
+      "accepted_slot_seconds": 4529.0,
+      "analysis_events_per_cpu_second": 305520.5762764088,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz",
+      "entries": 330416317,
+      "epoch": "bounded-placement",
+      "events_per_accepted_slot_second": 72955.68933539413,
+      "peak_rss_kib": 790480
+    },
+    {
+      "accepted_analysis_cpu_seconds": 717.025654,
+      "accepted_condor_cpu_seconds": 716,
+      "accepted_jobs": 9,
+      "accepted_slot_seconds": 2297.0,
+      "analysis_events_per_cpu_second": 189313.97955253633,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz",
+      "entries": 135742980,
+      "epoch": "bounded-placement",
+      "events_per_accepted_slot_second": 59095.76839355681,
+      "peak_rss_kib": 784156
+    },
+    {
+      "accepted_analysis_cpu_seconds": 613.607713,
+      "accepted_condor_cpu_seconds": 612,
+      "accepted_jobs": 8,
+      "accepted_slot_seconds": 2149.0,
+      "analysis_events_per_cpu_second": 197457.2099291718,
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "entries": 121161267,
+      "epoch": "bounded-placement",
+      "events_per_accepted_slot_second": 56380.30107026524,
+      "peak_rss_kib": 803152
+    },
+    {
+      "accepted_analysis_cpu_seconds": 1284.903629,
+      "accepted_condor_cpu_seconds": 1271,
+      "accepted_jobs": 34,
+      "accepted_slot_seconds": 5345.0,
+      "analysis_events_per_cpu_second": 230507.41340851175,
+      "cpu_model": "Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz",
+      "entries": 296179812,
+      "epoch": "bounded-placement",
+      "events_per_accepted_slot_second": 55412.49990645463,
+      "peak_rss_kib": 709740
+    },
+    {
+      "accepted_analysis_cpu_seconds": 10430.125997,
+      "accepted_condor_cpu_seconds": 10441,
+      "accepted_jobs": 258,
+      "accepted_slot_seconds": 39482.0,
+      "analysis_events_per_cpu_second": 175953.80712829946,
+      "cpu_model": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+      "entries": 1835220378,
+      "epoch": "bounded-placement",
+      "events_per_accepted_slot_second": 46482.4572716681,
+      "peak_rss_kib": 790464
+    },
+    {
+      "accepted_analysis_cpu_seconds": 4425.634394,
+      "accepted_condor_cpu_seconds": 4473,
+      "accepted_jobs": 73,
+      "accepted_slot_seconds": 12043.0,
+      "analysis_events_per_cpu_second": 109036.12387282075,
+      "cpu_model": "Unrecorded CPU model",
+      "entries": 482554020,
+      "epoch": "bounded-placement",
+      "events_per_accepted_slot_second": 40069.25350826206,
+      "peak_rss_kib": 767976
+    },
+    {
+      "accepted_analysis_cpu_seconds": 678.617655,
+      "accepted_condor_cpu_seconds": 680,
+      "accepted_jobs": 4,
+      "accepted_slot_seconds": 1625.0,
+      "analysis_events_per_cpu_second": 92495.38313293661,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2640 v2 @ 2.00GHz",
+      "entries": 62769000,
+      "epoch": "franklin-drain",
+      "events_per_accepted_slot_second": 38627.07692307692,
+      "peak_rss_kib": 743848
+    },
+    {
+      "accepted_analysis_cpu_seconds": 2542.024851,
+      "accepted_condor_cpu_seconds": 2541,
+      "accepted_jobs": 23,
+      "accepted_slot_seconds": 7670.0,
+      "analysis_events_per_cpu_second": 140866.03829192856,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2650 v2 @ 2.60GHz",
+      "entries": 358084970,
+      "epoch": "franklin-drain",
+      "events_per_accepted_slot_second": 46686.43676662321,
+      "peak_rss_kib": 810428
+    },
+    {
+      "accepted_analysis_cpu_seconds": 136.303206,
+      "accepted_condor_cpu_seconds": 136,
+      "accepted_jobs": 3,
+      "accepted_slot_seconds": 974.0,
+      "analysis_events_per_cpu_second": 342015.48421392235,
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz",
+      "entries": 46617807,
+      "epoch": "franklin-drain",
+      "events_per_accepted_slot_second": 47862.224845995894,
+      "peak_rss_kib": 791124
+    },
+    {
+      "accepted_analysis_cpu_seconds": 1138.696979,
+      "accepted_condor_cpu_seconds": 1135,
+      "accepted_jobs": 15,
+      "accepted_slot_seconds": 4572.0,
+      "analysis_events_per_cpu_second": 205273.76230090094,
+      "cpu_model": "Intel(R) Xeon(R) Gold 5420+",
+      "entries": 233744613,
+      "epoch": "franklin-drain",
+      "events_per_accepted_slot_second": 51125.24343832021,
+      "peak_rss_kib": 794916
+    }
+  ],
+  "grouped_summary": {
+    "accepted_analysis_cpu_seconds": 40480.053635,
+    "accepted_jobs_sha256": "35795ffc2bdb8cce205be06768bbfb0b95c1064aa89d8c8e563945408a29880d",
+    "accepted_packed_process_cpu_seconds": null,
+    "accepted_sources_sha256": "5ba2863ec6d5609026a3bfa67bcf29309c9f4e2508880aff5252f97ae8916ea4",
+    "accepted_workers": 752,
+    "active_campaign_events_per_second": 978420.7732416559,
+    "active_seconds": 6981.0,
+    "allocated_cpu_slot_seconds": 166917.0,
+    "allocated_cpu_utilization": 0.25188566772707394,
+    "analysis_revision": "18f35c910ffe4ca55a1f9e77af705cac062511ed",
+    "attempts": 819,
+    "attempts_with_missing_cpu": 0,
+    "axis_order_sha256": "c94120af77b6d09d146edf9e57cf2ee5df998030126370b8b87797f480fd09cf",
+    "booking_cpu_seconds": 1790.330952,
+    "command": "verified IC atomic production reduction",
+    "entries": 6830355418,
+    "event_loop_cpu_seconds": 38668.777984,
+    "events_per_accepted_analysis_cpu_second": 168733.85296343372,
+    "events_per_actual_condor_cpu_second": 162457.31657311387,
+    "events_per_allocated_cpu_second": 40920.66966216743,
+    "failed_attempts": 67,
+    "failed_condor_cpu_seconds": 1466,
+    "files": 13521,
+    "gen_sumw": 579640342946.687,
+    "graphs": 752,
+    "histogram_sha256": "28f57bebc99024f61c423fcebe09d1e4d504213c1cf440bf9039c2dc814aa01e",
+    "histogram_slices": 1252,
+    "peak_allocated_workers": 40,
+    "peak_retained_worker_rss_kib": null,
+    "peak_worker_rss_kib": 820576,
+    "policy": {
+      "backend": "core",
+      "chunk_size": 1000000,
+      "core_pin": "v1.2-candidate",
+      "mass_contract": "binary64",
+      "max_files": 32,
+      "product": "ttree",
+      "profile": false,
+      "redirector": "root://cmsxrootd.fnal.gov",
+      "target_entries": 16000000,
+      "transport": "root"
+    },
+    "processes": 10,
+    "reduction_cpu_seconds": 129.154443185,
+    "reduction_wall_seconds": 173.6485633701086,
+    "requested_bytes": null,
+    "runtime_manifest_sha256": "4ae5d81eff1cfd92e53d7c3cf5c48f35ee515a2186a210734749d5bab830ba7b",
+    "samples": 125,
+    "scope": "complete pinned manifest",
+    "skimmed": 297702672,
+    "submit_to_finalization_wall_seconds": 7440.17694735527,
+    "tfile_counter_bytes": 655997258976,
+    "total_actual_condor_cpu_seconds": 42044,
+    "work_items": 752
+  },
+  "historical": {
+    "accepted_worker_cpu_hours": 20.855820535,
+    "accepted_worker_cpu_seconds": 75080.953926,
+    "active_seconds": 7693.0,
+    "allocated_slot_seconds": 183447.0,
+    "condor_rounded_worker_cpu_seconds": {
+      "attempts_with_missing_cpu": 0,
+      "failed": 998,
+      "success": 80128
+    },
+    "events": 6830355418,
+    "events_per_accepted_cpu_second": 90973.21039277174,
+    "events_per_allocated_slot_second": 37233.39939055967,
+    "files": 13521,
+    "runtime": {
+      "allocator": null,
+      "analysis_revision": "6c3285156e563977bd391815f7bc5a45bd99d3a4",
+      "backend": "core-histogram-bank",
+      "binary_sha256": "ef2c72a5603f311c3fc8191fa186e9e41f37a619e8601b6d04c61dcab4361740",
+      "core_revision": "2b07b1e942dead256ab1f746b3f4e66ab203cee1",
+      "payload_receipt_sha256": "5b09f521a5b212687ea812c827104bc334b86f6da903b4f254b9607db20016fd",
+      "physics_contract_sha256": "661ec80b615f85cf62b30dc7b13068ce584991b85ec2b3be4239af7a5dd6adf1",
+      "runtime_manifest_sha256": "45eaf80254118fe1775433dc05ebfde7daad5c4c4f9ec030d0e83a2279eaefe6",
+      "source_manifest_sha256": "47d889c270b53dd214191233d3dbd99835be183a753d7e0e4a004bc8fe413b8c",
+      "workload": "configured-systematics"
+    }
+  },
+  "max_integrated_residual_in_affected_slices": {
+    "sumw": 1.8189894035458565e-12,
+    "sumw2": 1.1368683772161603e-13
+  }
+}

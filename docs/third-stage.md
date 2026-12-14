@@ -75,6 +75,29 @@ The two original NanoAOD lanes seal all 13,521 files and 6,830,355,418 entries. 
 
 Full jobs started with a common 32 materialized one-core worker cap. At 11:39 EST on December 14, Franklin's `eno8403` averaged 123,329.90 KiB/s receive over three one-second measurements, with 101.03% utilization reported by sar. At 11:40, 18 packed Coffea source workers and 23 grouped Core source workers were on Franklin, along with other verification and profiling activity. Both full caps were lowered to 16, packed Coffea and continuing verification were moved off Franklin for future dispatches, and Core preferred other eligible hosts. Existing executions retained their assignments and receipts. A batch-side read of the NIC confirmed its 1,000 Mbit/s speed. After original assignments had partially drained, the six-second sample at 11:47 averaged 45,515.99 KiB/s and 37.29% utilization. These site observations include other traffic. At 11:58 both source caps returned to 32. Franklin's statically identified slots 1–8 remained eligible for RDF, and the disjoint slots 17–28 were opened to Coffea. The mature native RSS witness peaked at 804,748 KiB. The RDF memory request was set to 1,536 MiB, giving access to 98 eligible idle non-Franklin slots that could not satisfy the unchanged 3,584 MiB Coffea request at the time of inspection. The two format controls also used 1,536 MiB. Within about a minute, 17 native workers were running on Rubin and the r510 machines. After 1,446 complete packed source reports showed a maximum RSS of 1,544,140 KiB, the packed worker request was set to 3,072 MiB and its cap increased to 40. The Franklin slot limits were preserved. The additional eligible slots were primarily on the 10 Gb/s r540 nodes. The Franklin link averaged 44.78% utilization in a six-second sample following the split. Passive ten-second samples on all eleven then-active execute hosts found headroom on every sampled link, with the highest average at 36.9% on a 1 Gb/s r510 host. The HN machine carried 140 MiB/s on one 10 Gb/s interface. Some normal XRootD request expirations continued on hosts whose measured local links had headroom. The workload uses the actual allocation timeline across all placement changes for its denominators. [HTCondor late materialization controls](https://htcondor.readthedocs.io/en/25.x/users-manual/submitting-a-job.html) The measured allocation timeline determines slot-seconds, utilization and active elapsed time. The cap defines a scheduling ceiling. Condor event log CPU has one-second precision. Per-process clocks provide a distinct accepted-calculation boundary. ROOT TTree file counters and Coffea Uproot requested bytes retain their distinct I/O meanings. A failed attempt's CPU and allocated time are counted. Input bytes measured for completed sources in failed packed jobs are a lower bound on failed traffic.
 
+### Completed grouped Core TTree campaign
+
+Core accepted exactly 13,521 original files, 6,830,355,418 entries, 125 sample keys and 1,252 weighted slices in ten processes. The first attempt used 721 grouped graphs. It accepted 720 of the planned groups after ordinary redirector recovery. The remaining 32-file W+jets group timed out on different source files through three redirectors. Its 32 files were recovered independently, preserving all unrelated accepted graphs. The final 752 accepted graphs were checked against the complete source set, and all failed attempt intervals remain in the resource accounting.
+
+| Full native TTree result | Original Core | Grouped Core |
+|---|---:|---:|
+| Submission to verified merge | 2 h 20 m 45 s | 2 h 04 m 00 s |
+| Union of source allocations | 7,693 s | 6,981 s |
+| Accepted executable CPU | 20.86 h | 11.24 h |
+| Condor source CPU including failures | 22.54 h | 11.68 h |
+| Allocated source CPU-slot time | 50.96 h | 46.37 h |
+| Reduction CPU | 0.54 h | 0.036 h |
+| Events per actual Condor CPU-second | 84,194 | 162,457 |
+| Events per allocated CPU-slot second | 37,233 | 40,921 |
+| Effective allocated CPU utilization | 44.2% | 25.2% |
+| Accepted ROOT logical input | 656.54 GB | 656.00 GB |
+| Peak native process RSS | 714,040 KiB | 820,576 KiB |
+| Peak simultaneous workers | 32 | 40 |
+
+The grouped campaign used 46.1% less accepted executable CPU and 48.2% less Condor source CPU. It used 8.9% fewer allocated source slot-hours. Submission to verified merge fell 11.9%. Overlapping original and interim repair clusters account for the peak above the original 32-job factory cap. Network behavior, host placement and recovery limit the wall-time benefit from reduced CPU. The matched group-size trials provide the separate evidence for the reduction in booking overhead.
+
+The legacy merge uses the arithmetic and runtime of the original campaign. The new merge uses common binary64 mass arithmetic. Their historical comparison flags 29 sumw bins and 22 sumw2 bins across 13 JES slices at the inherited bin tolerance. The largest absolute differences are 0.12330 for sumw and 0.01520 for sumw2. All affected slices conserve integrated sumw within 1.82 × 10⁻¹² and integrated sumw2 within 1.14 × 10⁻¹³. The pattern is consistent with adjacent-bin migration and is tracked separately from same-contract Coffea parity.
+
 [Reproduction and finalization commands](reproduce.md#grouped-production-and-input-format-controls).
 
 ## Framework findings from production qualification
