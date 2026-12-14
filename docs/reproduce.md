@@ -43,7 +43,7 @@ cmake -S . -B build-stage2 -DCMAKE_BUILD_TYPE=Release \
 cmake --build build-stage2 --parallel 1
 ```
 
-The direct executable links ROOT and correctionlib, with no Core Analyzer dependency. Core uses strict systematic mappings and standard ROOT transport in the benchmark. Use `--booking interleaved` for an installed frozen SDK that provides only interleaved booking. Most worker submits choose one CPU and explicitly disable IMT.
+The direct executable links ROOT and correctionlib and has no Core Analyzer dependency. When the configured SDK contains mimalloc's allocator object, both controls link that exact object. For a bare-only configuration, provide the allocator object with `-DIC_MIMALLOC_OBJECT=/path/to/static.c.o` to match the allocation configuration. Core uses strict systematic mappings and standard ROOT transport in the benchmark. Use `--booking interleaved` for an installed frozen SDK that provides only interleaved booking. Most worker submits choose one CPU and explicitly disable IMT.
 
 ## Qualify a file and a range on UMD
 

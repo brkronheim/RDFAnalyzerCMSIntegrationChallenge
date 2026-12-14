@@ -15,7 +15,7 @@ from coffea_reference import digest, write_json
 SCOPE = ("sample", "lfn", "entry_start", "entry_stop", "normalization", "upstream_revision")
 FINGERPRINT = ("backend", "workload", "binary_sha256", "core_revision",
                "payload_receipt_sha256", "physics_contract_sha256", "source_manifest_sha256",
-               "analysis_revision", "runtime_manifest_sha256")
+               "analysis_revision", "runtime_manifest_sha256", "allocator")
 
 
 def read_receipts(paths, plan, generator_audit):

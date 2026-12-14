@@ -38,6 +38,13 @@ elif [[ "$comparison" == v1.2 ]]; then
     run candidate-1 "$candidate" v1.2-candidate root bank
     run candidate-2 "$candidate" v1.2-candidate root bank
     run stage2-2 "$stage2" stage-two root bank
+elif [[ "$comparison" == allocator ]]; then
+    bare="$project/build-stage2/ic-bare"
+    stage2="$project/build-stage2/ic-core"
+    run core-1 "$stage2" stage-two root bank
+    run bare-1 "$bare" stage-two root bank
+    run bare-2 "$bare" stage-two root bank
+    run core-2 "$stage2" stage-two root bank
 elif [[ "$comparison" == profile ]]; then
     for workload in nominal weight-only kinematic-only mixed-8 mixed-16 mixed-32 configured-systematics; do
         mode=(--workload "$workload")

@@ -109,9 +109,15 @@ int main(int argc, char **argv) try {
   const auto exported = Clock::now();
   rusage usage{};
   getrusage(RUSAGE_SELF, &usage);
+#ifdef IC_MIMALLOC
+  const char *allocator = "sdk-mimalloc";
+#else
+  const char *allocator = "system";
+#endif
   std::ofstream receipt(output / "metrics.json");
   receipt << std::setprecision(17)
       << "{\n  \"backend\": \"" << backend << "\",\n  \"core_revision\": \"" << revision
+      << "\",\n  \"allocator\": \"" << allocator
       << "\",\n  \"processed_events\": " << processed
       << ",\n  \"skimmed_events\": " << skimmed
       << ",\n  \"raw_generator_sum\": " << signedSum
