@@ -50,6 +50,22 @@ def process_partition(events, plugin_name):
         return processor.process(events)
 
 
+def process_virtual_range(url, sample, first, stop, plugin_name):
+    import uproot
+    from coffea.nanoevents import NanoAODSchema, NanoEventsFactory
+    from uproot.source.xrootd import XRootDSource
+
+    with uproot.open(url, handler=XRootDSource, timeout=45) as source:
+        events = NanoEventsFactory.from_root(source, treepath="Events", entry_start=first,
+            entry_stop=stop, mode="virtual", schemaclass=NanoAODSchema,
+            metadata={"dataset": sample, "filename": url, "entrystart": first, "entrystop": stop}).events()
+        result = process_partition(events, plugin_name)
+        result["source_requested_bytes"] = source.file.source.num_requested_bytes
+    if result["processed_events"] != stop-first:
+        raise ValueError("Incomplete virtual-array source range")
+    return result
+
+
 def projected_branches(config, data):
     # Upstream declares the narrow NanoAOD data dependencies in the preprocess config.
     # Include the counts needed by NanoAODSchema to construct each jagged collection.

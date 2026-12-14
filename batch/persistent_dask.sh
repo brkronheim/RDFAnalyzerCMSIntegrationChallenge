@@ -71,6 +71,10 @@ case "$matrix" in
         lanes=(awkward-packed)
         source_args=(--redirector root://cms-xrd-global.cern.ch --xrootd-source --chunk-size 500000)
     fi
+    if [[ "$matrix" == stage2-stage3-packed ]]; then
+        lanes=(virtual-packed awkward-packed)
+        source_args=(--redirector root://cms-xrd-global.cern.ch --xrootd-source --chunk-size 1000000 --mass-contract binary64)
+    fi
     python "$project/scripts/stage2_dask.py" "$sample" "$source" "$checkpoint" "$address" \
         --workers "$worker_count" "${source_args[@]}" --lanes "${lanes[@]}"
     trials=()

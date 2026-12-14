@@ -33,6 +33,7 @@ def main():
     p.add_argument('--task-retries', type=int, default=1)
     p.add_argument('--redirector', default=REDIRECTOR)
     p.add_argument('--xrootd-source', action='store_true', help='Use the Uproot XRootD plugin over fsspec')
+    p.add_argument('--mass-contract', default='legacy', choices=('legacy', 'binary64'))
     p.add_argument('--lanes', nargs='+', default=('virtual-stock', 'awkward-stock', 'awkward-selective'))
     args = p.parse_args()
     args.output = args.output.resolve()
@@ -40,7 +41,6 @@ def main():
     args.manifest = args.manifest.resolve()
     args.source = args.source.resolve(strict=True)
     args.workload = 'configured-systematics'
-    args.mass_contract = 'legacy'
     args.omit_unused_ghosts = False
     verify_payloads(args.source)
     os.chdir(args.source)
@@ -53,7 +53,7 @@ def main():
     from intccms.analysis import run_processor_workflow
     from intccms.analysis.processors import SkimAndAnalyseProcessor
     from intccms.utils.output import OutputDirectoryManager
-    from coffea_dask import ProcessorPlugin, process_partition, projected_branches
+    from coffea_dask import ProcessorPlugin, process_partition, process_virtual_range, projected_branches
     from coffea_reference import workshop_source_branches
     import uproot
 
@@ -100,7 +100,9 @@ def main():
                 sample = row['sample']
                 first, stop = row['entry_start'], row['entry_stop']
                 steps = [[entry, min(entry + args.chunk_size, stop)] for entry in range(first, stop, args.chunk_size)]
-                if lane.startswith('virtual'):
+                if lane == 'virtual-packed':
+                    work.extend((url, sample, a, b) for a, b in steps)
+                elif lane.startswith('virtual'):
                     with uproot.open(url, timeout=25) as f:
                         uuid = f.file.uuid.bytes
                     work.extend(WorkItem(sample, url, 'Events', a, b, uuid) for a, b in steps)
@@ -122,9 +124,7 @@ def main():
 
             ready = time.perf_counter()
             with get_task_stream(client=client) as tasks:
-                if lane.startswith('virtual'):
-                    if args.derivative != 'stock':
-                        raise ValueError('Only the stock virtual-array lane uses upstream Runner')
+                if lane == 'virtual-stock':
                     result, metrics = run_processor_workflow(
                         config=config, output_manager=manager, metadata_lookup=metadata, workitems=work,
                         executor=DaskExecutor(client=client, treereduction=8, retries=0, status=False),
@@ -134,7 +134,10 @@ def main():
                     plugin = 'ic-stage2-' + uuid4().hex
                     client.register_plugin(ProcessorPlugin(config, manager, metadata, args.derivative), name=plugin)
                     try:
-                        futures = [dask.delayed(process_partition)(chunk, plugin) for chunk in work]
+                        if lane == 'virtual-packed':
+                            futures = [dask.delayed(process_virtual_range)(*chunk, plugin) for chunk in work]
+                        else:
+                            futures = [dask.delayed(process_partition)(chunk, plugin) for chunk in work]
                         while len(futures) > 1:
                             futures = [dask.delayed(accumulate)(futures[i:i+8]) for i in range(0, len(futures), 8)]
                         result = client.compute(futures[0], retries=args.task_retries).result()
@@ -147,7 +150,8 @@ def main():
             after = client.run(worker_counters)
             if before.keys() != after.keys():
                 raise ValueError('Persistent worker membership changed')
-            timing_tasks = [row for row in tasks.data if str(row['key']).startswith('process_partition-')]
+            timing_tasks = [row for row in tasks.data if str(row['key']).startswith(
+                ('process_partition-', 'process_virtual_range-'))]
             histogram = directory / 'histograms.json'
             raw = audit_histograms(result['histograms'])
             write_json(histogram, raw)
@@ -157,12 +161,13 @@ def main():
             receipt = {'lane': lane, 'input_events': expected, 'source_files': len(sources),
                        'plan_sha256': digest(args.manifest), 'partitions': len(work),
                        'range_chunk_size': args.chunk_size, 'workers': len(after),
-                       'task_retry_budget': args.task_retries if not lane.startswith('virtual') else 0,
+                       'task_retry_budget': args.task_retries if lane != 'virtual-stock' else 0,
+                       'mass_contract': args.mass_contract,
                        'redirector': args.redirector,
                        'explicit_xrootd_source': args.xrootd_source and lane.startswith('awkward'),
                        'processor_task_count': len(timing_tasks),
                        'processor_task_workers': len({row['worker'] for row in timing_tasks}),
-                       'requested_bytes': inner_metrics.get('bytesread'),
+                       'requested_bytes': inner_metrics.get('bytesread', result.get('source_requested_bytes')),
                        'coordinator_python_cpu_seconds': time.process_time() - cpu_start,
                        'worker_cpu_seconds_sum': sum(after[key]['process_cpu_seconds']
                                                      - before[key]['process_cpu_seconds'] for key in after),
