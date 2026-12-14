@@ -45,7 +45,7 @@ def report(directory):
         accepted_cpu.append(row["worker_cpu_seconds"])
     cpu = math.fsum(accepted_cpu)
     entries = stats.pop("events")
-    if entries != merged["events"] or cpu != merged["accepted_worker_cpu_seconds"]:
+    if entries != merged["events"] or not math.isclose(cpu, merged["accepted_worker_cpu_seconds"], rel_tol=1e-14):
         raise ValueError("Per-range event or CPU measurements differ from the merged receipt")
     slots = accounting["allocated_cpu_slot_seconds"]
     active = accounting["union_active_seconds"]

@@ -1,0 +1,12 @@
+{
+  "arithmetic": "deterministic sorted partition order, long-double accumulation, float64 JSON checkpoints",
+  "events": 22163797,
+  "files": 28,
+  "flow_bins_and_variances_validated": true,
+  "job": 5943,
+  "partitions": 4,
+  "serial_staged_max_absolute": {
+    "sumw": 3.552713678800501e-15,
+    "sumw2": 2.220446049250313e-16
+  }
+}

@@ -10,6 +10,7 @@ import sys
 import time
 
 from coffea_reference import PROJECT, digest, write_json
+from staged_reduction import combine, prepare
 
 RETRIES = ("root://cms-xrd-global.cern.ch", "root://xrootd-cms.infn.it")
 
@@ -26,8 +27,8 @@ def terminal(args, cluster, expected):
     return len({row["ProcId"] for row in history if row["JobStatus"] in (3, 4)}) == expected
 
 
-def job_id(args, repair_digest):
-    constraint = f'ICRepairHash =?= "{repair_digest}"'
+def job_id(args, attribute, checksum):
+    constraint = f'{attribute} =?= "{checksum}"'
     candidates = []
     for request in ("condor_q", "condor_history"):
         candidates.extend(row["ClusterId"] for row in scheduler(
@@ -71,7 +72,7 @@ def launch_repair(args, round_number, rows, plan_hash):
     stored_rows = json.loads(path.read_text())["ranges"]
     queue.write_text("".join(f"{i}\n" for i in range(len(stored_rows))))
     checksum = digest(path)
-    cluster = job_id(args, checksum)
+    cluster = job_id(args, "ICRepairHash", checksum)
     if cluster is None:
         options = {
             "project": PROJECT, "runtime": args.runtime, "root_home": args.root_home,
@@ -90,6 +91,63 @@ def launch_repair(args, round_number, rows, plan_hash):
     return cluster, len(stored_rows)
 
 
+def staged_merge(args, wait_for):
+    root = args.directory / "reduction"
+    root.mkdir(exist_ok=True)
+    target = root / "plan"
+    schedule = prepare(args.plan, args.directory / "accepted.txt", target, args.files_per_reduction_job)
+    path = target / "schedule.json"
+    expected = {stage["index"] for stage in schedule["partitions"]}
+    manifest = args.inventory / "manifest.json"
+    returned = {}
+    clusters = {}
+    for attempt in range(2):
+        remaining = sorted(expected - returned.keys())
+        if not remaining:
+            break
+        dispatch = root / f"dispatch-{attempt}.json"
+        if not dispatch.exists():
+            write_json(dispatch, {"schedule_sha256": digest(path), "indices": remaining})
+        items = json.loads(dispatch.read_text())
+        if items["schedule_sha256"] != digest(path):
+            raise ValueError("The reduction dispatch uses another schedule")
+        indices = items["indices"]
+        queue = dispatch.with_suffix(".queue")
+        queue.write_text("".join(f"{index}\n" for index in indices))
+        dispatch_hash = digest(dispatch)
+        cluster = job_id(args, "ICReductionHash", dispatch_hash)
+        if cluster is None:
+            options = {"project": PROJECT, "source_manifest": manifest, "partition_schedule": path,
+                       "schedule_hash": digest(path),
+                       "dispatch_hash": dispatch_hash, "run_dir": root, "queue_file": queue}
+            submitted = subprocess.run(
+                ["condor_submit", "-name", args.schedd, "-terse", PROJECT / "batch/reduce_partition.sub",
+                 *(f"{key}={value}" for key, value in options.items())],
+                check=True, capture_output=True, text=True, cwd=PROJECT, timeout=60,
+            ).stdout.strip()
+            with (root / "submit.txt").open("a") as ledger:
+                ledger.write(submitted + "\n")
+            cluster = int(submitted.split(".", 1)[0])
+        clusters[cluster] = len(indices)
+        wait_for({cluster: len(indices)})
+        for suffix, index in enumerate(indices):
+            directory = root / f"{cluster}.{suffix}.results"
+            if (directory / "receipt.json").is_file():
+                if index in returned:
+                    raise ValueError(f"Duplicated verified reduction partition {index}")
+                returned[index] = directory
+    if set(returned) != expected:
+        raise ValueError(f"Missing batch reductions {sorted(expected - returned.keys())}")
+    combine(path, returned, args.directory / "merged.json")
+    logs = [root / f"{cluster}.events" for cluster in clusters]
+    subprocess.run(
+        [sys.executable, PROJECT / "scripts/condor_accounting.py", logs[0], root / "accounting.json",
+         *(item for log in logs[1:] for item in ("--additional-log", log))], check=True,
+    )
+    return {"clusters": clusters, "accounting_sha256": digest(root / "accounting.json"),
+            "schedule_sha256": digest(path)}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("plan", type=Path)
@@ -100,7 +158,10 @@ def main():
     cli.add_argument("inventory", type=Path)
     cli.add_argument("root_home", type=Path)
     cli.add_argument("extra_libraries")
+    cli.add_argument("--files-per-reduction-job", type=int, default=400)
     args = cli.parse_args()
+    if args.files_per_reduction_job < 1:
+        raise ValueError("The reduction partition size must be positive")
     plan = json.loads(args.plan.read_text())
     plan_hash = digest(args.plan)
     manual = submissions(args.directory / "repair-submit.txt")
@@ -129,9 +190,7 @@ def main():
         })
         raise SystemExit(1)
 
-    reducer = [sys.executable, PROJECT / "scripts/merge_campaign.py", args.inventory / "manifest.json",
-               args.plan, args.directory / "accepted.txt", args.directory / "merged.json"]
-    subprocess.run(reducer, check=True)
+    reduction = staged_merge(args, wait_for)
     logs = [args.directory / f"{cluster}.events" for cluster in clusters]
     subprocess.run(
         [sys.executable, PROJECT / "scripts/condor_accounting.py", logs[0],
@@ -139,10 +198,14 @@ def main():
          *(item for path in logs[1:] for item in ("--additional-log", path))],
         check=True,
     )
+    subprocess.run([sys.executable, PROJECT / "scripts/report_campaign.py", args.directory,
+                    args.directory / "resources.json"], check=True)
     write_json(args.directory / "finalization.json", {
         "status": "success", "clusters": clusters, "progress": progress,
         "merged_histograms_sha256": digest(args.directory / "merged.json"),
         "accounting_sha256": digest(args.directory / "accounting.json"),
+        "resource_report_sha256": digest(args.directory / "resources.json"),
+        "staged_reduction": reduction,
     })
 
 
