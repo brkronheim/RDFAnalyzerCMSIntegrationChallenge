@@ -1,6 +1,6 @@
 universe = vanilla
 executable = batch/repair_campaign.sh
-arguments = $(project) $(runtime) $(root_home) $(extra_libraries) $(repair) $(repair_hash) $(index) $(ClusterId).$(ProcId) $(inventory) $(redirector)
+arguments = $(project) $(runtime) $(root_home) $(extra_libraries) $(repair) $(repair_hash) $(index) $(ClusterId).$(ProcId) $(inventory) $(redirector) $(retry_backend)
 requirements = (OpSysMajorVer == 9)
 request_cpus = 1
 request_memory = 3072

@@ -10,6 +10,11 @@ index=$7
 attempt=$8
 inventory=$9
 redirector=${10}
+backend=${11:-ic-core}
+case "$backend" in
+  ic-core|ic-bare) ;;
+  *) exit 2 ;;
+esac
 export PATH="$root_home/bin:/usr/bin:/bin" ROOTSYS="$root_home"
 export LD_LIBRARY_PATH="$runtime/lib:$root_home/lib:$extra_libraries"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
@@ -22,4 +27,4 @@ export IC_RUNTIME_MANIFEST_SHA256
 IC_RUNTIME_MANIFEST_SHA256=$(sha256sum "$runtime/manifest.sha256" | cut -d' ' -f1)
 exec "$project/.cache/coffea-2026.4/bin/python" "$project/scripts/run_repair.py" \
     "$repair" "$checksum" "$index" "$attempt" "$runtime/project/scripts/native_range.py" \
-    "$runtime/bin/ic-core" "$project/.cache/published/cms" "$inventory" "$redirector"
+    "$runtime/bin/$backend" "$project/.cache/published/cms" "$inventory" "$redirector"
