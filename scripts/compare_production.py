@@ -55,7 +55,17 @@ def compare(reference, candidate, rtol=2e-6, atol=1e-8):
             if one.get(label, 0) != two.get(label, 0):
                 select_residuals.append(dict(process=process, variation=label,
                                              left=one.get(label, 0), right=two.get(label, 0)))
-    first_hist, second_hist = a['histograms'], b['histograms']
+    moments, failures = compare_histograms(a['histograms'], b['histograms'], rtol, atol)
+    return dict(matched=not (source_residuals or select_residuals or failures),
+                mass_contract=left['policy']['mass_contract'], files=left['files'], entries=left['entries'],
+                histogram_slices=left['histogram_slices'], moments=moments,
+                reference_histogram_sha256=left['histogram_sha256'],
+                candidate_histogram_sha256=right['histogram_sha256'], histogram_rtol=rtol, histogram_atol=atol,
+                max_absolute_source_gen_sumw=gen_max, source_residuals=source_residuals,
+                selection_residuals=select_residuals, histogram_residuals=failures)
+
+
+def compare_histograms(first_hist, second_hist, rtol, atol):
     if first_hist.keys() != second_hist.keys():
         raise ValueError('Output processes differ')
     moments = {key: dict(max_absolute=0., sum_absolute=0., unequal_bins=0, outside_tolerance=0)
@@ -81,22 +91,33 @@ def compare(reference, candidate, rtol=2e-6, atol=1e-8):
                 for i in np.flatnonzero(outside):
                     failures.append(dict(process=process, variation=label, moment=field, flow_index=int(i),
                                          left=float(x[i]), right=float(y[i])))
-    return dict(matched=not (source_residuals or select_residuals or failures),
-                mass_contract=left['policy']['mass_contract'], files=left['files'], entries=left['entries'],
-                histogram_slices=left['histogram_slices'], moments=moments,
-                reference_histogram_sha256=left['histogram_sha256'],
-                candidate_histogram_sha256=right['histogram_sha256'], histogram_rtol=rtol, histogram_atol=atol,
-                max_absolute_source_gen_sumw=gen_max, source_residuals=source_residuals,
-                selection_residuals=select_residuals, histogram_residuals=failures)
+    return moments, failures
 
+
+def compare_historical(reference, candidate, rtol=2e-6, atol=1e-8):
+    legacy = json.loads(reference.read_text())
+    current, results = read_result(candidate)
+    if (legacy['scope'] != 'complete pinned manifest' or current['scope'] != legacy['scope']
+            or legacy['files'] != current['files'] or legacy['events'] != current['entries']):
+        raise ValueError('Historical and common-contract production coverage differs')
+    moments, residuals = compare_histograms(legacy['histograms'], results['histograms'], rtol, atol)
+    return dict(historical=True, files=current['files'], entries=current['entries'],
+                histogram_slices=current['histogram_slices'], current_mass_contract=current['policy']['mass_contract'],
+                historical_merge_sha256=digest(reference), candidate_histogram_sha256=current['histogram_sha256'],
+                histogram_rtol=rtol, histogram_atol=atol, moments=moments, histogram_residuals=residuals)
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('reference', 'candidate', 'output'):
         p.add_argument(name, type=Path)
+    p.add_argument('--historical', action='store_true',
+                   help='Record differences from the legacy full native merge separately from same-contract parity')
     args = p.parse_args()
-    result = compare(args.reference, args.candidate)
+    result = (compare_historical if args.historical else compare)(args.reference, args.candidate)
     write_json(args.output, result)
+    if args.historical:
+        print(f"{result['files']} legacy sources, {len(result['histogram_residuals'])} weighted-bin residuals")
+        return
     print(f"{result['files']} files, {result['entries']} entries, {result['histogram_slices']} slices,"
           f" matched={result['matched']}")
     raise SystemExit(not result['matched'])

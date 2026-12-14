@@ -15,14 +15,20 @@ from compare_native_ranges import read
 
 def summarize(run):
     grouped = defaultdict(list)
+    incomplete = defaultdict(list)
     receipts = json.loads((run / 'matrix.json').read_text())['trials']
     for trial in receipts:
         size = int(trial['label'].split('-')[1])
+        if trial.get('returncode', 0) != 0:
+            incomplete[size].append(trial)
+            continue
         worker, root = read(run / trial['label'])
         grouped[size].append((worker, root, trial))
     reference = None
     records = []
     for size, rows in sorted(grouped.items()):
+        if size in incomplete:
+            continue
         domains = []
         outputs = {}
         counts = defaultdict(int)
@@ -72,7 +78,8 @@ def summarize(run):
             'root_file_bytes_read': sum(receipt['root_file_bytes_read'] for receipt, _, _ in rows),
             'peak_rss_kib': max(receipt['peak_rss_kib'] for receipt, _, _ in rows),
         })
-    return {'trial': run.name.removesuffix('.results'), 'records': records}
+    return {'trial': run.name.removesuffix('.results'), 'records': records,
+            'failed_configurations': dict(sorted(incomplete.items()))}
 
 
 def main():
