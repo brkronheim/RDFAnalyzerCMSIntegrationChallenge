@@ -73,16 +73,18 @@ def finish(args):
             raise ValueError('Native RNTuple recovery requires its sealed conversion ledger')
     convert = f' --converted {args.converted}' if args.converted else ''
     host_requirement = f'TARGET.Machine =!= "{args.exclude_machine}"' if args.exclude_machine else 'True'
+    rows_by_index = {row['index']: row for row in plan['shards']}
+    recovery_prefix = f'recovery-{plan_sha[:12]}' if 'parent_plan_sha256' in plan else 'recovery'
     for index, route in enumerate(retries):
         accepted = discover(plan, args.run)
         missing = [row['index'] for row in plan['shards'] if row['index'] not in accepted]
         if not missing:
             break
-        spec = args.run / f'recovery-{index}.json'
+        spec = args.run / f'{recovery_prefix}-{index}.json'
         record = ensure_spec(spec, dict(indices=missing, plan_sha256=plan_sha, route=route))
         if record['plan_sha256'] != plan_sha or record['route'] != route:
             raise ValueError('Recovery dispatch differs from the original source plan')
-        rows = [plan['shards'][i] for i in record['indices']]
+        rows = [rows_by_index[i] for i in record['indices']]
         queue = spec.with_suffix('.queue')
         queue.write_text(''.join(f"{row['index']} {row['job_sha256']}\n" for row in rows))
         cluster = dispatch(args, 'production_stage3.sub', spec, dict(

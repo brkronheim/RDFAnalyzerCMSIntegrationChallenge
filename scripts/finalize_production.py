@@ -191,7 +191,7 @@ def reduce(plan, run, inventory, output):
     if output.exists():
         raise FileExistsError(output)
     attempts = discover(plan, run)
-    missing = sorted(set(range(len(plan['shards']))) - attempts.keys())
+    missing = sorted({row['index'] for row in plan['shards']} - attempts.keys())
     if missing:
         raise ValueError(f'{len(missing)} jobs lack atomic acceptance')
     manifest_path = inventory / 'manifest.json'
