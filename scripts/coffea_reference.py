@@ -47,7 +47,7 @@ def configuration(args):
 
     settings = copy.deepcopy(config)
     general = settings["general"]
-    if args.omit_unused_ghosts:
+    if args.omit_unused_ghosts or args.derivative != "stock":
         if general.get("run_mva_training") or settings.get("mva"):
             raise ValueError("Ghost observables can only be omitted from the histogram-only route")
         settings["ghost_observables"] = []
@@ -68,6 +68,12 @@ def configuration(args):
     elif not general["run_corrections"]:
         raise ValueError("Upstream disabled corrections during configuration import")
 
+    if args.mass_contract == "binary64":
+        from mass_contract import binary64_mass
+
+        channel, = settings["channels"]
+        observable, = channel["observables"]
+        observable["function"] = binary64_mass
     result = Config(**load_config_with_restricted_cli(settings, []))
     for dataset in result.datasets.datasets:
         dataset.redirector = REDIRECTOR + "/"
@@ -159,6 +165,13 @@ def audit_histograms(histograms):
     return result
 
 
+def workshop_source_branches(is_data):
+    contract = json.loads((PROJECT / "config/read-branches.json").read_text())
+    return set(contract["all"]) | set(contract["data" if is_data else "corrected_mc"]) | {
+        "event", "run", "luminosityBlock", "Muon_charge",
+    }
+
+
 def run_range(args, config, output_manager, datasets, manifest):
     import uproot
     from coffea.processor import IterativeExecutor
@@ -170,10 +183,24 @@ def run_range(args, config, output_manager, datasets, manifest):
     if lfn not in sample["lfns"]:
         raise ValueError(f"{lfn} is not in {args.sample}")
     url = args.redirector.rstrip("/") + "/" + lfn
+    if args.local_input:
+        from input_delivery import local_path
+
+        url = local_path(args.local_input, lfn)
+    if args.rntuple_pair:
+        witness = json.loads(args.rntuple_pair.read_text())
+        products = {item["product"]: item for item in witness["inputs"]}
+        if (witness["different_fields"] or witness["missing_fields"] or not witness["same_tree_entry_count"]
+                or products["ttree"]["lfn"] != lfn or Path(products["rntuple"]["lfn"]).name != Path(lfn).name):
+            raise ValueError("RNTuple comparison requires an accepted branch-level source witness")
+        url = args.redirector.rstrip("/") + "/" + products["rntuple"]["lfn"]
     started = time.perf_counter()
     with uproot.open(url, timeout=25) as source:
         file_entries = source[sample["tree"]].num_entries
         file_uuid = source.file.uuid.bytes
+        product = source[sample["tree"]].classname
+    if args.rntuple_pair and (product != "ROOT::RNTuple" or file_entries != products["ttree"]["tree_entries"]):
+        raise ValueError("The requested RNTuple product changed since branch qualification")
     inspect_seconds = time.perf_counter() - started
     stop = file_entries if args.stop is None else args.stop
     if not 0 <= args.start < stop <= file_entries:
@@ -196,43 +223,69 @@ def run_range(args, config, output_manager, datasets, manifest):
     }
     item = WorkItem(dataset=args.sample, filename=url, treename=sample["tree"],
                     entrystart=args.start, entrystop=stop, fileuuid=file_uuid)
+    chunk = args.iterative_chunk_size if args.executor == "iterative" else args.chunk_size
+    workitems = [item] if chunk is None else [
+        WorkItem(dataset=item.dataset, filename=item.filename, treename=item.treename,
+                 entrystart=first, entrystop=min(first + chunk, item.entrystop), fileuuid=item.fileuuid)
+        for first in range(item.entrystart, item.entrystop, chunk)]
     if args.workload in ("weight-only", "kinematic-only", "mixed"):
         from variations import restrict_coffea
 
         if not sample["metadata"]["is_data"]:
             restrict_coffea(config, systematic_contract(config), sample["metadata"]["year"],
                             args.workload, args.mixed_states)
+    if args.skim_only:
+        config.general.run_analysis = False
+        config.general.run_histogramming = False
+    projected = []
     cpu_start = time.process_time()
     wall_start = time.perf_counter()
     runner = f"upstream-coffea-runner-{args.executor}"
+    processor = None
+    if (args.derivative != "stock" or args.profile_execution) and args.executor != "dask-awkward":
+        from coffea_selective import SelectiveProcessor
+
+        processor = SelectiveProcessor(config, output_manager, {args.sample: metadata},
+                                       args.derivative, args.profile_execution,
+                                       args.audit_variation if args.audit_events else None)
+        runner = f"coffea-{args.derivative}-{args.executor}"
     if args.executor == "iterative":
-        processor = None
-        if args.audit_events:
+        if args.audit_events and args.derivative == "stock":
             from coffea_audit import AuditingProcessor
             processor = AuditingProcessor(config, output_manager, {args.sample: metadata}, args.audit_variation)
-        output, report = run_processor_workflow(
-            config=config, output_manager=output_manager,
-            metadata_lookup={args.sample: metadata}, workitems=[item],
-            executor=IterativeExecutor(status=False), processor=processor, skipbadfiles=False,
-        )
+        if args.project_branches:
+            from coffea.nanoevents import NanoAODSchema
+            from coffea.processor import Runner
+            from intccms.analysis.processors import SkimAndAnalyseProcessor
+
+            projected = sorted(workshop_source_branches(metadata["is_data"]))
+            runner = f"coffea-{args.derivative}-virtual-projected"
+            if processor is None:
+                processor = SkimAndAnalyseProcessor(config, output_manager, {args.sample: metadata})
+            execute = Runner(executor=IterativeExecutor(status=False), schema=NanoAODSchema,
+                             savemetrics=True, skipbadfiles=False)
+            output, report = execute(workitems, processor_instance=processor,
+                                     iteritems_options={"filter_name": projected})
+        else:
+            output, report = run_processor_workflow(
+                config=config, output_manager=output_manager,
+                metadata_lookup={args.sample: metadata}, workitems=workitems,
+                executor=IterativeExecutor(status=False), processor=processor, skipbadfiles=False,
+            )
     else:
         from coffea.processor import DaskExecutor
         from coffea_dask import client_for, execute_projected
 
         with client_for(args) as client:
             if args.executor == "dask-awkward":
-                runner = "coffea-projected-dask-awkward-upstream-partitions"
+                runner = f"coffea-projected-dask-awkward-{args.derivative}-partitions"
                 output, report = execute_projected(
                     args, config, output_manager, {args.sample: metadata}, item, client,
                 )
             else:
-                workitems = [WorkItem(dataset=item.dataset, filename=item.filename, treename=item.treename,
-                                      entrystart=first, entrystop=min(first + args.chunk_size, item.entrystop),
-                                      fileuuid=item.fileuuid)
-                             for first in range(item.entrystart, item.entrystop, args.chunk_size)]
                 output, report = run_processor_workflow(
                     config=config, output_manager=output_manager,
-                    metadata_lookup={args.sample: metadata}, workitems=workitems,
+                    metadata_lookup={args.sample: metadata}, workitems=workitems, processor=processor,
                     executor=DaskExecutor(client=client, treereduction=8, retries=0, status=False),
                     skipbadfiles=False,
                 )
@@ -257,10 +310,22 @@ def run_range(args, config, output_manager, datasets, manifest):
         "backend": runner,
         "executor_scope": "external-dask-workers" if args.scheduler_address else "one-process",
         "dask_worker_threads_requested": args.workers if args.executor != "iterative" else 0,
-        "projected_branches": report.get("projected_branches", []),
+        "iterative_chunk_size": args.iterative_chunk_size,
+        "projected_branches": report.get("projected_branches", projected),
+        "materialized_buffers": sorted(metrics.get("columns", [])),
+        "stage": "initial-skim-only" if args.skim_only else "histogram-production",
         "workload": args.workload,
-        "ghost_observables_enabled": not args.omit_unused_ghosts,
+        "mass_contract": args.mass_contract,
+        "ghost_observables_enabled": bool(config.ghost_observables),
+        "derivative": args.derivative,
+        "reference_driver_sha256": digest(Path(__file__)),
+        "derivative_sha256": (digest(PROJECT / "scripts/coffea_selective.py")
+                              if args.derivative != "stock" else None),
+        "execution_profile": output.get("execution_profile"),
         "upstream_revision": manifest["upstream_revision"],
+        "input_delivery": "verified-local-copy" if args.local_input else "remote",
+        "input_product": product,
+        "rntuple_pair_sha256": digest(args.rntuple_pair) if args.rntuple_pair else None,
         "payload_receipt_sha256": digest(PROJECT / "config/payloads-cvmfs.json"),
         "environment": {
             name: importlib.metadata.version(name) for name in (
@@ -297,13 +362,22 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workload", choices=(*COHORT_WORKLOADS, "uncorrected-nominal"),
                         default="nominal")
+    parser.add_argument("--mass-contract", choices=("legacy", "binary64"), default="legacy")
+    parser.add_argument("--project-branches", action="store_true",
+                        help="Apply the pinned workshop branch declaration to the virtual NanoEvents form")
+    parser.add_argument("--skim-only", action="store_true", help="Run the original first-stage skim and counts")
     parser.add_argument("--sample", help="Dataset key, omit to extract the manifest and systematic inventory")
     parser.add_argument("--log-level", choices=("WARNING", "INFO"), default="WARNING")
     parser.add_argument("--executor", choices=("iterative", "dask", "dask-awkward"),
                         default="iterative")
+    parser.add_argument("--derivative", choices=("stock", "ghosts", "copies", "invariant", "reuse", "selective",
+                                                 "domain", "ordered", "batched", "packed"),
+                        default="stock")
+    parser.add_argument("--profile-execution", action="store_true")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--scheduler-address")
     parser.add_argument("--chunk-size", type=int, default=500000)
+    parser.add_argument("--iterative-chunk-size", type=int, help="Split a sealed source range within a worker")
     parser.add_argument("--mixed-states", type=int, choices=(8, 16, 32), default=8)
     parser.add_argument("--lfn")
     parser.add_argument("--audit-events", action="store_true")
@@ -314,20 +388,36 @@ def main():
     parser.add_argument("--stop", type=int)
     parser.add_argument("--normalization-events", type=int)
     parser.add_argument("--normalization-scope", choices=("complete pinned sample", "explicit cohort normalization"))
+    parser.add_argument("--local-input", type=Path, help="Verified scratch input receipt")
+    parser.add_argument("--rntuple-pair", type=Path, help="Verified original and converted input witness")
     parser.add_argument("--redirector", default=REDIRECTOR)
     args = parser.parse_args()
     if args.normalization_scope and args.normalization_events is None:
         raise ValueError("Explicit normalization scope requires a denominator")
     if args.workers < 1 or args.chunk_size < 1:
         raise ValueError("Workers and chunk size must be positive")
+    if args.iterative_chunk_size is not None and (args.iterative_chunk_size < 1 or args.executor != "iterative"):
+        raise ValueError("An explicit iterative chunk size requires the iterative executor and a positive count")
     if args.audit_events and (not args.sample or args.executor != "iterative"):
         raise ValueError("Selected-event audit requires an iterative reference range")
+    if args.audit_events and args.profile_execution:
+        raise ValueError("Use upstream event audit or execution profiling independently")
+    if args.profile_execution and args.executor != "iterative":
+        raise ValueError("Instrumented Python dispatch requires an isolated iterative process")
+    if args.project_branches and args.executor != "iterative":
+        raise ValueError("Virtual source projection requires the iterative executor")
+    if args.skim_only and (args.audit_events or not args.sample):
+        raise ValueError("The skim control needs a sample and has no channel event audit")
+    if args.rntuple_pair and (args.local_input or args.executor != "iterative"):
+        raise ValueError("The qualified RNTuple witness uses an iterative remote source")
     if args.audit_variation and not args.audit_events:
         raise ValueError("Explicit audit variations require --audit-events")
     if args.scheduler_address and args.executor == "iterative":
         raise ValueError("A Dask scheduler requires a Dask executor")
     args.source = args.source.resolve(strict=True)
     args.output = args.output.resolve()
+    if args.rntuple_pair:
+        args.rntuple_pair = args.rntuple_pair.resolve(strict=True)
     args.output.mkdir(parents=True, exist_ok=False)
     revision = PINS["upstream"][args.pin]["revision"]
     if args.workload != "uncorrected-nominal":

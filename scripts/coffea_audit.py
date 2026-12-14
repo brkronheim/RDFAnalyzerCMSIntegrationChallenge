@@ -8,6 +8,23 @@ from intccms.analysis.processors import SkimAndAnalyseProcessor
 from intccms.utils.functors import ObservableExecutor, SelectionExecutor
 
 
+def append_rows(destination, variation, entries, selected, collections, masses, weights, components):
+    fields = {
+        "entry": entries, "event": selected["event"],
+        "run": selected["run"], "lumi": selected["luminosityBlock"],
+        "muons": collections["Muon"].ic_source_index,
+        "jets": collections["Jet"].ic_source_index,
+        "fatjets": collections["FatJet"].ic_source_index,
+        "jet_pt": collections["Jet"].pt,
+        "mass": masses, "weight": weights,
+    }
+    names = list(fields)
+    arrays = [ak.to_list(fields[name]) for name in names]
+    arrays.append(list(zip(*(ak.to_list(component) for component in components), strict=True)))
+    for values in zip(*arrays, strict=True):
+        destination.append(dict(zip([*names, "weights"], values, strict=True), variation=variation))
+
+
 class AuditingAnalysis(CMSAnalysis):
     def get_object_copies(self, events):
         objects = super().get_object_copies(events)
@@ -47,20 +64,9 @@ class AuditingAnalysis(CMSAnalysis):
         while len(components) < 6:
             components.append(ak.ones_like(gen, dtype=np.float64))
 
-        fields = {
-            "entry": selected.ic_source_entry, "event": selected.event,
-            "run": selected.run, "lumi": selected.luminosityBlock,
-            "muons": collections["Muon"].ic_source_index,
-            "jets": collections["Jet"].ic_source_index,
-            "fatjets": collections["FatJet"].ic_source_index,
-            "jet_pt": collections["Jet"].pt,
-            "mass": masses, "weight": weights,
-        }
-        names = list(fields)
-        arrays = [ak.to_list(fields[name]) for name in names]
-        arrays.append(list(zip(*(ak.to_list(component) for component in components), strict=True)))
-        for values in zip(*arrays, strict=True):
-            self.audit_rows.append(dict(zip([*names, "weights"], values, strict=True), variation=variation))
+        append_rows(self.audit_rows, variation, selected.ic_source_entry, selected, collections,
+                    masses, weights, components)
+
 
 
 class AuditingProcessor(SkimAndAnalyseProcessor):

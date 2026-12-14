@@ -17,6 +17,11 @@ def main():
     parser.add_argument("index", type=int)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--derivative", default="stock")
+    parser.add_argument("--redirector", default="root://cmsxrootd.fnal.gov")
+    parser.add_argument("--iterative-chunk-size", type=int)
+    parser.add_argument("--skip-accepted", type=Path, help="JSON list of accepted source identities")
+    parser.add_argument("--only", action="append", help="Retry only these sealed source identities")
     args = parser.parse_args()
     if digest(args.plan) != args.sha256:
         raise ValueError("Coffea cohort plan checksum changed")
@@ -24,9 +29,12 @@ def main():
     if not 0 <= args.index < len(plan["shards"]):
         raise ValueError("Unknown cohort shard")
     shard = plan["shards"][args.index]
-    args.output.mkdir(parents=True, exist_ok=False)
+    args.output.mkdir(parents=True, exist_ok=True)
     results = []
+    accepted = set(json.loads(args.skip_accepted.read_text())) if args.skip_accepted else set()
     for row in shard["ranges"]:
+        if row["identity"] in accepted or (args.only and row["identity"] not in args.only):
+            continue
         out = args.output / row["identity"]
         command = [sys.executable, PROJECT / "scripts/coffea_reference.py",
                    "--pin", "chep-era", "--source", args.source, "--output", out,
@@ -34,7 +42,10 @@ def main():
                    "--start", str(row["entry_start"]), "--stop", str(row["entry_stop"]),
                    "--normalization-events", str(row["normalization"]["entries"]),
                    "--normalization-scope", row["normalization"]["scope"],
-                   "--workload", "configured-systematics"]
+                   "--workload", "configured-systematics", "--derivative", args.derivative,
+                   "--redirector", args.redirector]
+        if args.iterative_chunk_size is not None:
+            command.extend(("--iterative-chunk-size", str(args.iterative_chunk_size)))
         result = subprocess.run(command)
         results.append({"identity": row["identity"], "status": result.returncode})
     write_json(args.output / "shard.json", {

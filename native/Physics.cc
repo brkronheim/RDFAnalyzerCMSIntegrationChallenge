@@ -87,6 +87,7 @@ Settings::Settings(const Tree &tree)
       corrections(tree.get<bool>("corrections")), auditEvents(tree.get<bool>("audit_events", false)),
       wholeFile(tree.get<bool>("whole_file", false)),
       profileGraph(tree.get<bool>("profile_graph", false)),
+      binary64Mass(tree.get<std::string>("mass_contract", "legacy") == "binary64"),
       bins(tree.get<int>("mass_axis.bins")),
       lowEdge(tree.get<double>("mass_axis.lower")), highEdge(tree.get<double>("mass_axis.upper")),
       selection(tree.get_child("selection")) {
@@ -229,6 +230,30 @@ double mass(const IndexArray &muon, const IndexArray &jet, const IndexArray &fat
   const auto b = vector(fatJetPt[f], fatJetEta[f], fatJetPhi[f], fatJetMass[f]);
   const auto c = vector(jetPt[j], jetEta[j], jetPhi[j], jetMass[j]);
   const auto d = vector(metPt, 0.f, metPhi, 0.f);
+  const double px = (a.px + b.px) + c.px + d.px;
+  const double py = (a.py + b.py) + c.py + d.py;
+  const double pz = (a.pz + b.pz) + c.pz;
+  const double energy = (a.energy + b.energy) + c.energy + d.energy;
+  const double squared = energy * energy - (px * px + py * py + pz * pz);
+  return std::copysign(std::sqrt(std::abs(squared)), squared);
+}
+
+double massBinary64(const IndexArray &muon, const IndexArray &jet, const IndexArray &fatJet,
+            const FloatArray &muonPt, const FloatArray &muonEta, const FloatArray &muonPhi,
+            const FloatArray &muonMass, const DoubleArray &jetPt, const FloatArray &jetEta,
+            const FloatArray &jetPhi, const FloatArray &jetMass, const FloatArray &fatJetPt,
+            const FloatArray &fatJetEta, const FloatArray &fatJetPhi, const FloatArray &fatJetMass,
+            float metPt, float metPhi) {
+  const auto m = muon.front(), f = fatJet.front(), j = jet.front();
+  const auto make = [](double pt, double eta, double phi, double mass) {
+    const double z = pt * std::sinh(eta);
+    return P4<double>{pt * std::cos(phi), pt * std::sin(phi), z,
+                      std::sqrt(pt * pt + z * z + mass * mass)};
+  };
+  const auto a = make(muonPt[m], muonEta[m], muonPhi[m], muonMass[m]);
+  const auto b = make(fatJetPt[f], fatJetEta[f], fatJetPhi[f], fatJetMass[f]);
+  const auto c = make(jetPt[j], jetEta[j], jetPhi[j], jetMass[j]);
+  const auto d = make(metPt, 0., metPhi, 0.);
   const double px = (a.px + b.px) + c.px + d.px;
   const double py = (a.py + b.py) + c.py + d.py;
   const double pz = (a.pz + b.pz) + c.pz;

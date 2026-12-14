@@ -17,7 +17,7 @@ Results coreGraph(Analyzer &analyzer, const Settings &settings,
   }
   analyzer.Define("ic_jets", selectedJets(settings.selection), jetInputs);
   analyzer.Define("ic_acceptance", passesJets(settings.selection), {"ic_jets", "Jet_btagDeepB"});
-  analyzer.Define("ic_mass", mass, massInputs);
+  analyzer.Define("ic_mass", settings.binary64Mass ? massBinary64 : mass, massInputs);
 
   std::string weightColumn = "ic_gen_norm";
   if (calibrations) {

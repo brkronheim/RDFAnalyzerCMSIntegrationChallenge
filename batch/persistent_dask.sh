@@ -11,6 +11,11 @@ test -r "${X509_USER_PROXY:?Missing delegated CMS proxy}"
 test -r "$private/ca.pem"
 environment="$project/.cache/coffea-2026.11/bin"
 source="$project/.cache/upstream/cms"
+worker_lifetime=14m
+if [[ "$matrix" == stage2* ]]; then
+    source="$project/.cache/published/cms"
+    worker_lifetime=24m
+fi
 export PATH="$environment:/usr/bin:/bin" PYTHONPATH="$project/scripts:$source:$source/src"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 export XRD_LOGLEVEL=Error XRD_REQUESTTIMEOUT=25 XRD_CONNECTIONWINDOW=10 XRD_CONNECTIONRETRY=1
@@ -23,6 +28,7 @@ scratch=$PWD
 mkdir "$scratch/results"
 cd "$source"
 hostname -f
+lscpu > "$scratch/results/cpu-topology.txt"
 if [[ "$role" == worker ]]; then
     for attempt in {1..90}; do
         if [[ -s "$scheduler_file" ]]; then break; fi
@@ -32,7 +38,7 @@ if [[ "$role" == worker ]]; then
     exec dask worker --scheduler-file "$scheduler_file" --protocol tls \
         --tls-ca-file "$private/ca.pem" --tls-cert "$private/worker.pem" --tls-key "$private/worker-key.pem" \
         --nworkers 1 --nthreads 1 --no-nanny --no-dashboard --dashboard-address 127.0.0.1:0 \
-        --memory-limit 2800MiB --death-timeout 180 --lifetime 14m --local-directory "$scratch"
+        --memory-limit 2800MiB --death-timeout 180 --lifetime "$worker_lifetime" --local-directory "$scratch"
 fi
 
 [[ "$role" == scheduler ]]
@@ -50,6 +56,20 @@ done
 address=$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["address"])' "$scheduler_file")
 [[ "$address" == tls://* ]]
 case "$matrix" in
+  stage2*)
+    lanes=(virtual-stock awkward-stock awkward-ordered)
+    source_args=()
+    if [[ "$matrix" == stage2-awkward ]]; then
+        lanes=(awkward-stock awkward-ordered)
+    fi
+    if [[ "$matrix" == stage2-direct-xrootd ]]; then
+        lanes=(awkward-stock awkward-ordered)
+        source_args=(--redirector root://cms-xrd-global.cern.ch --xrootd-source)
+    fi
+    python "$project/scripts/stage2_dask.py" "$sample" "$source" "$scratch/results/lanes" "$address" \
+        --workers "$worker_count" "${source_args[@]}" --lanes "${lanes[@]}"
+    trials=()
+    ;;
   workloads) trials=(nominal:dask-awkward configured-systematics:dask-awkward) ;;
   executors) trials=(configured-systematics:dask-awkward configured-systematics:dask) ;;
   virtual) trials=(configured-systematics:dask) ;;

@@ -24,15 +24,21 @@ def client_for(args):
 
 
 class ProcessorPlugin(WorkerPlugin):
-    def __init__(self, config, output_manager, metadata):
+    def __init__(self, config, output_manager, metadata, derivative="stock"):
         self.config = config
         self.output_manager = output_manager
         self.metadata = metadata
+        self.derivative = derivative
 
     def setup(self, worker):
         from intccms.analysis.processors import SkimAndAnalyseProcessor
 
-        self.processor = SkimAndAnalyseProcessor(self.config, self.output_manager, self.metadata)
+        if self.derivative == "stock":
+            self.processor = SkimAndAnalyseProcessor(self.config, self.output_manager, self.metadata)
+        else:
+            from coffea_selective import SelectiveProcessor
+
+            self.processor = SelectiveProcessor(self.config, self.output_manager, self.metadata, self.derivative)
         self.lock = Lock()
 
 
@@ -44,6 +50,20 @@ def process_partition(events, plugin_name):
         return processor.process(events)
 
 
+def projected_branches(config, data):
+    # Upstream declares the narrow NanoAOD data dependencies in the preprocess config.
+    # Include the counts needed by NanoAODSchema to construct each jagged collection.
+    branches = set()
+    for collection, names in config.preprocess.branches.items():
+        excluded = config.preprocess.mc_branches.get(collection, []) if data else []
+        for field in names:
+            if field not in excluded:
+                branches.add(field if collection == "event" else f"{collection}_{field}")
+        if collection in ("Muon", "Jet", "FatJet"):
+            branches.add(f"n{collection}")
+    return branches
+
+
 def execute_projected(args, config, output_manager, metadata, item, client):
     import dask
     import dask_awkward as dak
@@ -52,16 +72,7 @@ def execute_projected(args, config, output_manager, metadata, item, client):
     from intccms.analysis.processors import SkimAndAnalyseProcessor
 
     sample = metadata[item.dataset]
-    # Upstream declares the narrow NanoAOD data dependencies in the preprocess config.
-    # Include the counts needed by NanoAODSchema to construct each jagged collection.
-    branches = set()
-    for collection, names in config.preprocess.branches.items():
-        excluded = config.preprocess.mc_branches.get(collection, []) if sample["is_data"] else []
-        for field in names:
-            if field not in excluded:
-                branches.add(field if collection == "event" else f"{collection}_{field}")
-        if collection in ("Muon", "Jet", "FatJet"):
-            branches.add(f"n{collection}")
+    branches = projected_branches(config, sample["is_data"])
     steps = [
         [entry, min(entry + args.chunk_size, item.entrystop)]
         for entry in range(item.entrystart, item.entrystop, args.chunk_size)
@@ -76,7 +87,7 @@ def execute_projected(args, config, output_manager, metadata, item, client):
         raise RuntimeError("The pinned Dask-Awkward source ranges were not materialized in the graph")
 
     name = "ic-reference-" + uuid4().hex
-    client.register_plugin(ProcessorPlugin(config, output_manager, metadata), name=name)
+    client.register_plugin(ProcessorPlugin(config, output_manager, metadata, args.derivative), name=name)
     try:
         from distributed import get_task_stream
 

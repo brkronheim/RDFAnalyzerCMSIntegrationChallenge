@@ -78,7 +78,7 @@ Results bareGraph(Node base, const Settings &settings,
     auto inputs = massInputs;
     inputs[1] = jets;
     inputs[7] = pt;
-    return node.Define(observable, mass, inputs);
+    return node.Define(observable, settings.binary64Mass ? massBinary64 : mass, inputs);
   };
   auto nominal = addGeometry(base, "ic_jet_pt", "ic_jets", "ic_mass");
   if (calibrations)

@@ -10,7 +10,7 @@ import numpy as np
 from coffea_reference import digest, write_json
 
 IDENTITY = ("sample", "lfn", "entry_start", "entry_stop", "normalization", "workload",
-            "payload_receipt_sha256", "processed_events", "skimmed_events")
+            "upstream_revision", "payload_receipt_sha256", "processed_events", "skimmed_events")
 
 
 def read_result(directory):
@@ -27,6 +27,8 @@ def compare(reference_path, candidate_path, rtol=2e-6, atol=1e-8):
     for field in IDENTITY:
         if reference[field] != candidate[field]:
             raise ValueError(f"Mismatched source or workload field {field}")
+    if reference.get("mass_contract", "legacy") != candidate.get("mass_contract", "legacy"):
+        raise ValueError("Histogram receipts use different numerical mass contracts")
     if expected.keys() != returned.keys():
         raise ValueError("Histogram regions differ")
     differences = {"sumw": 0.0, "sumw2": 0.0}

@@ -40,6 +40,7 @@ def main():
     parser.add_argument("--redirector", default="root://cmsxrootd.fnal.gov")
     parser.add_argument("--data", action="store_true")
     parser.add_argument("--uproot-step", type=int, default=100000)
+    parser.add_argument("--local-input", type=Path, help="Verified scratch input receipt")
     args = parser.parse_args()
     args.output.mkdir(parents=True)
     source = json.loads(args.range_receipt.read_text())
@@ -48,6 +49,12 @@ def main():
     config = {"branches": branches["all"] + branches["data" if args.data else "corrected_mc"]}
     ranges = [{"source": args.redirector.rstrip("/") + "/" + row["lfn"],
                "entry_start": row["entry_start"], "entry_stop": row["entry_stop"]} for row in sources]
+    if args.local_input:
+        from input_delivery import local_path
+
+        if len(ranges) != 1:
+            raise ValueError("A local checksum witness covers one file")
+        ranges[0]["source"] = local_path(args.local_input, sources[0]["lfn"])
     if len(ranges) > 1:
         config["ranges"] = ranges
         orders = (("root-basket-cache", "root-async-open"), ("root-async-open", "root-basket-cache"))

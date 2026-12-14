@@ -67,7 +67,7 @@ struct Settings {
   std::string jec, pileup, muon, btag, lumiMask;
   unsigned long long start, stop;
   double normalization;
-  bool data, corrections, auditEvents, wholeFile, profileGraph;
+  bool data, corrections, auditEvents, wholeFile, profileGraph, binary64Mass;
   int bins;
   double lowEdge, highEdge;
   Selection selection;
@@ -104,6 +104,12 @@ private:
 };
 
 double mass(const IndexArray &muon, const IndexArray &jet, const IndexArray &fatJet,
+            const FloatArray &muonPt, const FloatArray &muonEta, const FloatArray &muonPhi,
+            const FloatArray &muonMass, const DoubleArray &jetPt, const FloatArray &jetEta,
+            const FloatArray &jetPhi, const FloatArray &jetMass, const FloatArray &fatJetPt,
+            const FloatArray &fatJetEta, const FloatArray &fatJetPhi, const FloatArray &fatJetMass,
+            float metPt, float metPhi);
+double massBinary64(const IndexArray &muon, const IndexArray &jet, const IndexArray &fatJet,
             const FloatArray &muonPt, const FloatArray &muonEta, const FloatArray &muonPhi,
             const FloatArray &muonMass, const DoubleArray &jetPt, const FloatArray &jetEta,
             const FloatArray &jetPhi, const FloatArray &jetMass, const FloatArray &fatJetPt,

@@ -36,7 +36,8 @@ def source_records(directory, manifest, checksum):
     return records
 
 
-def make_plan(manifest, checksum, records, sample_keys, target, allow_cohort, files_per_sample=None, max_files_per_shard=60):
+def make_plan(manifest, checksum, records, sample_keys, target, allow_cohort, files_per_sample=None,
+              max_files_per_shard=60, selection=None):
     shards = []
     coverage = []
     for key in sample_keys:
@@ -51,6 +52,10 @@ def make_plan(manifest, checksum, records, sample_keys, target, allow_cohort, fi
                 raise ValueError(f"Verified metadata for {len(accepted)}/{len(expected_paths)} files in {key}")
             scope = "explicit cohort normalization"
         normalization_entries = sum(records[key, lfn]["entries"] for lfn in accepted)
+        if selection is not None:
+            accepted = [lfn for lfn in accepted if (key, lfn) in selection]
+            if not accepted:
+                raise ValueError(f"Stratified cohort omitted {key}")
         if files_per_sample is not None and len(accepted) > files_per_sample:
             accepted = accepted[:files_per_sample]
         entries = sum(records[key, lfn]["entries"] for lfn in accepted)

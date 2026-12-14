@@ -22,6 +22,8 @@ def compare(reference_dir, candidate_dir, rtol=2e-6, atol=1e-8):
     for key in IDENTITY:
         if reference[key] != candidate[key]:
             raise ValueError(f"Unmatched receipt field {key}: {reference[key]} vs {candidate[key]}")
+    if reference.get("mass_contract", "legacy") != candidate.get("mass_contract", "legacy"):
+        raise ValueError("Histogram receipts use different numerical mass contracts")
     if reference["status"] != candidate["status"] or reference["status"] != "success":
         raise ValueError("Both workers must have succeeded")
     histogram_file = reference_dir / "histograms.json"

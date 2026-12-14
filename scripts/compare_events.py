@@ -35,13 +35,17 @@ def main():
     parser.add_argument("reference", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--candidate-format", choices=("native", "coffea"), default="native")
     args = parser.parse_args()
     ref = json.loads((args.reference / "receipt.json").read_text())
     cand = json.loads((args.candidate / "receipt.json").read_text())
     if any(ref[key] != cand[key] for key in IDENTITY):
         raise ValueError("Receipts describe different source populations")
     reference = read_rows(args.reference / "events.jsonl", ref)
-    candidate = read_rows(args.candidate / "native/events.jsonl", cand)
+    if ref.get("mass_contract", "legacy") != cand.get("mass_contract", "legacy"):
+        raise ValueError("Event receipts use different numerical mass contracts")
+    candidate_path = "events.jsonl" if args.candidate_format == "coffea" else "native/events.jsonl"
+    candidate = read_rows(args.candidate / candidate_path, cand)
     missing = sorted(reference.keys() - candidate.keys())
     extra = sorted(candidate.keys() - reference.keys())
     differences = []
