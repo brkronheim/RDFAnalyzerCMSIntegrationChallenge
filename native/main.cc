@@ -4,6 +4,8 @@
 #include "CoreGraph.h"
 #include <GitVersion.h>
 #include <analyzer.h>
+#else
+#include <ROOT/RNTupleDS.hxx>
 #endif
 #include <TFile.h>
 #include <ROOT/RDFHelpers.hxx>
@@ -81,7 +83,9 @@ int main(int argc, char **argv) try {
     throw std::runtime_error("Core SDK revision mismatch");
 #else
   const std::string backend = "direct-rdataframe";
-  ROOT::RDataFrame frame("Events", settings.source);
+  auto frame = tree.get<std::string>("input_product", "TTree") == "ROOT::RNTuple"
+      ? ROOT::RDF::FromRNTuple("Events", settings.source)
+      : ROOT::RDataFrame("Events", settings.source);
   ic::Node source = frame;
   auto graph = ic::prepareInputs(source, settings);
   auto results = ic::bareGraph(ic::nominalFactors(graph.fixed, calibrations), settings, calibrations);

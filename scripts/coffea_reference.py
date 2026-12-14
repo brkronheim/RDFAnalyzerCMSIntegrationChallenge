@@ -172,6 +172,16 @@ def workshop_source_branches(is_data):
     }
 
 
+def rntuple_product(witness_file, lfn):
+    witness = json.loads(witness_file.read_text())
+    products = {item["product"]: item for item in witness["inputs"]}
+    ttree, rntuple = products["ttree"], products["rntuple"]
+    if (witness["different_fields"] or witness["missing_fields"] or not witness["same_tree_entry_count"]
+            or ttree["lfn"] != lfn or Path(rntuple["lfn"]).name != Path(lfn).name):
+        raise ValueError("RNTuple comparison requires an accepted branch-level source witness")
+    return rntuple
+
+
 def run_range(args, config, output_manager, datasets, manifest):
     import uproot
     from coffea.processor import IterativeExecutor
@@ -188,18 +198,14 @@ def run_range(args, config, output_manager, datasets, manifest):
 
         url = local_path(args.local_input, lfn)
     if args.rntuple_pair:
-        witness = json.loads(args.rntuple_pair.read_text())
-        products = {item["product"]: item for item in witness["inputs"]}
-        if (witness["different_fields"] or witness["missing_fields"] or not witness["same_tree_entry_count"]
-                or products["ttree"]["lfn"] != lfn or Path(products["rntuple"]["lfn"]).name != Path(lfn).name):
-            raise ValueError("RNTuple comparison requires an accepted branch-level source witness")
-        url = args.redirector.rstrip("/") + "/" + products["rntuple"]["lfn"]
+        converted = rntuple_product(args.rntuple_pair, lfn)
+        url = args.redirector.rstrip("/") + "/" + converted["lfn"]
     started = time.perf_counter()
     with uproot.open(url, timeout=25) as source:
         file_entries = source[sample["tree"]].num_entries
         file_uuid = source.file.uuid.bytes
         product = source[sample["tree"]].classname
-    if args.rntuple_pair and (product != "ROOT::RNTuple" or file_entries != products["ttree"]["tree_entries"]):
+    if args.rntuple_pair and (product != "ROOT::RNTuple" or file_entries != converted["tree_entries"]):
         raise ValueError("The requested RNTuple product changed since branch qualification")
     inspect_seconds = time.perf_counter() - started
     stop = file_entries if args.stop is None else args.stop
@@ -257,8 +263,11 @@ def run_range(args, config, output_manager, datasets, manifest):
             from coffea.nanoevents import NanoAODSchema
             from coffea.processor import Runner
             from intccms.analysis.processors import SkimAndAnalyseProcessor
+            from coffea_dask import projected_branches
 
-            projected = sorted(workshop_source_branches(metadata["is_data"]))
+            is_data = metadata["is_data"]
+            projected = sorted(projected_branches(config, is_data) if config.ghost_observables
+                               else workshop_source_branches(is_data))
             runner = f"coffea-{args.derivative}-virtual-projected"
             if processor is None:
                 processor = SkimAndAnalyseProcessor(config, output_manager, {args.sample: metadata})

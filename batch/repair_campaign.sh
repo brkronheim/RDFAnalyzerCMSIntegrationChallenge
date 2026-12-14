@@ -21,10 +21,14 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THRE
 export XRD_LOGLEVEL=Error XRD_REQUESTTIMEOUT=30 XRD_CONNECTIONWINDOW=12 XRD_CONNECTIONRETRY=1
 test -r "${X509_USER_PROXY:?Missing delegated proxy}"
 (cd "$runtime" && sha256sum --check --status manifest.sha256)
-export IC_ANALYSIS_REVISION
-IC_ANALYSIS_REVISION=$(cat "$runtime/analysis-revision.txt")
+driver="$project"
+if test -r "$runtime/analysis-revision.txt"; then
+    export IC_ANALYSIS_REVISION
+    IC_ANALYSIS_REVISION=$(cat "$runtime/analysis-revision.txt")
+    driver="$runtime/project"
+fi
 export IC_RUNTIME_MANIFEST_SHA256
 IC_RUNTIME_MANIFEST_SHA256=$(sha256sum "$runtime/manifest.sha256" | cut -d' ' -f1)
 exec "$project/.cache/coffea-2026.4/bin/python" "$project/scripts/run_repair.py" \
-    "$repair" "$checksum" "$index" "$attempt" "$runtime/project/scripts/native_range.py" \
+    "$repair" "$checksum" "$index" "$attempt" "$driver/scripts/native_range.py" \
     "$runtime/bin/$backend" "$project/.cache/published/cms" "$inventory" "$redirector"

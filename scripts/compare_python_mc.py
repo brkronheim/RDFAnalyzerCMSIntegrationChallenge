@@ -50,6 +50,8 @@ def main():
             if selected != native['selected_by_variation'].get(label, native['selected_by_variation']['nominal']):
                 differences.append({'label': label, 'field': 'selected_count', 'python': selected})
             original = reference[label]
+            if any(not np.array_equal(row['histograms'][label]['edges'], original.axis().edges()) for row in reads):
+                differences.append({'label': label, 'field': 'edges'})
             for name, expected in [('sumw', original.values(flow=True)), ('sumw2', original.variances(flow=True))]:
                 values = sum(np.asarray(row['histograms'][label][name]) for row in persistent)
                 max_absolute[name] = max(max_absolute[name], float(np.abs(values - expected).max()))

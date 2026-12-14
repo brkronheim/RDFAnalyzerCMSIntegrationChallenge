@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 from time import perf_counter
 
-from coffea_reference import PINS, PROJECT, digest, verify_payloads, write_json
+from coffea_reference import PINS, PROJECT, digest, rntuple_product, verify_payloads, write_json
 from variations import COHORT_WORKLOADS, variation_plan
 
 PHYSICS = json.loads((PROJECT / "config/physics.json").read_text())
@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--audit-variation", action="append", default=[])
     parser.add_argument("--profile-graph", action="store_true")
     parser.add_argument("--local-input", type=Path, help="Verified scratch input receipt")
+    parser.add_argument("--rntuple-pair", type=Path, help="Read the qualified converted product through direct RDF")
     parser.add_argument("--redirector", default="root://cmsxrootd.fnal.gov")
     parser.add_argument("--core-pin", choices=("stage-two", "frozen", "v1.2-candidate"), default="stage-two")
     args = parser.parse_args()
@@ -52,6 +53,8 @@ def main():
     reference = json.loads(args.range_receipt.read_text())
     ranges = [reference, *(json.loads(path.read_text()) for path in args.additional_range_receipt)]
     grouped = len(ranges) > 1
+    if args.rntuple_pair and (args.executable.name != "ic-bare" or grouped or args.local_input):
+        raise ValueError("The RNTuple witness uses single-file direct RDF")
     manifest = json.loads((args.inventory / "manifest.json").read_text())
     systematics = json.loads((args.inventory / "systematics.json").read_text())
     if reference["upstream_revision"] != manifest["upstream_revision"]:
@@ -82,6 +85,11 @@ def main():
     suffix = "_preVFP" if year == "2016preVFP" else ""
     assets = directory / "DONT_EXPOSE_CMS_INTERNAL" / year[:4]
     source = args.redirector.rstrip("/") + "/" + lfn
+    if args.rntuple_pair:
+        converted = rntuple_product(args.rntuple_pair, lfn)
+        if reference["entry_stop"] > converted["tree_entries"]:
+            raise ValueError("The source range exceeds the qualified RNTuple")
+        source = args.redirector.rstrip("/") + "/" + converted["lfn"]
     if args.local_input:
         from input_delivery import local_path
 
@@ -122,6 +130,7 @@ def main():
                        "xrdReadDiagnostics: 1\n")
     config = {
         "source": source, "sample": reference["sample"], "process": metadata["process"],
+        "input_product": "ROOT::RNTuple" if args.rntuple_pair else "TTree",
         "lfn": lfn, "era": year, "campaign": PHYSICS["jec_campaign"][year],
         "workload": args.workload, "mass_contract": args.mass_contract, "data": data, "corrections": corrected,
         "entry_start": reference["entry_start"], "entry_stop": stop,
@@ -158,6 +167,8 @@ def main():
         "analysis_revision": os.environ.get("IC_ANALYSIS_REVISION"),
         "runtime_manifest_sha256": os.environ.get("IC_RUNTIME_MANIFEST_SHA256"),
         "input_delivery": "verified-local-copy" if args.local_input else "remote",
+        "input_product": config["input_product"],
+        "rntuple_pair_sha256": digest(args.rntuple_pair) if args.rntuple_pair else None,
         "payload_receipt_sha256": digest(PROJECT / "config/payloads-cvmfs.json"),
         "normalization": reference["normalization"],
         "catalog_adler32": reference.get("catalog_adler32"),
