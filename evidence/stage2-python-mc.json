@@ -1,0 +1,107 @@
+{
+  "atol": 1e-08,
+  "byte_bridge": {
+    "direct": {
+      "bridge_input_type": "ROOT::VecOps::RVec<unsigned char>",
+      "cause": "Failed to jit Python wrapper with numba.cfunc",
+      "error": "Numba compilation failed for column 'count' (byte_count), inputs {'bytes': 'ROOT::VecOps::RVec<unsigned char>'}, return int.",
+      "mode": "direct",
+      "source_column_type": "ROOT::VecOps::RVec<unsigned char>"
+    },
+    "widened": {
+      "bridge_input_type": "ROOT::VecOps::RVec<int>",
+      "compilation_wall_seconds": 1.8490407317876816,
+      "event_loops": 1,
+      "execution_wall_seconds": 0.5265493029728532,
+      "mode": "int",
+      "source_column_type": "ROOT::VecOps::RVec<unsigned char>",
+      "sum": 16.0
+    }
+  },
+  "differences": [],
+  "fixed_input_fresh_repeat_is_exact": true,
+  "flow_and_variance": true,
+  "histogram_slices": 139,
+  "matched": true,
+  "maximum_absolute": {
+    "sumw": 8.43769498715119e-15,
+    "sumw2": 9.974659986866641e-18
+  },
+  "native_source": {
+    "entry_start": 0,
+    "entry_stop": 497000,
+    "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/ZPrimeToTT_M2000_W200_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1-v2/250000/213F67CC-2A3A-B24F-8EB7-19F118A3F45C.root",
+    "normalization": {
+      "entries": 500000,
+      "scope": "complete pinned sample"
+    },
+    "processed_events": 497000,
+    "sample": "signal_2__nominal"
+  },
+  "python_executions": [
+    {
+      "compilation": {
+        "numba_cache_hits": 162,
+        "numba_compile_s": 6.371219662949443,
+        "numba_kernels_compiled": 7
+      },
+      "peak_rss_kib": 1051564,
+      "session": {
+        "compilation_attempts": 7,
+        "jobs_started": 1,
+        "max_jobs": 1,
+        "max_numba_signatures": 24,
+        "registered_signatures": 7
+      },
+      "timing": {
+        "execute_s": 11.007879070006311,
+        "process_cpu_s": 17.755762516,
+        "setup_s": 9.203826089389622,
+        "total_s": 20.211705159395933
+      }
+    },
+    {
+      "compilation": {
+        "numba_cache_hits": 162,
+        "numba_compile_s": 5.005621021613479,
+        "numba_kernels_compiled": 7
+      },
+      "peak_rss_kib": 1037828,
+      "session": {
+        "compilation_attempts": 7,
+        "jobs_started": 1,
+        "max_jobs": 2,
+        "max_numba_signatures": 24,
+        "registered_signatures": 7
+      },
+      "timing": {
+        "execute_s": 23.084623786620796,
+        "process_cpu_s": 19.600139265000003,
+        "setup_s": 9.615356505848467,
+        "total_s": 32.69998029246926
+      }
+    },
+    {
+      "compilation": {
+        "numba_cache_hits": 169,
+        "numba_compile_s": 0.0,
+        "numba_kernels_compiled": 0
+      },
+      "peak_rss_kib": 1113032,
+      "session": {
+        "compilation_attempts": 7,
+        "jobs_started": 2,
+        "max_jobs": 2,
+        "max_numba_signatures": 24,
+        "registered_signatures": 7
+      },
+      "timing": {
+        "execute_s": 16.68080723285675,
+        "process_cpu_s": 10.377787214000001,
+        "setup_s": 3.577068680897355,
+        "total_s": 20.257875913754106
+      }
+    }
+  ],
+  "rtol": 2e-06
+}

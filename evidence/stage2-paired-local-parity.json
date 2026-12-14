@@ -1,0 +1,142 @@
+{
+  "trials": [
+    {
+      "attempt": "5962.0",
+      "native_comparison": {
+        "bare": {
+          "failures": [],
+          "matched": true,
+          "slices": 139
+        }
+      },
+      "public_stock_full": {
+        "optimized": {
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          }
+        },
+        "stock-2026.4": {
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          }
+        }
+      },
+      "public_stock_nominal": {
+        "optimized-nominal": {
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          }
+        }
+      },
+      "stock_to_native_full": {
+        "bare": {
+          "category_order_matches": true,
+          "failures": [],
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "slices": 139
+        },
+        "core": {
+          "category_order_matches": true,
+          "failures": [],
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "slices": 139
+        }
+      },
+      "stock_to_native_nominal": {
+        "core-nominal": {
+          "category_order_matches": true,
+          "failures": [],
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "slices": 1
+        }
+      }
+    },
+    {
+      "attempt": "5962.1",
+      "native_comparison": {
+        "bare": {
+          "failures": [],
+          "matched": true,
+          "slices": 139
+        }
+      },
+      "public_stock_full": {
+        "optimized": {
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          }
+        },
+        "stock-2026.4": {
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          }
+        }
+      },
+      "public_stock_nominal": {
+        "optimized-nominal": {
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          }
+        }
+      },
+      "stock_to_native_full": {
+        "bare": {
+          "category_order_matches": true,
+          "failures": [],
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "slices": 139
+        },
+        "core": {
+          "category_order_matches": true,
+          "failures": [],
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "slices": 139
+        }
+      },
+      "stock_to_native_nominal": {
+        "core-nominal": {
+          "category_order_matches": true,
+          "failures": [],
+          "matched": true,
+          "max_absolute": {
+            "sumw": 0.0,
+            "sumw2": 0.0
+          },
+          "slices": 1
+        }
+      }
+    }
+  ]
+}

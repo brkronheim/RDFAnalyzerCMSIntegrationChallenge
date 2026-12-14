@@ -1,0 +1,346 @@
+{
+  "runs": [
+    {
+      "attempt": "5979.0",
+      "core": {
+        "acceptance_migration": {},
+        "difference_examples": [],
+        "differences": 0,
+        "entry_start": 0,
+        "entry_stop": 810215,
+        "extra_candidate_rows": 0,
+        "extra_examples": [],
+        "largest_absolute_differences": {
+          "jet_pt": 0.0,
+          "mass": 2.2737367544323206e-12,
+          "weight": 0.0,
+          "weights": 0.0
+        },
+        "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/QCD_HT2000toInf_TuneCP5_PSWeights_13TeV-madgraph-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/270000/F4DA730F-21AA-834A-A89B-DF99308FCD85.root",
+        "matched": true,
+        "missed_reference_rows": 0,
+        "missing_examples": [],
+        "numeric_tolerances_rtol_atol": {
+          "jet_pt": [
+            2e-10,
+            1e-08
+          ],
+          "mass": [
+            2e-06,
+            0.0001
+          ],
+          "weight": [
+            2e-07,
+            1e-09
+          ],
+          "weights": [
+            2e-07,
+            1e-09
+          ]
+        },
+        "sample": "qcd_8__nominal",
+        "selected_nominal": 22,
+        "selected_rows_including_variations": 66
+      },
+      "packed": {
+        "acceptance_migration": {},
+        "difference_examples": [],
+        "differences": 0,
+        "entry_start": 0,
+        "entry_stop": 810215,
+        "extra_candidate_rows": 0,
+        "extra_examples": [],
+        "largest_absolute_differences": {
+          "jet_pt": 0.0,
+          "mass": 0.0,
+          "weight": 0.0,
+          "weights": 0.0
+        },
+        "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/QCD_HT2000toInf_TuneCP5_PSWeights_13TeV-madgraph-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/270000/F4DA730F-21AA-834A-A89B-DF99308FCD85.root",
+        "matched": true,
+        "missed_reference_rows": 0,
+        "missing_examples": [],
+        "numeric_tolerances_rtol_atol": {
+          "jet_pt": [
+            2e-10,
+            1e-08
+          ],
+          "mass": [
+            2e-06,
+            0.0001
+          ],
+          "weight": [
+            2e-07,
+            1e-09
+          ],
+          "weights": [
+            2e-07,
+            1e-09
+          ]
+        },
+        "sample": "qcd_8__nominal",
+        "selected_nominal": 22,
+        "selected_rows_including_variations": 66
+      }
+    },
+    {
+      "attempt": "5979.1",
+      "core": {
+        "acceptance_migration": {
+          "jesRelativeBal_down": {
+            "gain": 0,
+            "loss": 2
+          }
+        },
+        "difference_examples": [],
+        "differences": 0,
+        "entry_start": 0,
+        "entry_stop": 385428,
+        "extra_candidate_rows": 0,
+        "extra_examples": [],
+        "largest_absolute_differences": {
+          "jet_pt": 0.0,
+          "mass": 7.048583938740194e-12,
+          "weight": 0.0,
+          "weights": 0.0
+        },
+        "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/WJetsToLNu_HT-2500ToInf_TuneCP5_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1_ext1-v2/70000/E9612882-7C54-CD4C-88D6-B3CD1355C438.root",
+        "matched": true,
+        "missed_reference_rows": 0,
+        "missing_examples": [],
+        "numeric_tolerances_rtol_atol": {
+          "jet_pt": [
+            2e-10,
+            1e-08
+          ],
+          "mass": [
+            2e-06,
+            0.0001
+          ],
+          "weight": [
+            2e-07,
+            1e-09
+          ],
+          "weights": [
+            2e-07,
+            1e-09
+          ]
+        },
+        "sample": "wjets_23__nominal",
+        "selected_nominal": 1153,
+        "selected_rows_including_variations": 3457
+      },
+      "packed": {
+        "acceptance_migration": {
+          "jesRelativeBal_down": {
+            "gain": 0,
+            "loss": 2
+          }
+        },
+        "difference_examples": [],
+        "differences": 0,
+        "entry_start": 0,
+        "entry_stop": 385428,
+        "extra_candidate_rows": 0,
+        "extra_examples": [],
+        "largest_absolute_differences": {
+          "jet_pt": 0.0,
+          "mass": 0.0,
+          "weight": 0.0,
+          "weights": 0.0
+        },
+        "lfn": "/store/mc/RunIISummer20UL18NanoAODv9/WJetsToLNu_HT-2500ToInf_TuneCP5_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_upgrade2018_realistic_v16_L1v1_ext1-v2/70000/E9612882-7C54-CD4C-88D6-B3CD1355C438.root",
+        "matched": true,
+        "missed_reference_rows": 0,
+        "missing_examples": [],
+        "numeric_tolerances_rtol_atol": {
+          "jet_pt": [
+            2e-10,
+            1e-08
+          ],
+          "mass": [
+            2e-06,
+            0.0001
+          ],
+          "weight": [
+            2e-07,
+            1e-09
+          ],
+          "weights": [
+            2e-07,
+            1e-09
+          ]
+        },
+        "sample": "wjets_23__nominal",
+        "selected_nominal": 1153,
+        "selected_rows_including_variations": 3457
+      }
+    },
+    {
+      "attempt": "5979.2",
+      "core": {
+        "acceptance_migration": {},
+        "difference_examples": [],
+        "differences": 0,
+        "entry_start": 0,
+        "entry_stop": 152000,
+        "extra_candidate_rows": 0,
+        "extra_examples": [],
+        "largest_absolute_differences": {
+          "jet_pt": 0.0,
+          "mass": 0.0,
+          "weight": 0.0,
+          "weights": 0.0
+        },
+        "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/WZ_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/110000/E8108DD8-0BE9-FF43-8C00-57A4E2915C06.root",
+        "matched": true,
+        "missed_reference_rows": 0,
+        "missing_examples": [],
+        "numeric_tolerances_rtol_atol": {
+          "jet_pt": [
+            2e-10,
+            1e-08
+          ],
+          "mass": [
+            2e-06,
+            0.0001
+          ],
+          "weight": [
+            2e-07,
+            1e-09
+          ],
+          "weights": [
+            2e-07,
+            1e-09
+          ]
+        },
+        "sample": "diboson_1__nominal",
+        "selected_nominal": 2,
+        "selected_rows_including_variations": 6
+      },
+      "packed": {
+        "acceptance_migration": {},
+        "difference_examples": [],
+        "differences": 0,
+        "entry_start": 0,
+        "entry_stop": 152000,
+        "extra_candidate_rows": 0,
+        "extra_examples": [],
+        "largest_absolute_differences": {
+          "jet_pt": 0.0,
+          "mass": 0.0,
+          "weight": 0.0,
+          "weights": 0.0
+        },
+        "lfn": "/store/mc/RunIISummer20UL16NanoAODv9/WZ_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/110000/E8108DD8-0BE9-FF43-8C00-57A4E2915C06.root",
+        "matched": true,
+        "missed_reference_rows": 0,
+        "missing_examples": [],
+        "numeric_tolerances_rtol_atol": {
+          "jet_pt": [
+            2e-10,
+            1e-08
+          ],
+          "mass": [
+            2e-06,
+            0.0001
+          ],
+          "weight": [
+            2e-07,
+            1e-09
+          ],
+          "weights": [
+            2e-07,
+            1e-09
+          ]
+        },
+        "sample": "diboson_1__nominal",
+        "selected_nominal": 2,
+        "selected_rows_including_variations": 6
+      }
+    },
+    {
+      "attempt": "5979.3",
+      "core": {
+        "acceptance_migration": {},
+        "difference_examples": [],
+        "differences": 0,
+        "entry_start": 0,
+        "entry_stop": 319860,
+        "extra_candidate_rows": 0,
+        "extra_examples": [],
+        "largest_absolute_differences": {
+          "jet_pt": 0.0,
+          "mass": 5.6843418860808015e-12,
+          "weight": 0.0,
+          "weights": 0.0
+        },
+        "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/DYJetsToLL_M-50_HT-1200to2500_TuneCP5_PSweights_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/250000/E03BE919-6322-9C4D-81D9-84AEBBD34002.root",
+        "matched": true,
+        "missed_reference_rows": 0,
+        "missing_examples": [],
+        "numeric_tolerances_rtol_atol": {
+          "jet_pt": [
+            2e-10,
+            1e-08
+          ],
+          "mass": [
+            2e-06,
+            0.0001
+          ],
+          "weight": [
+            2e-07,
+            1e-09
+          ],
+          "weights": [
+            2e-07,
+            1e-09
+          ]
+        },
+        "sample": "dyjets_14__nominal",
+        "selected_nominal": 666,
+        "selected_rows_including_variations": 1998
+      },
+      "packed": {
+        "acceptance_migration": {},
+        "difference_examples": [],
+        "differences": 0,
+        "entry_start": 0,
+        "entry_stop": 319860,
+        "extra_candidate_rows": 0,
+        "extra_examples": [],
+        "largest_absolute_differences": {
+          "jet_pt": 0.0,
+          "mass": 0.0,
+          "weight": 0.0,
+          "weights": 0.0
+        },
+        "lfn": "/store/mc/RunIISummer20UL17NanoAODv9/DYJetsToLL_M-50_HT-1200to2500_TuneCP5_PSweights_13TeV-madgraphMLM-pythia8/NANOAODSIM/106X_mc2017_realistic_v9-v1/250000/E03BE919-6322-9C4D-81D9-84AEBBD34002.root",
+        "matched": true,
+        "missed_reference_rows": 0,
+        "missing_examples": [],
+        "numeric_tolerances_rtol_atol": {
+          "jet_pt": [
+            2e-10,
+            1e-08
+          ],
+          "mass": [
+            2e-06,
+            0.0001
+          ],
+          "weight": [
+            2e-07,
+            1e-09
+          ],
+          "weights": [
+            2e-07,
+            1e-09
+          ]
+        },
+        "sample": "dyjets_14__nominal",
+        "selected_nominal": 666,
+        "selected_rows_including_variations": 1998
+      }
+    }
+  ]
+}

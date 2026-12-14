@@ -129,3 +129,39 @@ Set `route=audit` in `batch/extra_validation.sub` and `probe_input` to a sealed 
 The optional `batch/finish_campaign.sub` local coordinator waits for positive terminal evidence, collects exact accepted range identities, and retries only unresolved source ranges through alternative CMS redirectors. For the complete merge it submits one-core reduction jobs, with at most four workers and a default of 400 verified source receipts per job. The reducers run on execute nodes and checkpoint their weighted histograms. The coordinator validates the disjoint reduction partitions, combines their bins in deterministic order using extended-precision accumulators, and records reduction accounting separately from the source-processing allocation. It writes a finalization receipt after the merge, Condor accounting and throughput report have all passed.
 
 Use `scripts/report_campaign.py` on a completed native run directory after it contains `accepted.txt`, `merged.json` and `accounting.json`. The report ties throughput and CPU totals to those output digests. Use `batch/reference_cohort.sub` with a bounded factory to run the upstream Coffea reference on the same plan. `scripts/compare_cohort.py PLAN COFFEA_RUN NATIVE_RUN OUTPUT` requires one complete matching output per source range and compares axis labels, flow bins and variances.
+
+## Selective Coffea and second-stage comparisons
+
+Supply the CHEP-era checkout as `IC_SOURCE`, the pinned DBS inventory as `IC_DBS_LEDGER` and a fresh output directory for each driver call. For matched runs, use the same complete catalog denominator and exact source range. The recommended bounded cohort profile is `packed` with `--iterative-chunk-size 200000`. Run the stock reference with the same source, environment and chunk size to control for the chunk boundary. The earlier full-inventory native results and their sealed runtime stay on their original revisions.
+
+```bash
+IC_PY=.cache/coffea-2026.11/bin/python
+"$IC_PY" scripts/stratified_cohort.py runs/chep-source-contract/manifest.json \
+  "$IC_DBS_LEDGER" "$IC_PLAN" --target-events 105000000 --shard-events 1700000
+
+"$IC_PY" scripts/coffea_reference.py --pin chep-era --source "$IC_SOURCE" \
+  --sample "$IC_SAMPLE" --lfn "$IC_LFN" --start "$IC_FIRST" --stop "$IC_STOP" \
+  --normalization-events "$IC_SAMPLE_ENTRIES" --normalization-scope 'complete pinned sample' \
+  --workload configured-systematics --derivative packed --iterative-chunk-size 200000 \
+  --output "$IC_OPTIMIZED_RESULT"
+"$IC_PY" scripts/compare_coffea.py "$IC_STOCK_RESULT" "$IC_OPTIMIZED_RESULT" "$IC_PARITY"
+```
+
+Pass `--profile-execution` in a separate measurement to collect calls, scalar evaluations and exclusive instrumentation scopes. `--skim-only` runs the original trigger and MET input skim and counters. `scripts/io_range.py` uses a matched branch declaration for ROOT and Uproot read floors. `--project-branches` narrows the virtual NanoEvents form while retaining schema-only fields such as muon charge. Use `--mass-contract binary64` on both sides of the opt-in precision comparison and retain the original arithmetic for the upstream reference.
+
+Submit a saved matrix with `batch/stage2_worker.sub` for reversed lane ordering on matched execute hosts. Its JSON maps each trial label to a backend and driver options. The `local_copy` field accepts the pinned DBS source row for the optional one-file scratch control. The worker checks the scratch file's Adler-32 and size before reuse. The ordinary remote route streams the original NanoAOD without copying. For a cohort use `batch/stage2_cohort.sub`, its plan SHA-256 and a file of shard indices. A recovery can pass the identities already accepted through `--skip-accepted` and a JSON list. Retain earlier results and provide each result directory to the validation tool.
+
+```bash
+"$IC_PY" scripts/validate_stratified.py "$IC_PLAN" "$IC_FINALIZED_NATIVE_RUN" "$IC_REPORT" \
+  --stock "$IC_STOCK_RUN" --optimized "$IC_OPTIMIZED_RUN"
+```
+
+The UMD Dask witness uses the same mutual TLS deployment described above and supplies a sealed multi-file cohort to `batch/stage2_dask.sub`. Each job requests one CPU, including the coordinator. It exports total worker process CPU, coordinator Python CPU and scheduler accounting separately. `scripts/stage2_dask.py` records partition counts, output hashes and worker membership. The original virtual-array Runner and Dask-Awkward execute distinct source routes.
+
+Build the optional `ic-python-calibrations` target against the qualified SDK to run the Python-authored MC graph. Configure a common-binary64 native witness first and reuse the sealed configuration with disjoint source bounds for the Python session. `batch/stage2_python.sub` expects the installed candidate SDK, the exact ROOT environment, authorized proxy delegation and the shared pinned correction payloads. `python/probe_uint8.py` independently exercises the direct and widened bridge types. `scripts/compare_python_mc.py` checks the fresh and persistent output against the verified native result.
+
+The Python MC driver also accepts `--compiled-kernels` to keep graph authoring in Python while using the existing compiled reconstruction and selection. Use the identical source configurations for that comparison. The Condor Python submission parameter `route=compiled` runs both authoring lanes in the same execute allocation.
+
+The Dask coordinator writes completed lanes to a per-job shared checkpoint as soon as their histograms have been serialized. It keeps raw growth-axis ordering and writes a second snapshot with canonical process and systematic ordering. The private mutual TLS directory is separate from these checkpoint directories. Hold the source ranges constant when comparing Dask and Runner. Record partition sizes and source handlers alongside the timings.
+
+Set `--persistent-python` on the cohort worker to reuse interpreter initialization across a sample-consistent shard. Each range still gets a fresh analysis graph, an independent histogram payload, its own source receipt and the complete sample denominator. Keep the independent-process and persistent worker accounting in separate lanes.

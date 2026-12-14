@@ -1,0 +1,3496 @@
+{
+  "accepted": {
+    "events": 130455016,
+    "events_per_active_second": 46162.42604387827,
+    "events_per_allocated_slot_second": 7528.1329563160025,
+    "events_per_end_to_end_second": 45999.65303244006,
+    "events_per_worker_cpu_second": 13573.511185100406,
+    "files_by_derivative": {
+      "batched": 62,
+      "packed": 206
+    },
+    "max_active_workers": 9,
+    "peak_reported_rss_kib": 4479464,
+    "plan_sha256": "69f5e31fb0e5de66dc7e4acabbaf5da66baba02d7653f634b586594975a3b629",
+    "ranges": 268,
+    "requested_bytes": 11708839081,
+    "runner_cpu_seconds": 5742.606476604,
+    "worker_cpu_seconds_per_million_entries": 73.6729049958493,
+    "worker_cpu_utilization": 0.5546194240867909
+  },
+  "allocated_cpu_slot_seconds": 17329.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:27:44",
+      "event_code": 5,
+      "execute": "2026-12-14T09:26:32",
+      "job": "5960.1",
+      "materialized_to_first_allocation_seconds": 10.0,
+      "output_transfer_start": "2026-12-14T09:27:44",
+      "peak_scheduler_rss_kib": 187612,
+      "remote_cpu_seconds": 37,
+      "start": "2026-12-14T09:26:31",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:27:49",
+      "event_code": 5,
+      "execute": "2026-12-14T09:26:32",
+      "job": "5960.6",
+      "materialized_to_first_allocation_seconds": 11.0,
+      "output_transfer_start": "2026-12-14T09:27:49",
+      "peak_scheduler_rss_kib": 187592,
+      "remote_cpu_seconds": 42,
+      "start": "2026-12-14T09:26:32",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:27:53",
+      "event_code": 5,
+      "execute": "2026-12-14T09:26:32",
+      "job": "5960.2",
+      "materialized_to_first_allocation_seconds": 10.0,
+      "output_transfer_start": "2026-12-14T09:27:53",
+      "peak_scheduler_rss_kib": 187576,
+      "remote_cpu_seconds": 39,
+      "start": "2026-12-14T09:26:31",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:28:08",
+      "event_code": 5,
+      "execute": "2026-12-14T09:26:32",
+      "job": "5960.4",
+      "materialized_to_first_allocation_seconds": 11.0,
+      "output_transfer_start": "2026-12-14T09:28:08",
+      "peak_scheduler_rss_kib": 187604,
+      "remote_cpu_seconds": 48,
+      "start": "2026-12-14T09:26:32",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:28:21",
+      "event_code": 5,
+      "execute": "2026-12-14T09:26:32",
+      "job": "5960.3",
+      "materialized_to_first_allocation_seconds": 11.0,
+      "output_transfer_start": "2026-12-14T09:28:21",
+      "peak_scheduler_rss_kib": 189448,
+      "remote_cpu_seconds": 35,
+      "start": "2026-12-14T09:26:32",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:28:36",
+      "event_code": 5,
+      "execute": "2026-12-14T09:26:32",
+      "job": "5960.0",
+      "materialized_to_first_allocation_seconds": 10.0,
+      "output_transfer_start": "2026-12-14T09:28:36",
+      "peak_scheduler_rss_kib": 186340,
+      "remote_cpu_seconds": 44,
+      "start": "2026-12-14T09:26:31",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:28:37",
+      "event_code": 5,
+      "execute": "2026-12-14T09:26:32",
+      "job": "5960.7",
+      "materialized_to_first_allocation_seconds": 11.0,
+      "output_transfer_start": "2026-12-14T09:28:37",
+      "peak_scheduler_rss_kib": 186532,
+      "remote_cpu_seconds": 40,
+      "start": "2026-12-14T09:26:32",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:28:42",
+      "event_code": 5,
+      "execute": "2026-12-14T09:26:32",
+      "job": "5960.5",
+      "materialized_to_first_allocation_seconds": 11.0,
+      "output_transfer_start": "2026-12-14T09:28:42",
+      "peak_scheduler_rss_kib": 186560,
+      "remote_cpu_seconds": 53,
+      "start": "2026-12-14T09:26:32",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:28:51",
+      "event_code": 5,
+      "execute": "2026-12-14T09:27:53",
+      "job": "5960.9",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:28:51",
+      "peak_scheduler_rss_kib": 249636,
+      "remote_cpu_seconds": 26,
+      "start": "2026-12-14T09:27:53",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:29:09",
+      "event_code": 5,
+      "execute": "2026-12-14T09:27:59",
+      "job": "5960.10",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "output_transfer_start": "2026-12-14T09:29:08",
+      "peak_scheduler_rss_kib": 386800,
+      "remote_cpu_seconds": 28,
+      "start": "2026-12-14T09:27:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:29:32",
+      "event_code": 5,
+      "execute": "2026-12-14T09:28:40",
+      "job": "5960.14",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:29:32",
+      "peak_scheduler_rss_kib": 363888,
+      "remote_cpu_seconds": 26,
+      "start": "2026-12-14T09:28:40",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:29:40",
+      "event_code": 5,
+      "execute": "2026-12-14T09:27:49",
+      "job": "5960.8",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T09:29:40",
+      "peak_scheduler_rss_kib": 247348,
+      "remote_cpu_seconds": 40,
+      "start": "2026-12-14T09:27:49",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:29:43",
+      "event_code": 5,
+      "execute": "2026-12-14T09:28:19",
+      "job": "5960.11",
+      "materialized_to_first_allocation_seconds": 11.0,
+      "output_transfer_start": "2026-12-14T09:29:43",
+      "peak_scheduler_rss_kib": 375804,
+      "remote_cpu_seconds": 28,
+      "start": "2026-12-14T09:28:19",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:30:06",
+      "event_code": 5,
+      "execute": "2026-12-14T09:29:37",
+      "job": "5960.18",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T09:30:06",
+      "peak_scheduler_rss_kib": 362524,
+      "remote_cpu_seconds": 17,
+      "start": "2026-12-14T09:29:37",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:30:20",
+      "event_code": 5,
+      "execute": "2026-12-14T09:29:00",
+      "job": "5960.16",
+      "materialized_to_first_allocation_seconds": 9.0,
+      "output_transfer_start": "2026-12-14T09:30:20",
+      "peak_scheduler_rss_kib": 250320,
+      "remote_cpu_seconds": 37,
+      "start": "2026-12-14T09:29:00",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:30:33",
+      "event_code": 5,
+      "execute": "2026-12-14T09:28:56",
+      "job": "5960.15",
+      "materialized_to_first_allocation_seconds": 13.0,
+      "output_transfer_start": "2026-12-14T09:30:33",
+      "peak_scheduler_rss_kib": 226372,
+      "remote_cpu_seconds": 59,
+      "start": "2026-12-14T09:28:55",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:30:45",
+      "event_code": 5,
+      "execute": "2026-12-14T09:28:40",
+      "job": "5960.13",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:30:45",
+      "peak_scheduler_rss_kib": 143176,
+      "remote_cpu_seconds": 59,
+      "start": "2026-12-14T09:28:40",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:30:53",
+      "event_code": 5,
+      "execute": "2026-12-14T09:29:40",
+      "job": "5960.19",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:30:53",
+      "peak_scheduler_rss_kib": 373012,
+      "remote_cpu_seconds": 35,
+      "start": "2026-12-14T09:29:40",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:30:56",
+      "event_code": 5,
+      "execute": "2026-12-14T09:29:56",
+      "job": "5960.20",
+      "materialized_to_first_allocation_seconds": 13.0,
+      "output_transfer_start": "2026-12-14T09:30:56",
+      "peak_scheduler_rss_kib": 220984,
+      "remote_cpu_seconds": 33,
+      "start": "2026-12-14T09:29:56",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:31:17",
+      "event_code": 5,
+      "execute": "2026-12-14T09:30:53",
+      "job": "5960.24",
+      "materialized_to_first_allocation_seconds": 8.0,
+      "output_transfer_start": "2026-12-14T09:31:17",
+      "peak_scheduler_rss_kib": 246600,
+      "remote_cpu_seconds": 18,
+      "start": "2026-12-14T09:30:53",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:31:19",
+      "event_code": 5,
+      "execute": "2026-12-14T09:30:21",
+      "job": "5960.22",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:31:19",
+      "peak_scheduler_rss_kib": 215188,
+      "remote_cpu_seconds": 31,
+      "start": "2026-12-14T09:30:20",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:31:33",
+      "event_code": 5,
+      "execute": "2026-12-14T09:29:20",
+      "job": "5960.17",
+      "materialized_to_first_allocation_seconds": 11.0,
+      "output_transfer_start": "2026-12-14T09:31:33",
+      "peak_scheduler_rss_kib": 311504,
+      "remote_cpu_seconds": 44,
+      "start": "2026-12-14T09:29:20",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:31:33",
+      "event_code": 5,
+      "execute": "2026-12-14T09:30:56",
+      "job": "5960.25",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:31:33",
+      "peak_scheduler_rss_kib": 363572,
+      "remote_cpu_seconds": 24,
+      "start": "2026-12-14T09:30:56",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:31:44",
+      "event_code": 5,
+      "execute": "2026-12-14T09:31:17",
+      "job": "5960.27",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:31:44",
+      "peak_scheduler_rss_kib": 414996,
+      "remote_cpu_seconds": 15,
+      "start": "2026-12-14T09:31:17",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:31:57",
+      "event_code": 5,
+      "execute": "2026-12-14T09:31:34",
+      "job": "5960.29",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:31:57",
+      "peak_scheduler_rss_kib": 312204,
+      "remote_cpu_seconds": 17,
+      "start": "2026-12-14T09:31:34",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:32:01",
+      "event_code": 5,
+      "execute": "2026-12-14T09:31:36",
+      "job": "5960.30",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:32:00",
+      "peak_scheduler_rss_kib": 372948,
+      "remote_cpu_seconds": 17,
+      "start": "2026-12-14T09:31:36",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:32:24",
+      "event_code": 5,
+      "execute": "2026-12-14T09:31:21",
+      "job": "5960.28",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:32:24",
+      "peak_scheduler_rss_kib": 130556,
+      "remote_cpu_seconds": 39,
+      "start": "2026-12-14T09:31:21",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:32:42",
+      "event_code": 5,
+      "execute": "2026-12-14T09:31:46",
+      "job": "5960.31",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:32:42",
+      "peak_scheduler_rss_kib": 363236,
+      "remote_cpu_seconds": 34,
+      "start": "2026-12-14T09:31:46",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:32:54",
+      "event_code": 5,
+      "execute": "2026-12-14T09:32:02",
+      "job": "5960.33",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:32:54",
+      "peak_scheduler_rss_kib": 218676,
+      "remote_cpu_seconds": 41,
+      "start": "2026-12-14T09:32:02",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:32:59",
+      "event_code": 5,
+      "execute": "2026-12-14T09:32:01",
+      "job": "5960.32",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:32:58",
+      "peak_scheduler_rss_kib": 245216,
+      "remote_cpu_seconds": 33,
+      "start": "2026-12-14T09:32:01",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:32:59",
+      "event_code": 5,
+      "execute": "2026-12-14T09:30:21",
+      "job": "5960.21",
+      "materialized_to_first_allocation_seconds": 14.0,
+      "output_transfer_start": "2026-12-14T09:32:59",
+      "peak_scheduler_rss_kib": 207932,
+      "remote_cpu_seconds": 33,
+      "start": "2026-12-14T09:30:20",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:33:18",
+      "event_code": 5,
+      "execute": "2026-12-14T09:30:59",
+      "job": "5960.26",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:33:18",
+      "peak_scheduler_rss_kib": 246164,
+      "remote_cpu_seconds": 26,
+      "start": "2026-12-14T09:30:58",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:33:30",
+      "event_code": 5,
+      "execute": "2026-12-14T09:32:59",
+      "job": "5960.37",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:33:30",
+      "peak_scheduler_rss_kib": 290972,
+      "remote_cpu_seconds": 19,
+      "start": "2026-12-14T09:32:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:33:32",
+      "event_code": 5,
+      "execute": "2026-12-14T09:32:42",
+      "job": "5960.35",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:33:32",
+      "peak_scheduler_rss_kib": 233856,
+      "remote_cpu_seconds": 37,
+      "start": "2026-12-14T09:32:42",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:33:38",
+      "event_code": 5,
+      "execute": "2026-12-14T09:32:28",
+      "job": "5960.34",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:33:38",
+      "peak_scheduler_rss_kib": 241804,
+      "remote_cpu_seconds": 28,
+      "start": "2026-12-14T09:32:28",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:33:39",
+      "event_code": 5,
+      "execute": "2026-12-14T09:28:37",
+      "job": "5960.12",
+      "materialized_to_first_allocation_seconds": 16.0,
+      "output_transfer_start": "2026-12-14T09:33:38",
+      "peak_scheduler_rss_kib": 382680,
+      "remote_cpu_seconds": 28,
+      "start": "2026-12-14T09:28:37",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:34:03",
+      "event_code": 5,
+      "execute": "2026-12-14T09:33:39",
+      "job": "5960.42",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:34:03",
+      "peak_scheduler_rss_kib": 365712,
+      "remote_cpu_seconds": 18,
+      "start": "2026-12-14T09:33:39",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:34:10",
+      "event_code": 5,
+      "execute": "2026-12-14T09:33:02",
+      "job": "5960.38",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:34:10",
+      "peak_scheduler_rss_kib": 228056,
+      "remote_cpu_seconds": 38,
+      "start": "2026-12-14T09:33:02",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:34:21",
+      "event_code": 5,
+      "execute": "2026-12-14T09:33:38",
+      "job": "5960.41",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "output_transfer_start": "2026-12-14T09:34:21",
+      "peak_scheduler_rss_kib": 371400,
+      "remote_cpu_seconds": 25,
+      "start": "2026-12-14T09:33:38",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:34:23",
+      "event_code": 4,
+      "execute": "2026-12-14T09:33:32",
+      "job": "5960.40",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "peak_scheduler_rss_kib": 4647104,
+      "remote_cpu_seconds": 30,
+      "start": "2026-12-14T09:33:32",
+      "successful": false
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:34:30",
+      "event_code": 5,
+      "execute": "2026-12-14T09:33:43",
+      "job": "5960.43",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:34:30",
+      "peak_scheduler_rss_kib": 219600,
+      "remote_cpu_seconds": 37,
+      "start": "2026-12-14T09:33:42",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:34:48",
+      "event_code": 4,
+      "execute": "2026-12-14T09:33:21",
+      "job": "5960.39",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "peak_scheduler_rss_kib": 4647120,
+      "remote_cpu_seconds": 36,
+      "start": "2026-12-14T09:33:21",
+      "successful": false
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:34:48",
+      "event_code": 5,
+      "execute": "2026-12-14T09:34:10",
+      "job": "5960.45",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:34:47",
+      "peak_scheduler_rss_kib": 369968,
+      "remote_cpu_seconds": 22,
+      "start": "2026-12-14T09:34:10",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:35:00",
+      "event_code": 4,
+      "execute": "2026-12-14T09:34:09",
+      "job": "5960.44",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "peak_scheduler_rss_kib": 4677596,
+      "remote_cpu_seconds": 30,
+      "start": "2026-12-14T09:34:09",
+      "successful": false
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:35:00",
+      "event_code": 5,
+      "execute": "2026-12-14T09:34:23",
+      "job": "5960.46",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:34:59",
+      "peak_scheduler_rss_kib": 255744,
+      "remote_cpu_seconds": 20,
+      "start": "2026-12-14T09:34:23",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:35:10",
+      "event_code": 5,
+      "execute": "2026-12-14T09:34:35",
+      "job": "5960.47",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T09:35:09",
+      "peak_scheduler_rss_kib": 327944,
+      "remote_cpu_seconds": 22,
+      "start": "2026-12-14T09:34:35",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:35:13",
+      "event_code": 4,
+      "execute": "2026-12-14T09:30:34",
+      "job": "5960.23",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "peak_scheduler_rss_kib": 4646932,
+      "remote_cpu_seconds": 35,
+      "start": "2026-12-14T09:30:34",
+      "successful": false
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:35:15",
+      "event_code": 5,
+      "execute": "2026-12-14T09:34:49",
+      "job": "5960.48",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:35:15",
+      "peak_scheduler_rss_kib": 312452,
+      "remote_cpu_seconds": 20,
+      "start": "2026-12-14T09:34:49",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:35:27",
+      "event_code": 5,
+      "execute": "2026-12-14T09:35:01",
+      "job": "5960.49",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:35:27",
+      "peak_scheduler_rss_kib": 312164,
+      "remote_cpu_seconds": 19,
+      "start": "2026-12-14T09:35:01",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:35:38",
+      "event_code": 5,
+      "execute": "2026-12-14T09:35:17",
+      "job": "5960.51",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:35:38",
+      "peak_scheduler_rss_kib": 272440,
+      "remote_cpu_seconds": 15,
+      "start": "2026-12-14T09:35:16",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:35:45",
+      "event_code": 5,
+      "execute": "2026-12-14T09:35:12",
+      "job": "5960.50",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:35:45",
+      "peak_scheduler_rss_kib": 311836,
+      "remote_cpu_seconds": 25,
+      "start": "2026-12-14T09:35:12",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:36:38",
+      "event_code": 5,
+      "execute": "2026-12-14T09:35:51",
+      "job": "5960.54",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "output_transfer_start": "2026-12-14T09:36:38",
+      "peak_scheduler_rss_kib": 312360,
+      "remote_cpu_seconds": 21,
+      "start": "2026-12-14T09:35:51",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:36:45",
+      "event_code": 5,
+      "execute": "2026-12-14T09:35:41",
+      "job": "5960.53",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:36:44",
+      "peak_scheduler_rss_kib": 255692,
+      "remote_cpu_seconds": 26,
+      "start": "2026-12-14T09:35:40",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:36:48",
+      "event_code": 5,
+      "execute": "2026-12-14T09:35:33",
+      "job": "5960.52",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "output_transfer_start": "2026-12-14T09:36:48",
+      "peak_scheduler_rss_kib": 243640,
+      "remote_cpu_seconds": 23,
+      "start": "2026-12-14T09:35:33",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:37:42",
+      "event_code": 5,
+      "execute": "2026-12-14T09:36:39",
+      "job": "5960.55",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:37:42",
+      "peak_scheduler_rss_kib": 252544,
+      "remote_cpu_seconds": 32,
+      "start": "2026-12-14T09:36:39",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:38:49",
+      "event_code": 5,
+      "execute": "2026-12-14T09:32:56",
+      "job": "5960.36",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:38:49",
+      "peak_scheduler_rss_kib": 1248588,
+      "remote_cpu_seconds": 34,
+      "start": "2026-12-14T09:32:56",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:39:15",
+      "event_code": 5,
+      "execute": "2026-12-14T09:37:46",
+      "job": "5960.58",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:39:14",
+      "peak_scheduler_rss_kib": 218080,
+      "remote_cpu_seconds": 47,
+      "start": "2026-12-14T09:37:46",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:39:47",
+      "event_code": 4,
+      "execute": "2026-12-14T09:38:55",
+      "job": "5960.59",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "peak_scheduler_rss_kib": 4651376,
+      "remote_cpu_seconds": 30,
+      "start": "2026-12-14T09:38:55",
+      "successful": false
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:40:12",
+      "event_code": 5,
+      "execute": "2026-12-14T09:39:26",
+      "job": "5960.60",
+      "materialized_to_first_allocation_seconds": 11.0,
+      "output_transfer_start": "2026-12-14T09:40:12",
+      "peak_scheduler_rss_kib": 228028,
+      "remote_cpu_seconds": 36,
+      "start": "2026-12-14T09:39:26",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:40:37",
+      "event_code": 5,
+      "execute": "2026-12-14T09:40:15",
+      "job": "5960.61",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:40:37",
+      "peak_scheduler_rss_kib": 253432,
+      "remote_cpu_seconds": 17,
+      "start": "2026-12-14T09:40:14",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:40:40",
+      "event_code": 5,
+      "execute": "2026-12-14T09:36:47",
+      "job": "5960.56",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:40:40",
+      "peak_scheduler_rss_kib": 364924,
+      "remote_cpu_seconds": 27,
+      "start": "2026-12-14T09:36:47",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:41:01",
+      "event_code": 5,
+      "execute": "2026-12-14T09:40:40",
+      "job": "5960.62",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:41:01",
+      "peak_scheduler_rss_kib": 259004,
+      "remote_cpu_seconds": 16,
+      "start": "2026-12-14T09:40:40",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:41:19",
+      "event_code": 4,
+      "execute": "2026-12-14T09:36:51",
+      "job": "5960.57",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "peak_scheduler_rss_kib": 4685944,
+      "remote_cpu_seconds": 33,
+      "start": "2026-12-14T09:36:51",
+      "successful": false
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:41:36",
+      "event_code": 5,
+      "execute": "2026-12-14T09:40:47",
+      "job": "5960.63",
+      "materialized_to_first_allocation_seconds": 7.0,
+      "output_transfer_start": "2026-12-14T09:41:36",
+      "peak_scheduler_rss_kib": 366700,
+      "remote_cpu_seconds": 23,
+      "start": "2026-12-14T09:40:47",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:43:04",
+      "event_code": 5,
+      "execute": "2026-12-14T09:41:06",
+      "job": "5960.64",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T09:43:04",
+      "peak_scheduler_rss_kib": 255076,
+      "remote_cpu_seconds": 26,
+      "start": "2026-12-14T09:41:06",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:43:30",
+      "event_code": 5,
+      "execute": "2026-12-14T09:41:36",
+      "job": "5960.65",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:43:30",
+      "peak_scheduler_rss_kib": 113792,
+      "remote_cpu_seconds": 52,
+      "start": "2026-12-14T09:41:36",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:43:33",
+      "event_code": 5,
+      "execute": "2026-12-14T09:42:37",
+      "job": "5972.2",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:43:33",
+      "peak_scheduler_rss_kib": 371668,
+      "remote_cpu_seconds": 46,
+      "start": "2026-12-14T09:42:36",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:43:49",
+      "event_code": 5,
+      "execute": "2026-12-14T09:42:36",
+      "job": "5972.3",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:43:49",
+      "peak_scheduler_rss_kib": 417744,
+      "remote_cpu_seconds": 38,
+      "start": "2026-12-14T09:42:36",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:44:33",
+      "event_code": 5,
+      "execute": "2026-12-14T09:42:36",
+      "job": "5972.1",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:44:33",
+      "peak_scheduler_rss_kib": 374092,
+      "remote_cpu_seconds": 53,
+      "start": "2026-12-14T09:42:36",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:44:39",
+      "event_code": 5,
+      "execute": "2026-12-14T09:42:36",
+      "job": "5972.0",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:44:39",
+      "peak_scheduler_rss_kib": 385764,
+      "remote_cpu_seconds": 59,
+      "start": "2026-12-14T09:42:36",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:44:41",
+      "event_code": 5,
+      "execute": "2026-12-14T09:43:58",
+      "job": "5972.5",
+      "materialized_to_first_allocation_seconds": 9.0,
+      "output_transfer_start": "2026-12-14T09:44:40",
+      "peak_scheduler_rss_kib": 259572,
+      "remote_cpu_seconds": 30,
+      "start": "2026-12-14T09:43:58",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:45:23",
+      "event_code": 5,
+      "execute": "2026-12-14T09:44:59",
+      "job": "5974.1",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:45:23",
+      "peak_scheduler_rss_kib": 239928,
+      "remote_cpu_seconds": 19,
+      "start": "2026-12-14T09:44:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:45:24",
+      "event_code": 5,
+      "execute": "2026-12-14T09:44:59",
+      "job": "5974.0",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:45:24",
+      "peak_scheduler_rss_kib": 241884,
+      "remote_cpu_seconds": 19,
+      "start": "2026-12-14T09:44:58",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:45:28",
+      "event_code": 5,
+      "execute": "2026-12-14T09:44:59",
+      "job": "5974.7",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:45:28",
+      "peak_scheduler_rss_kib": 238464,
+      "remote_cpu_seconds": 18,
+      "start": "2026-12-14T09:44:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:45:30",
+      "event_code": 5,
+      "execute": "2026-12-14T09:44:59",
+      "job": "5974.6",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:45:30",
+      "peak_scheduler_rss_kib": 243640,
+      "remote_cpu_seconds": 20,
+      "start": "2026-12-14T09:44:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:45:46",
+      "event_code": 5,
+      "execute": "2026-12-14T09:45:23",
+      "job": "5974.8",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:45:46",
+      "peak_scheduler_rss_kib": 367152,
+      "remote_cpu_seconds": 17,
+      "start": "2026-12-14T09:45:23",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:00",
+      "event_code": 5,
+      "execute": "2026-12-14T09:45:28",
+      "job": "5974.9",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:46:00",
+      "peak_scheduler_rss_kib": 363564,
+      "remote_cpu_seconds": 21,
+      "start": "2026-12-14T09:45:28",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:14",
+      "event_code": 5,
+      "execute": "2026-12-14T09:43:38",
+      "job": "5972.4",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T09:46:14",
+      "peak_scheduler_rss_kib": 218008,
+      "remote_cpu_seconds": 107,
+      "start": "2026-12-14T09:43:38",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:23",
+      "event_code": 5,
+      "execute": "2026-12-14T09:44:59",
+      "job": "5974.3",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:46:23",
+      "peak_scheduler_rss_kib": 247624,
+      "remote_cpu_seconds": 49,
+      "start": "2026-12-14T09:44:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:30",
+      "event_code": 5,
+      "execute": "2026-12-14T09:44:59",
+      "job": "5974.4",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:46:29",
+      "peak_scheduler_rss_kib": 247844,
+      "remote_cpu_seconds": 48,
+      "start": "2026-12-14T09:44:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:31",
+      "event_code": 5,
+      "execute": "2026-12-14T09:44:59",
+      "job": "5974.5",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:46:31",
+      "peak_scheduler_rss_kib": 246172,
+      "remote_cpu_seconds": 50,
+      "start": "2026-12-14T09:44:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:32",
+      "event_code": 5,
+      "execute": "2026-12-14T09:45:43",
+      "job": "5974.11",
+      "materialized_to_first_allocation_seconds": 13.0,
+      "output_transfer_start": "2026-12-14T09:46:32",
+      "peak_scheduler_rss_kib": 250060,
+      "remote_cpu_seconds": 42,
+      "start": "2026-12-14T09:45:43",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:36",
+      "event_code": 5,
+      "execute": "2026-12-14T09:44:59",
+      "job": "5974.2",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:46:36",
+      "peak_scheduler_rss_kib": 243240,
+      "remote_cpu_seconds": 58,
+      "start": "2026-12-14T09:44:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:40",
+      "event_code": 5,
+      "execute": "2026-12-14T09:46:04",
+      "job": "5974.13",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:46:40",
+      "peak_scheduler_rss_kib": 257844,
+      "remote_cpu_seconds": 23,
+      "start": "2026-12-14T09:46:04",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:46:55",
+      "event_code": 5,
+      "execute": "2026-12-14T09:46:00",
+      "job": "5974.12",
+      "materialized_to_first_allocation_seconds": 14.0,
+      "output_transfer_start": "2026-12-14T09:46:54",
+      "peak_scheduler_rss_kib": 256684,
+      "remote_cpu_seconds": 36,
+      "start": "2026-12-14T09:46:00",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:47:00",
+      "event_code": 5,
+      "execute": "2026-12-14T09:46:32",
+      "job": "5974.16",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:47:00",
+      "peak_scheduler_rss_kib": 366036,
+      "remote_cpu_seconds": 23,
+      "start": "2026-12-14T09:46:32",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:47:09",
+      "event_code": 5,
+      "execute": "2026-12-14T09:46:31",
+      "job": "5974.15",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:47:08",
+      "peak_scheduler_rss_kib": 244176,
+      "remote_cpu_seconds": 31,
+      "start": "2026-12-14T09:46:30",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:47:44",
+      "event_code": 5,
+      "execute": "2026-12-14T09:46:35",
+      "job": "5974.17",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:47:44",
+      "peak_scheduler_rss_kib": 248408,
+      "remote_cpu_seconds": 59,
+      "start": "2026-12-14T09:46:35",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:47:50",
+      "event_code": 5,
+      "execute": "2026-12-14T09:46:24",
+      "job": "5974.14",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:47:50",
+      "peak_scheduler_rss_kib": 262136,
+      "remote_cpu_seconds": 52,
+      "start": "2026-12-14T09:46:24",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:47:53",
+      "event_code": 5,
+      "execute": "2026-12-14T09:45:31",
+      "job": "5974.10",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:47:53",
+      "peak_scheduler_rss_kib": 260440,
+      "remote_cpu_seconds": 61,
+      "start": "2026-12-14T09:45:31",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:47:59",
+      "event_code": 5,
+      "execute": "2026-12-14T09:47:01",
+      "job": "5974.20",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "output_transfer_start": "2026-12-14T09:47:59",
+      "peak_scheduler_rss_kib": 247688,
+      "remote_cpu_seconds": 49,
+      "start": "2026-12-14T09:47:01",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:48:01",
+      "event_code": 5,
+      "execute": "2026-12-14T09:46:39",
+      "job": "5974.18",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:48:01",
+      "peak_scheduler_rss_kib": 373024,
+      "remote_cpu_seconds": 52,
+      "start": "2026-12-14T09:46:39",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:48:13",
+      "event_code": 5,
+      "execute": "2026-12-14T09:47:09",
+      "job": "5974.22",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:48:12",
+      "peak_scheduler_rss_kib": 252644,
+      "remote_cpu_seconds": 54,
+      "start": "2026-12-14T09:47:09",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:48:24",
+      "event_code": 5,
+      "execute": "2026-12-14T09:47:54",
+      "job": "5974.25",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:48:23",
+      "peak_scheduler_rss_kib": 250276,
+      "remote_cpu_seconds": 23,
+      "start": "2026-12-14T09:47:53",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:48:25",
+      "event_code": 5,
+      "execute": "2026-12-14T09:48:00",
+      "job": "5974.26",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:48:25",
+      "peak_scheduler_rss_kib": 314092,
+      "remote_cpu_seconds": 20,
+      "start": "2026-12-14T09:48:00",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:48:29",
+      "event_code": 5,
+      "execute": "2026-12-14T09:46:41",
+      "job": "5974.19",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:48:29",
+      "peak_scheduler_rss_kib": 257372,
+      "remote_cpu_seconds": 94,
+      "start": "2026-12-14T09:46:41",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:48:55",
+      "event_code": 5,
+      "execute": "2026-12-14T09:47:51",
+      "job": "5974.24",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:48:55",
+      "peak_scheduler_rss_kib": 258348,
+      "remote_cpu_seconds": 55,
+      "start": "2026-12-14T09:47:51",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:49:18",
+      "event_code": 5,
+      "execute": "2026-12-14T09:48:26",
+      "job": "5974.30",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:49:18",
+      "peak_scheduler_rss_kib": 371156,
+      "remote_cpu_seconds": 43,
+      "start": "2026-12-14T09:48:26",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:49:50",
+      "event_code": 5,
+      "execute": "2026-12-14T09:47:44",
+      "job": "5974.23",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:49:50",
+      "peak_scheduler_rss_kib": 170448,
+      "remote_cpu_seconds": 95,
+      "start": "2026-12-14T09:47:44",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:49:51",
+      "event_code": 5,
+      "execute": "2026-12-14T09:48:24",
+      "job": "5974.29",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:49:51",
+      "peak_scheduler_rss_kib": 334160,
+      "remote_cpu_seconds": 74,
+      "start": "2026-12-14T09:48:24",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:49:53",
+      "event_code": 5,
+      "execute": "2026-12-14T09:48:04",
+      "job": "5974.27",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:49:53",
+      "peak_scheduler_rss_kib": 256592,
+      "remote_cpu_seconds": 33,
+      "start": "2026-12-14T09:48:04",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:50:00",
+      "event_code": 5,
+      "execute": "2026-12-14T09:48:14",
+      "job": "5974.28",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:49:59",
+      "peak_scheduler_rss_kib": 365976,
+      "remote_cpu_seconds": 57,
+      "start": "2026-12-14T09:48:14",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:50:26",
+      "event_code": 5,
+      "execute": "2026-12-14T09:48:56",
+      "job": "5974.32",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:50:26",
+      "peak_scheduler_rss_kib": 246736,
+      "remote_cpu_seconds": 74,
+      "start": "2026-12-14T09:48:56",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:50:33",
+      "event_code": 5,
+      "execute": "2026-12-14T09:48:31",
+      "job": "5974.31",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:50:33",
+      "peak_scheduler_rss_kib": 317864,
+      "remote_cpu_seconds": 61,
+      "start": "2026-12-14T09:48:31",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:50:57",
+      "event_code": 5,
+      "execute": "2026-12-14T09:49:53",
+      "job": "5974.35",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:50:57",
+      "peak_scheduler_rss_kib": 256924,
+      "remote_cpu_seconds": 42,
+      "start": "2026-12-14T09:49:53",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:51:15",
+      "event_code": 5,
+      "execute": "2026-12-14T09:47:01",
+      "job": "5974.21",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:51:15",
+      "peak_scheduler_rss_kib": 250468,
+      "remote_cpu_seconds": 84,
+      "start": "2026-12-14T09:47:01",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:51:35",
+      "event_code": 5,
+      "execute": "2026-12-14T09:49:51",
+      "job": "5974.34",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:51:35",
+      "peak_scheduler_rss_kib": 334204,
+      "remote_cpu_seconds": 67,
+      "start": "2026-12-14T09:49:51",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:51:58",
+      "event_code": 5,
+      "execute": "2026-12-14T09:49:23",
+      "job": "5974.33",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T09:51:58",
+      "peak_scheduler_rss_kib": 370076,
+      "remote_cpu_seconds": 84,
+      "start": "2026-12-14T09:49:23",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:52:04",
+      "event_code": 5,
+      "execute": "2026-12-14T09:50:04",
+      "job": "5974.37",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:52:04",
+      "peak_scheduler_rss_kib": 249648,
+      "remote_cpu_seconds": 66,
+      "start": "2026-12-14T09:50:04",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:52:07",
+      "event_code": 5,
+      "execute": "2026-12-14T09:50:36",
+      "job": "5974.39",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:52:07",
+      "peak_scheduler_rss_kib": 233680,
+      "remote_cpu_seconds": 80,
+      "start": "2026-12-14T09:50:36",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:52:09",
+      "event_code": 5,
+      "execute": "2026-12-14T09:49:57",
+      "job": "5974.36",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:52:09",
+      "peak_scheduler_rss_kib": 256472,
+      "remote_cpu_seconds": 74,
+      "start": "2026-12-14T09:49:56",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:53:12",
+      "event_code": 5,
+      "execute": "2026-12-14T09:51:27",
+      "job": "5974.41",
+      "materialized_to_first_allocation_seconds": 12.0,
+      "output_transfer_start": "2026-12-14T09:53:12",
+      "peak_scheduler_rss_kib": 266288,
+      "remote_cpu_seconds": 62,
+      "start": "2026-12-14T09:51:27",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:53:22",
+      "event_code": 5,
+      "execute": "2026-12-14T09:51:38",
+      "job": "5974.42",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:53:22",
+      "peak_scheduler_rss_kib": 228228,
+      "remote_cpu_seconds": 48,
+      "start": "2026-12-14T09:51:38",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:53:33",
+      "event_code": 5,
+      "execute": "2026-12-14T09:52:07",
+      "job": "5974.45",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:53:33",
+      "peak_scheduler_rss_kib": 366428,
+      "remote_cpu_seconds": 56,
+      "start": "2026-12-14T09:52:07",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:53:41",
+      "event_code": 5,
+      "execute": "2026-12-14T09:50:27",
+      "job": "5974.38",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:53:41",
+      "peak_scheduler_rss_kib": 168472,
+      "remote_cpu_seconds": 130,
+      "start": "2026-12-14T09:50:27",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:53:46",
+      "event_code": 5,
+      "execute": "2026-12-14T09:51:07",
+      "job": "5974.40",
+      "materialized_to_first_allocation_seconds": 10.0,
+      "output_transfer_start": "2026-12-14T09:53:46",
+      "peak_scheduler_rss_kib": 364116,
+      "remote_cpu_seconds": 74,
+      "start": "2026-12-14T09:51:07",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:53:48",
+      "event_code": 5,
+      "execute": "2026-12-14T09:52:05",
+      "job": "5974.43",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "output_transfer_start": "2026-12-14T09:53:48",
+      "peak_scheduler_rss_kib": 254208,
+      "remote_cpu_seconds": 89,
+      "start": "2026-12-14T09:52:04",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:54:05",
+      "event_code": 5,
+      "execute": "2026-12-14T09:52:12",
+      "job": "5974.46",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:54:04",
+      "peak_scheduler_rss_kib": 249140,
+      "remote_cpu_seconds": 99,
+      "start": "2026-12-14T09:52:12",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:55:24",
+      "event_code": 5,
+      "execute": "2026-12-14T09:53:34",
+      "job": "5974.49",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:55:24",
+      "peak_scheduler_rss_kib": 251116,
+      "remote_cpu_seconds": 57,
+      "start": "2026-12-14T09:53:34",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:55:42",
+      "event_code": 5,
+      "execute": "2026-12-14T09:53:22",
+      "job": "5974.47",
+      "materialized_to_first_allocation_seconds": 10.0,
+      "output_transfer_start": "2026-12-14T09:55:42",
+      "peak_scheduler_rss_kib": 264432,
+      "remote_cpu_seconds": 114,
+      "start": "2026-12-14T09:53:22",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:56:16",
+      "event_code": 5,
+      "execute": "2026-12-14T09:53:42",
+      "job": "5974.50",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:56:16",
+      "peak_scheduler_rss_kib": 258036,
+      "remote_cpu_seconds": 87,
+      "start": "2026-12-14T09:53:42",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:56:35",
+      "event_code": 5,
+      "execute": "2026-12-14T09:53:46",
+      "job": "5974.51",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:56:35",
+      "peak_scheduler_rss_kib": 251948,
+      "remote_cpu_seconds": 85,
+      "start": "2026-12-14T09:53:46",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:56:58",
+      "event_code": 5,
+      "execute": "2026-12-14T09:53:29",
+      "job": "5974.48",
+      "materialized_to_first_allocation_seconds": 7.0,
+      "output_transfer_start": "2026-12-14T09:56:58",
+      "peak_scheduler_rss_kib": 243500,
+      "remote_cpu_seconds": 114,
+      "start": "2026-12-14T09:53:29",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:58:03",
+      "event_code": 5,
+      "execute": "2026-12-14T09:54:05",
+      "job": "5974.53",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T09:58:03",
+      "peak_scheduler_rss_kib": 361216,
+      "remote_cpu_seconds": 115,
+      "start": "2026-12-14T09:54:05",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:58:16",
+      "event_code": 5,
+      "execute": "2026-12-14T09:53:50",
+      "job": "5974.52",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:58:16",
+      "peak_scheduler_rss_kib": 112620,
+      "remote_cpu_seconds": 157,
+      "start": "2026-12-14T09:53:49",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:58:17",
+      "event_code": 5,
+      "execute": "2026-12-14T09:56:17",
+      "job": "5974.56",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T09:58:17",
+      "peak_scheduler_rss_kib": 336136,
+      "remote_cpu_seconds": 74,
+      "start": "2026-12-14T09:56:17",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:58:48",
+      "event_code": 5,
+      "execute": "2026-12-14T09:55:49",
+      "job": "5974.55",
+      "materialized_to_first_allocation_seconds": 7.0,
+      "output_transfer_start": "2026-12-14T09:58:48",
+      "peak_scheduler_rss_kib": 246072,
+      "remote_cpu_seconds": 103,
+      "start": "2026-12-14T09:55:49",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:58:50",
+      "event_code": 5,
+      "execute": "2026-12-14T09:55:31",
+      "job": "5974.54",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T09:58:50",
+      "peak_scheduler_rss_kib": 248608,
+      "remote_cpu_seconds": 86,
+      "start": "2026-12-14T09:55:30",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:58:59",
+      "event_code": 5,
+      "execute": "2026-12-14T09:52:07",
+      "job": "5974.44",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T09:58:59",
+      "peak_scheduler_rss_kib": 1106856,
+      "remote_cpu_seconds": 117,
+      "start": "2026-12-14T09:52:07",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:59:46",
+      "event_code": 5,
+      "execute": "2026-12-14T09:58:54",
+      "job": "5974.63",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T09:59:46",
+      "peak_scheduler_rss_kib": 254744,
+      "remote_cpu_seconds": 37,
+      "start": "2026-12-14T09:58:54",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T09:59:46",
+      "event_code": 5,
+      "execute": "2026-12-14T09:58:51",
+      "job": "5974.62",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T09:59:46",
+      "peak_scheduler_rss_kib": 258824,
+      "remote_cpu_seconds": 39,
+      "start": "2026-12-14T09:58:50",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:00:48",
+      "event_code": 5,
+      "execute": "2026-12-14T09:56:42",
+      "job": "5974.57",
+      "materialized_to_first_allocation_seconds": 7.0,
+      "output_transfer_start": "2026-12-14T10:00:48",
+      "peak_scheduler_rss_kib": 224012,
+      "remote_cpu_seconds": 162,
+      "start": "2026-12-14T09:56:42",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:00:56",
+      "event_code": 5,
+      "execute": "2026-12-14T09:57:14",
+      "job": "5974.58",
+      "materialized_to_first_allocation_seconds": 16.0,
+      "output_transfer_start": "2026-12-14T10:00:56",
+      "peak_scheduler_rss_kib": 275024,
+      "remote_cpu_seconds": 79,
+      "start": "2026-12-14T09:57:14",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:01:12",
+      "event_code": 5,
+      "execute": "2026-12-14T09:58:16",
+      "job": "5974.59",
+      "materialized_to_first_allocation_seconds": 13.0,
+      "output_transfer_start": "2026-12-14T10:01:12",
+      "peak_scheduler_rss_kib": 107204,
+      "remote_cpu_seconds": 105,
+      "start": "2026-12-14T09:58:16",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:01:31",
+      "event_code": 5,
+      "execute": "2026-12-14T09:58:59",
+      "job": "5974.64",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T10:01:31",
+      "peak_scheduler_rss_kib": 311904,
+      "remote_cpu_seconds": 91,
+      "start": "2026-12-14T09:58:59",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:01:36",
+      "event_code": 5,
+      "execute": "2026-12-14T09:59:47",
+      "job": "5974.66",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T10:01:36",
+      "peak_scheduler_rss_kib": 374060,
+      "remote_cpu_seconds": 85,
+      "start": "2026-12-14T09:59:47",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:01:47",
+      "event_code": 5,
+      "execute": "2026-12-14T09:58:17",
+      "job": "5974.60",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T10:01:47",
+      "peak_scheduler_rss_kib": 260232,
+      "remote_cpu_seconds": 131,
+      "start": "2026-12-14T09:58:17",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:02:14",
+      "event_code": 5,
+      "execute": "2026-12-14T10:01:49",
+      "job": "5974.72",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T10:02:14",
+      "peak_scheduler_rss_kib": 314032,
+      "remote_cpu_seconds": 20,
+      "start": "2026-12-14T10:01:49",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:03:03",
+      "event_code": 5,
+      "execute": "2026-12-14T09:59:46",
+      "job": "5974.65",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T10:03:03",
+      "peak_scheduler_rss_kib": 376224,
+      "remote_cpu_seconds": 151,
+      "start": "2026-12-14T09:59:46",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:03:17",
+      "event_code": 5,
+      "execute": "2026-12-14T09:58:20",
+      "job": "5974.61",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T10:03:17",
+      "peak_scheduler_rss_kib": 334404,
+      "remote_cpu_seconds": 218,
+      "start": "2026-12-14T09:58:19",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:03:51",
+      "event_code": 5,
+      "execute": "2026-12-14T10:03:18",
+      "job": "5974.75",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T10:03:51",
+      "peak_scheduler_rss_kib": 313180,
+      "remote_cpu_seconds": 22,
+      "start": "2026-12-14T10:03:17",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:03:58",
+      "event_code": 5,
+      "execute": "2026-12-14T10:01:22",
+      "job": "5974.69",
+      "materialized_to_first_allocation_seconds": 10.0,
+      "output_transfer_start": "2026-12-14T10:03:58",
+      "peak_scheduler_rss_kib": 283232,
+      "remote_cpu_seconds": 80,
+      "start": "2026-12-14T10:01:22",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:04:17",
+      "event_code": 5,
+      "execute": "2026-12-14T10:01:36",
+      "job": "5974.70",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T10:04:17",
+      "peak_scheduler_rss_kib": 311436,
+      "remote_cpu_seconds": 116,
+      "start": "2026-12-14T10:01:36",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:04:40",
+      "event_code": 5,
+      "execute": "2026-12-14T10:02:30",
+      "job": "5974.73",
+      "materialized_to_first_allocation_seconds": 16.0,
+      "output_transfer_start": "2026-12-14T10:04:40",
+      "peak_scheduler_rss_kib": 183904,
+      "remote_cpu_seconds": 110,
+      "start": "2026-12-14T10:02:30",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:05:25",
+      "event_code": 5,
+      "execute": "2026-12-14T10:04:41",
+      "job": "5974.79",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T10:05:25",
+      "peak_scheduler_rss_kib": 375320,
+      "remote_cpu_seconds": 35,
+      "start": "2026-12-14T10:04:41",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:05:29",
+      "event_code": 5,
+      "execute": "2026-12-14T10:03:55",
+      "job": "5974.76",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T10:05:29",
+      "peak_scheduler_rss_kib": 298464,
+      "remote_cpu_seconds": 66,
+      "start": "2026-12-14T10:03:54",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:05:37",
+      "event_code": 5,
+      "execute": "2026-12-14T10:04:18",
+      "job": "5974.78",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T10:05:37",
+      "peak_scheduler_rss_kib": 258484,
+      "remote_cpu_seconds": 59,
+      "start": "2026-12-14T10:04:18",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:06:09",
+      "event_code": 5,
+      "execute": "2026-12-14T10:05:43",
+      "job": "5974.82",
+      "materialized_to_first_allocation_seconds": 6.0,
+      "output_transfer_start": "2026-12-14T10:06:09",
+      "peak_scheduler_rss_kib": 362732,
+      "remote_cpu_seconds": 21,
+      "start": "2026-12-14T10:05:43",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:06:14",
+      "event_code": 5,
+      "execute": "2026-12-14T10:05:26",
+      "job": "5974.80",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T10:06:14",
+      "peak_scheduler_rss_kib": 363128,
+      "remote_cpu_seconds": 39,
+      "start": "2026-12-14T10:05:26",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:06:20",
+      "event_code": 5,
+      "execute": "2026-12-14T10:05:33",
+      "job": "5974.81",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T10:06:20",
+      "peak_scheduler_rss_kib": 180292,
+      "remote_cpu_seconds": 41,
+      "start": "2026-12-14T10:05:33",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:06:40",
+      "event_code": 5,
+      "execute": "2026-12-14T10:01:39",
+      "job": "5974.71",
+      "materialized_to_first_allocation_seconds": 3.0,
+      "output_transfer_start": "2026-12-14T10:06:40",
+      "peak_scheduler_rss_kib": 361152,
+      "remote_cpu_seconds": 219,
+      "start": "2026-12-14T10:01:39",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:06:42",
+      "event_code": 5,
+      "execute": "2026-12-14T10:06:14",
+      "job": "5974.83",
+      "materialized_to_first_allocation_seconds": 5.0,
+      "output_transfer_start": "2026-12-14T10:06:42",
+      "peak_scheduler_rss_kib": 259568,
+      "remote_cpu_seconds": 23,
+      "start": "2026-12-14T10:06:14",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:07:15",
+      "event_code": 5,
+      "execute": "2026-12-14T10:00:57",
+      "job": "5974.68",
+      "materialized_to_first_allocation_seconds": 1.0,
+      "output_transfer_start": "2026-12-14T10:07:14",
+      "peak_scheduler_rss_kib": 798504,
+      "remote_cpu_seconds": 290,
+      "start": "2026-12-14T10:00:57",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:07:31",
+      "event_code": 5,
+      "execute": "2026-12-14T10:04:03",
+      "job": "5974.77",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T10:07:30",
+      "peak_scheduler_rss_kib": 250652,
+      "remote_cpu_seconds": 144,
+      "start": "2026-12-14T10:04:02",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:08:30",
+      "event_code": 5,
+      "execute": "2026-12-14T10:03:10",
+      "job": "5974.74",
+      "materialized_to_first_allocation_seconds": 7.0,
+      "output_transfer_start": "2026-12-14T10:08:29",
+      "peak_scheduler_rss_kib": 857832,
+      "remote_cpu_seconds": 168,
+      "start": "2026-12-14T10:03:10",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:09:26",
+      "event_code": 5,
+      "execute": "2026-12-14T10:00:50",
+      "job": "5974.67",
+      "materialized_to_first_allocation_seconds": 2.0,
+      "output_transfer_start": "2026-12-14T10:09:25",
+      "peak_scheduler_rss_kib": 793684,
+      "remote_cpu_seconds": 399,
+      "start": "2026-12-14T10:00:50",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:13:15",
+      "event_code": 5,
+      "execute": "2026-12-14T10:06:15",
+      "job": "5974.84",
+      "materialized_to_first_allocation_seconds": 0.0,
+      "output_transfer_start": "2026-12-14T10:13:15",
+      "peak_scheduler_rss_kib": 359552,
+      "remote_cpu_seconds": 359,
+      "start": "2026-12-14T10:06:14",
+      "successful": true
+    },
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:13:37",
+      "event_code": 5,
+      "execute": "2026-12-14T10:06:24",
+      "job": "5974.85",
+      "materialized_to_first_allocation_seconds": 4.0,
+      "output_transfer_start": "2026-12-14T10:13:37",
+      "peak_scheduler_rss_kib": 369884,
+      "remote_cpu_seconds": 330,
+      "start": "2026-12-14T10:06:24",
+      "successful": true
+    }
+  ],
+  "boundary": "Input transfer start if recorded, otherwise Execute, through first execution end event",
+  "first_allocation_to_last_end_seconds": 2826.0,
+  "remote_cpu_seconds_from_event_log": {
+    "attempts_with_missing_cpu": 0,
+    "failed": 194,
+    "success": 9417
+  },
+  "resolution_seconds": 1,
+  "resource_observations": {
+    "attempts_with_scheduler_rss_observations": 158,
+    "concurrent_rss_boundary": "Last scheduler RSS sample per active worker, unknown workers excluded",
+    "input_delivery_slot_seconds": 25.0,
+    "materialized_to_first_allocation_seconds_sum": 648.0,
+    "output_delivery_slot_seconds": 21.0,
+    "peak_scheduler_rss_kib": 4685944,
+    "sampled_concurrent_rss_kib": 6519672
+  },
+  "submit_to_terminal_seconds": 2836.0,
+  "timeline": [
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 0.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 73.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 78.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 82.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 88.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 97.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 108.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 110.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 125.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 126.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 129.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 131.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 140.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 144.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 149.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 158.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 169.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 181.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 186.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 189.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 192.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 205.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 215.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 229.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 242.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 243.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 254.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 262.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 265.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 267.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 286.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 288.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 290.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 302.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 303.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 305.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 313.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 315.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 326.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 330.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 331.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 353.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 357.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 371.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 383.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 385.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 388.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 391.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 407.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 410.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 419.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 421.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 427.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 428.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 431.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 452.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 458.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 459.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 470.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 472.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 479.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 484.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 5,
+      "seconds_after_first_allocation": 497.0,
+      "workers": 5
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 498.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 509.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 5,
+      "seconds_after_first_allocation": 510.0,
+      "workers": 5
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 519.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 5,
+      "seconds_after_first_allocation": 521.0,
+      "workers": 5
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 522.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 524.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 525.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 536.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 542.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 547.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 549.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 554.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 560.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 607.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 608.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 614.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 616.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 617.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 620.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 671.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 675.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 738.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 744.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 764.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 775.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 796.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 821.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 823.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 846.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 849.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 856.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 870.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 875.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 888.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 905.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 965.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 5,
+      "seconds_after_first_allocation": 993.0,
+      "workers": 5
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 1019.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 1022.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 1027.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 1038.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 1047.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 1082.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 1088.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 1,
+      "seconds_after_first_allocation": 1090.0,
+      "workers": 1
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 1107.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 9,
+      "seconds_after_first_allocation": 1108.0,
+      "workers": 9
+    },
+    {
+      "allocated_cpus": 9,
+      "seconds_after_first_allocation": 1132.0,
+      "workers": 9
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1133.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1137.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1139.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1140.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 9,
+      "seconds_after_first_allocation": 1152.0,
+      "workers": 9
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1155.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1169.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 9,
+      "seconds_after_first_allocation": 1173.0,
+      "workers": 9
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1183.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1192.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1193.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1199.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1200.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1201.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1204.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1205.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1208.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1209.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1210.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1224.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 1229.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1230.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1238.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1273.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1279.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1280.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1282.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1288.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1289.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1290.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1293.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1302.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1303.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1313.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1314.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1315.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1318.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1320.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1344.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1345.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1367.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1372.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1399.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1400.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1402.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1405.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1409.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1413.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1435.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1436.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1442.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1445.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1466.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1476.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1484.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1496.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1504.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1507.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1527.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1533.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1536.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1538.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1541.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1601.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1611.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1618.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1622.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1623.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1630.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1631.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1635.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1637.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1638.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1654.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1733.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1739.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1751.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1758.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1785.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1786.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1804.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1811.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1827.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1843.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1892.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1905.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1906.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1908.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1937.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1939.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1943.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1948.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 1995.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 1996.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2057.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2059.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2065.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2066.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2081.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2091.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2100.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2105.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2108.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2116.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2118.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2143.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2159.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2192.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2199.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2206.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2240.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2243.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2247.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2251.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2266.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2267.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2289.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2290.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2334.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2335.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2338.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2342.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2346.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2352.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2378.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2383.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2389.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 8,
+      "seconds_after_first_allocation": 2393.0,
+      "workers": 8
+    },
+    {
+      "allocated_cpus": 7,
+      "seconds_after_first_allocation": 2409.0,
+      "workers": 7
+    },
+    {
+      "allocated_cpus": 6,
+      "seconds_after_first_allocation": 2411.0,
+      "workers": 6
+    },
+    {
+      "allocated_cpus": 5,
+      "seconds_after_first_allocation": 2444.0,
+      "workers": 5
+    },
+    {
+      "allocated_cpus": 4,
+      "seconds_after_first_allocation": 2460.0,
+      "workers": 4
+    },
+    {
+      "allocated_cpus": 3,
+      "seconds_after_first_allocation": 2519.0,
+      "workers": 3
+    },
+    {
+      "allocated_cpus": 2,
+      "seconds_after_first_allocation": 2575.0,
+      "workers": 2
+    },
+    {
+      "allocated_cpus": 1,
+      "seconds_after_first_allocation": 2804.0,
+      "workers": 1
+    },
+    {
+      "allocated_cpus": 0,
+      "seconds_after_first_allocation": 2826.0,
+      "workers": 0
+    }
+  ],
+  "union_active_seconds": 2826.0
+}

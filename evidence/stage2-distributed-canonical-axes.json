@@ -1,0 +1,26 @@
+{
+  "inputs": [
+    {
+      "canonical_sha256": "ee3e9dd08010c120ed4a0c37e48d82729a8bc1f2cfaf51d31fa13e81340e2179",
+      "lane": "virtual-stock",
+      "raw_sha256": "b7cd2ff300422b8f5b32e5b8e16dc0e71db7aaf4b71c935047bb577449ffeb64",
+      "reindex_and_serialize_cpu_seconds": 0.039888803000000195
+    },
+    {
+      "canonical_sha256": "8bbcf3c127019593907cf9d0cd9171e44f82125c99cec66e41a9d4b4104fdc48",
+      "lane": "awkward-packed",
+      "raw_sha256": "87b13cf26be04ca2ab0f145150c676648a79daef4df948dcbc49b7fa4e1397b1",
+      "reindex_and_serialize_cpu_seconds": 0.038624290999999644
+    }
+  ],
+  "parity": {
+    "axis_order_matches": {
+      "process": true,
+      "variation": true
+    },
+    "sumw": 8.881784197001252e-16,
+    "sumw2": 4.163336342344337e-17,
+    "sumw2_matches": true,
+    "sumw_matches": true
+  }
+}

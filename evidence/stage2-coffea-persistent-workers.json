@@ -1,0 +1,68 @@
+{
+  "accepted": {
+    "events": 2142299,
+    "events_per_active_second": 7000.977124183007,
+    "events_per_allocated_slot_second": 7000.977124183007,
+    "events_per_end_to_end_second": 6612.033950617284,
+    "events_per_worker_cpu_second": 16107.511278195489,
+    "files_by_derivative": {
+      "packed": 16
+    },
+    "max_active_workers": 1,
+    "peak_reported_rss_kib": 1327180,
+    "plan_sha256": "f22c52bf5c92d290fbf9723929bd3ad15a68ea329eea350734a5c3128f573a85",
+    "ranges": 16,
+    "requested_bytes": 99984051,
+    "runner_cpu_seconds": 108.33075649300002,
+    "worker_cpu_seconds_per_million_entries": 62.082837176323196,
+    "worker_cpu_utilization": 0.434640522875817
+  },
+  "allocated_cpu_slot_seconds": 306.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "cpus": 1,
+      "end": "2026-12-14T10:19:32",
+      "event_code": 5,
+      "execute": "2026-12-14T10:14:26",
+      "job": "5995.0",
+      "materialized_to_first_allocation_seconds": 18.0,
+      "output_transfer_start": "2026-12-14T10:19:31",
+      "peak_scheduler_rss_kib": 371572,
+      "remote_cpu_seconds": 133,
+      "start": "2026-12-14T10:14:26",
+      "successful": true
+    }
+  ],
+  "boundary": "Input transfer start if recorded, otherwise Execute, through first execution end event",
+  "first_allocation_to_last_end_seconds": 306.0,
+  "remote_cpu_seconds_from_event_log": {
+    "attempts_with_missing_cpu": 0,
+    "failed": 0,
+    "success": 133
+  },
+  "resolution_seconds": 1,
+  "resource_observations": {
+    "attempts_with_scheduler_rss_observations": 1,
+    "concurrent_rss_boundary": "Last scheduler RSS sample per active worker, unknown workers excluded",
+    "input_delivery_slot_seconds": 0.0,
+    "materialized_to_first_allocation_seconds_sum": 18.0,
+    "output_delivery_slot_seconds": 1.0,
+    "peak_scheduler_rss_kib": 371572,
+    "sampled_concurrent_rss_kib": 371572
+  },
+  "submit_to_terminal_seconds": 324.0,
+  "timeline": [
+    {
+      "allocated_cpus": 1,
+      "seconds_after_first_allocation": 0.0,
+      "workers": 1
+    },
+    {
+      "allocated_cpus": 0,
+      "seconds_after_first_allocation": 306.0,
+      "workers": 0
+    }
+  ],
+  "union_active_seconds": 306.0
+}

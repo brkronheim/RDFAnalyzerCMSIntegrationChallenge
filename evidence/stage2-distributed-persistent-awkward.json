@@ -1,0 +1,187 @@
+{
+  "campaign_accounts": {
+    "5993": {
+      "allocated_cpu_slot_seconds": 1213.0,
+      "attempts": [
+        {
+          "attempt": 1,
+          "cpus": 1,
+          "end": "2026-12-14T10:17:19",
+          "event_code": 5,
+          "execute": "2026-12-14T10:12:08",
+          "job": "5993.0",
+          "materialized_to_first_allocation_seconds": 0.0,
+          "output_transfer_start": "2026-12-14T10:17:19",
+          "peak_scheduler_rss_kib": 290992,
+          "remote_cpu_seconds": 36,
+          "start": "2026-12-14T10:12:08",
+          "successful": true
+        },
+        {
+          "attempt": 1,
+          "cpus": 1,
+          "end": "2026-12-14T10:17:20",
+          "event_code": 5,
+          "execute": "2026-12-14T10:12:25",
+          "job": "5993.3",
+          "materialized_to_first_allocation_seconds": 17.0,
+          "output_transfer_start": "2026-12-14T10:17:20",
+          "peak_scheduler_rss_kib": 82648,
+          "remote_cpu_seconds": 55,
+          "start": "2026-12-14T10:12:25",
+          "successful": true
+        },
+        {
+          "attempt": 1,
+          "cpus": 1,
+          "end": "2026-12-14T10:17:20",
+          "event_code": 5,
+          "execute": "2026-12-14T10:12:09",
+          "job": "5993.1",
+          "materialized_to_first_allocation_seconds": 1.0,
+          "output_transfer_start": "2026-12-14T10:17:20",
+          "peak_scheduler_rss_kib": 1879436,
+          "remote_cpu_seconds": 91,
+          "start": "2026-12-14T10:12:09",
+          "successful": true
+        },
+        {
+          "attempt": 1,
+          "cpus": 1,
+          "end": "2026-12-14T10:17:21",
+          "event_code": 5,
+          "execute": "2026-12-14T10:12:26",
+          "job": "5993.2",
+          "materialized_to_first_allocation_seconds": 17.0,
+          "output_transfer_start": "2026-12-14T10:17:21",
+          "peak_scheduler_rss_kib": 82380,
+          "remote_cpu_seconds": 141,
+          "start": "2026-12-14T10:12:25",
+          "successful": true
+        }
+      ],
+      "boundary": "Input transfer start if recorded, otherwise Execute, through first execution end event",
+      "first_allocation_to_last_end_seconds": 313.0,
+      "remote_cpu_seconds_from_event_log": {
+        "attempts_with_missing_cpu": 0,
+        "failed": 0,
+        "success": 323
+      },
+      "resolution_seconds": 1,
+      "resource_observations": {
+        "attempts_with_scheduler_rss_observations": 4,
+        "concurrent_rss_boundary": "Last scheduler RSS sample per active worker, unknown workers excluded",
+        "input_delivery_slot_seconds": 1.0,
+        "materialized_to_first_allocation_seconds_sum": 35.0,
+        "output_delivery_slot_seconds": 0.0,
+        "peak_scheduler_rss_kib": 1879436,
+        "sampled_concurrent_rss_kib": 2335456
+      },
+      "submit_to_terminal_seconds": 313.0,
+      "timeline": [
+        {
+          "allocated_cpus": 1,
+          "seconds_after_first_allocation": 0.0,
+          "workers": 1
+        },
+        {
+          "allocated_cpus": 2,
+          "seconds_after_first_allocation": 1.0,
+          "workers": 2
+        },
+        {
+          "allocated_cpus": 4,
+          "seconds_after_first_allocation": 17.0,
+          "workers": 4
+        },
+        {
+          "allocated_cpus": 3,
+          "seconds_after_first_allocation": 311.0,
+          "workers": 3
+        },
+        {
+          "allocated_cpus": 1,
+          "seconds_after_first_allocation": 312.0,
+          "workers": 1
+        },
+        {
+          "allocated_cpus": 0,
+          "seconds_after_first_allocation": 313.0,
+          "workers": 0
+        }
+      ],
+      "union_active_seconds": 313.0
+    }
+  },
+  "candidates": [
+    {
+      "parity": {
+        "axis_order_matches": {
+          "process": false,
+          "variation": false
+        },
+        "sumw": 8.881784197001252e-16,
+        "sumw2": 4.163336342344337e-17,
+        "sumw2_matches": true,
+        "sumw_matches": true
+      },
+      "receipt": {
+        "compute_postprocess_wall_seconds": 234.7231193576008,
+        "coordinator_python_cpu_seconds": 19.897242199999997,
+        "explicit_xrootd_source": true,
+        "histogram_sha256": "87b13cf26be04ca2ab0f145150c676648a79daef4df948dcbc49b7fa4e1397b1",
+        "input_events": 7960821,
+        "lane": "awkward-packed",
+        "lane_elapsed_seconds": 289.3118125423789,
+        "partition_creation_wall_seconds": 45.19609280768782,
+        "partitions": 20,
+        "plan_sha256": "275b46fdc8f24b7194bbf9ba228bb3ef7cd767f1bca1310a3f4732deda0af197",
+        "processor_task_count": 20,
+        "processor_task_workers": 3,
+        "range_chunk_size": 500000,
+        "redirector": "root://cms-xrd-global.cern.ch",
+        "requested_bytes": null,
+        "source_files": 9,
+        "task_retry_budget": 1,
+        "worker_cpu_seconds_sum": 280.93933776200004,
+        "worker_lifetime_peak_rss_kib": 2243716,
+        "workers": 3
+      }
+    }
+  ],
+  "native_source_control": {
+    "files": 9,
+    "input_entries": 7960821,
+    "native_TFile_bytes_read": 806340967,
+    "native_worker_cpu_seconds": 60.052388,
+    "parity": {
+      "axis_order_matches": {
+        "process": true,
+        "variation": true
+      },
+      "sumw": 1.5543122344752192e-15,
+      "sumw2": 4.163336342344337e-17,
+      "sumw2_matches": true,
+      "sumw_matches": true
+    }
+  },
+  "reference": {
+    "compute_postprocess_wall_seconds": 557.5366705618799,
+    "coordinator_python_cpu_seconds": 10.512361149,
+    "histogram_sha256": "b7cd2ff300422b8f5b32e5b8e16dc0e71db7aaf4b71c935047bb577449ffeb64",
+    "input_events": 7960821,
+    "lane": "virtual-stock",
+    "lane_elapsed_seconds": 573.5854225978255,
+    "partition_creation_wall_seconds": 9.098830617032945,
+    "partitions": 36,
+    "plan_sha256": "275b46fdc8f24b7194bbf9ba228bb3ef7cd767f1bca1310a3f4732deda0af197",
+    "processor_task_count": 0,
+    "processor_task_workers": 0,
+    "range_chunk_size": 250000,
+    "requested_bytes": 833287138,
+    "source_files": 9,
+    "worker_cpu_seconds_sum": 1222.6902659920001,
+    "worker_lifetime_peak_rss_kib": 2258988,
+    "workers": 3
+  }
+}

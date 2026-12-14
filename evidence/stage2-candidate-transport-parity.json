@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "candidate_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "failures": [],
+      "label": "root",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.0.results"
+    },
+    {
+      "candidate_output_sha256": "52d9f39b8b5a247b5c88f76751a08a1377ddee8c1f169f887ea30032829398e9",
+      "failures": [],
+      "label": "root-async-basket-cache",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.0.results"
+    },
+    {
+      "candidate_output_sha256": "0dfd2dd1974dfa25ee02099d045ccf6ada4b5705ccff0e1ac67c8a24373a6162",
+      "failures": [],
+      "label": "root-async-open",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.0.results"
+    },
+    {
+      "candidate_output_sha256": "2f9e51c0256b4ddb1fab79ca849d81d4a376f9cadf9e18406f8ac64f6439dd39",
+      "failures": [],
+      "label": "root-basket-cache",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.0.results"
+    },
+    {
+      "candidate_output_sha256": "ba698bfee5f364e656ff303ee52d955e0feac8013ea6f6c55036a9effbe9efff",
+      "failures": [],
+      "label": "xrd-adaptor",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.0.results"
+    },
+    {
+      "candidate_output_sha256": "833856c9725e482613feb365989ed5c1df44a34803ebc5b5b44b9a80598cde1a",
+      "failures": [],
+      "label": "xrd-adaptor-lookahead",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.0.results"
+    },
+    {
+      "candidate_output_sha256": "cf029fdfb6e4ba01df0d10b09624b297aff296556a31310911d7cd6e4fda110f",
+      "failures": [],
+      "label": "root",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.1.results"
+    },
+    {
+      "candidate_output_sha256": "2d723b24c3bdd0d392801b0a36302fa15b0e632c469a2ed82cc8435a1cfca65d",
+      "failures": [],
+      "label": "root-async-basket-cache",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.1.results"
+    },
+    {
+      "candidate_output_sha256": "2c198a2ee8de54bc575eac309254379e6e2555086819b16bf7611a69ef03a2cf",
+      "failures": [],
+      "label": "root-async-open",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.1.results"
+    },
+    {
+      "candidate_output_sha256": "6303656213a1505e04ab456f7a4591bb4f9958b738a5d7a6b1d3a4520dd552d0",
+      "failures": [],
+      "label": "root-basket-cache",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.1.results"
+    },
+    {
+      "candidate_output_sha256": "7ac19387f4248686d5b62e00cf5fedb45c86c74570933be462ed2c28c044cb42",
+      "failures": [],
+      "label": "xrd-adaptor",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.1.results"
+    },
+    {
+      "candidate_output_sha256": "a8096e2224561414e9ef930da080447da1c2960b78f4099f2bc09f58b250f250",
+      "failures": [],
+      "label": "xrd-adaptor-lookahead",
+      "matched": true,
+      "reference_output_sha256": "2aa3d6045fb68cb775238012a3ff054b93255405f123a0a424f25bc54763b639",
+      "slices": 139,
+      "trial": "5963.1.results"
+    }
+  ]
+}
