@@ -1,4 +1,4 @@
-# CMS Integration Challenge on RDFAnalyzerCore
+# RDFAnalyzerCMSIntegrationChallenge
 
 An independent implementation of the IRIS-HEP CMS single-muon Z′ → tt̄ analysis. The project uses the published-era NanoAOD workload and the current public analysis in separately pinned configurations. The upstream processor supplies the Coffea reference. Both native executables use the same compiled physics and correctionlib functions.
 
@@ -13,4 +13,13 @@ The two public source pins enumerate 13,521 file identities and 125 sample keys.
 
 The C++ comparison builds an installed-SDK Core executable and a direct RDataFrame executable. The pinned snapshots, coefficient digests, Python locks, batch descriptions, comparisons, and reconciliation tools live in this repository. Reproduction uses the upstream public clone and authenticated CMS inputs.
 
-The [completed UMD full campaign](docs/results.md#completed-full-public-inventory) verified all 13,521 files and 1,252 weighted histogram slices. The same 28-file cohort also ran through the upstream Coffea and allocator-matched native controls.
+The [grouped Core and packed Coffea TTree campaigns](docs/third-stage.md#full-production)
+each verified 6,830,355,418 entries across 13,521 files. Under the shared
+binary64 mass contract, the campaigns agreed on 1,252 weighted histogram
+slices, including flows and sumw2, and on per-source selection and generator
+sums. They used 11.68 and 42.87 Condor source CPU-hours, respectively, under
+heterogeneous host allocations. The recorded native runtime is the qualified
+Core 1.2 development SDK, `08117ac48ab63f5b2ae21485c8a06dc1f330a3f1`.
+The packed worker is in [scripts/coffea_selective.py](scripts/coffea_selective.py).
+The [earlier native campaign](docs/results.md#completed-full-public-inventory)
+and matched 28-file upstream Coffea control retain their original pins.
