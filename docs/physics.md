@@ -7,7 +7,7 @@
 | CHEP-era public source | `1c2ac57d5395034e1a708ad16ef19327c3750289` | Last public CMS mainline revision before the May 27 talk |
 | Current public source | `f6cd7e1cf6801cad1a743b332c9deed073b70a00` | Public mainline observed December 14, 2026 |
 | Core stage two | `2b07b1e942dead256ab1f746b3f4e66ab203cee1` | Clean installed native SDK used for initial comparisons |
-| Core v1.1.1 | `423daba36b6ac02c39800c140e787e36ffc2845a` | Frozen SDK control pin |
+| Frozen Core development SDK | `423daba36b6ac02c39800c140e787e36ffc2845a` | Frozen SDK control pin |
 | Parallel development head | `f130af6c3c1ae50f94429c01611d00222ab4a6c5` | Recorded separately from the worker pin |
 | Qualified Core v1.2.0 candidate | `08117ac48ab63f5b2ae21485c8a06dc1f330a3f1` | Repeated native histogram-bank control against the independently installed SDK |
 
