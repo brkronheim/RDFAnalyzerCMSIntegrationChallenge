@@ -17,6 +17,8 @@ The first public systematics commit in February already configured 27 JES source
 
 The primary input is the original `Events` TTree from 2016–2018 CMS Run 2 Ultra Legacy NanoAOD v9. The configurations cover SingleMuon data, three tt̄ decay categories, W+jets, DY+jets, single top, QCD, diboson and a 2 TeV signal with 200 GeV width. The consumed LFNs come from the upstream `FilesetBuilder`, including its year, HT-bin, and run-period grouping. Catalog identity and file size come from CMS DBS via DAS. The independent XRootD worker probes verify actual execute-node readability for sampled LFNs. [Upstream samples and file listings](https://github.com/iris-hep/integration-challenge/blob/1c2ac57d5395034e1a708ad16ef19327c3750289/cms/example_cms/configs/skim.py)
 
+[Full inventory by process and era](../config/inventory-summary.json)
+
 ## Active physics
 
 1. The processor skims raw input in memory with `HLT_Mu50` and `PuppiMET_pt > 50` GeV. The histogram-only benchmark keeps the skim in memory. For data the certified run/luminosity mask also applies.

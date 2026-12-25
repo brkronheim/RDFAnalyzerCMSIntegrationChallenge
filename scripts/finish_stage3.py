@@ -12,9 +12,43 @@ import time
 
 from coffea_reference import PROJECT, digest, write_json
 from finalize_production import discover
-from finish_campaign import job_id, scheduler, submissions, terminal
 
 REPLICA_ROUTES = ('root://cmsxrootd.fnal.gov', 'root://cms-xrd-global.cern.ch', 'root://xrootd-cms.infn.it')
+
+
+def scheduler(args, program, *options):
+    result = subprocess.run([program, "-name", args.schedd, *options],
+                            check=True, capture_output=True, text=True, timeout=60)
+    return json.loads(result.stdout or "[]")
+
+
+def terminal(args, cluster, expected):
+    history = scheduler(args, "condor_history", "-constraint", f"ClusterId=={cluster}",
+                        "-json", "-attributes", "ClusterId,ProcId,JobStatus,ExitCode,ExitBySignal")
+    return len({row["ProcId"] for row in history if row["JobStatus"] in (3, 4)}) == expected
+
+
+def job_id(args, attribute, checksum):
+    constraint = f'{attribute} =?= "{checksum}"'
+    candidates = []
+    for request in ("condor_q", "condor_history"):
+        candidates.extend(row["ClusterId"] for row in scheduler(
+            args, request, "-constraint", constraint, "-json", "-attributes", "ClusterId",
+        ))
+    clusters = set(candidates)
+    if len(clusters) > 1:
+        raise ValueError("Duplicate scheduler clusters for one recovery plan")
+    return next(iter(clusters), None)
+
+
+def submissions(path):
+    try:
+        rows = path.read_text()
+    except FileNotFoundError:
+        return {}
+    return {int(cluster): int(last) - int(first) + 1 for cluster, first, last in re.findall(
+        r"^(\d+)\.(\d+) - \d+\.(\d+)$", rows, re.MULTILINE,
+    )}
 
 
 def wait(args, cluster, count):

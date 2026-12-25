@@ -38,6 +38,7 @@ histogram slices, including flow bins and squared weights.
 The campaigns used heterogeneous execute hosts and different allocations.
 Scheduler CPU includes failed attempts. The byte counters measure ROOT
 logical reads and Uproot requests, respectively.
+[Runtime and input qualification](../evidence/stage3-qualification.json) ·
 [Core receipt](../evidence/stage3-full-core.json) ·
 [Coffea receipt](../evidence/stage3-full-coffea.json) ·
 [Same-input CPU comparison](second-stage.md)

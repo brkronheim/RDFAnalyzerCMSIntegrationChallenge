@@ -35,14 +35,13 @@ def run_matrix(project, case_path, output):
             defaults = {'pin': 'public-current' if modern else 'chep-era',
                         'source': project / ('.cache/upstream/cms' if modern else '.cache/published/cms')}
             script = 'coffea_reference.py'
-        elif backend == 'read-only':
-            defaults = {'root_binary': project / 'build-stage2/ic-read'}
-            script = 'io_range.py'
-        else:
+        elif backend in {'ic-core', 'ic-bare'}:
             defaults = {'executable': project / f'build-stage2/{backend}',
                         'inventory': project / 'runs/chep-source-contract',
                         'source': project / '.cache/published/cms'}
             script = 'native_range.py'
+        else:
+            raise ValueError(f'Unsupported benchmark backend: {backend}')
         options = defaults | case.get(f'{backend}_options', {}) | trial.get('options', {})
         if 'local_product' in trial:
             options['local_input'] = copies[trial['local_product']]
@@ -51,10 +50,7 @@ def run_matrix(project, case_path, output):
                 raise ValueError('Local comparison requires a pinned DBS row')
             options['local_input'] = local
         cmd = [str(python), str(project / 'scripts' / script)]
-        if backend == 'read-only':
-            cmd += [str(options.pop('range_receipt')), str(destination)]
-        else:
-            cmd += ['--output', str(destination)]
+        cmd += ['--output', str(destination)]
         for key, value in options.items():
             opt = '--' + key.replace('_', '-')
             if isinstance(value, bool):

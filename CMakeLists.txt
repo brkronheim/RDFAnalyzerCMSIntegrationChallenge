@@ -44,10 +44,7 @@ if(IC_MIMALLOC_OBJECT)
   target_compile_definitions(ic-bare PRIVATE IC_MIMALLOC)
 endif()
 
-add_executable(ic-read native/Read.cc)
-target_link_libraries(ic-read PRIVATE ROOT::Core ROOT::RIO ROOT::Tree Boost::headers)
-
-set(IC_EXECUTABLES ic-bare ic-read)
+set(IC_EXECUTABLES ic-bare)
 if(IC_BUILD_CORE)
   list(APPEND IC_EXECUTABLES ic-core)
 endif()
