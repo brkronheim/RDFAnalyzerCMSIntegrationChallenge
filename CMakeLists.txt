@@ -16,10 +16,6 @@ target_link_libraries(ic_physics PUBLIC ROOT::ROOTDataFrame ROOT::ROOTVecOps ROO
                                        Boost::headers correctionlib)
 target_compile_options(ic_physics PRIVATE -ffp-contract=off)
 
-add_library(ic-python-calibrations SHARED EXCLUDE_FROM_ALL native/PythonCalibrations.cc native/Physics.cc)
-target_link_libraries(ic-python-calibrations PRIVATE ROOT::ROOTVecOps Boost::headers correctionlib)
-target_compile_options(ic-python-calibrations PRIVATE -ffp-contract=off)
-
 add_executable(ic-bare native/main.cc)
 target_link_libraries(ic-bare PRIVATE ic_physics)
 
